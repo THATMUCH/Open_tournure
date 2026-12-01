@@ -1,0 +1,9 @@
+/* onboarding */
+.onboarding-wizard { max-width: 720px; width: 100%; margin: 0 auto; }
+.onboarding-quote { margin: 0; padding: var(--space-s) var(--space-m); border-radius: var(--radius-m); background: var(--surface-default); }
+.onboarding-quote-text { margin: 0; line-height: 1.5; }
+.onboarding-summary { min-width: 260px; }
+.onboarding-checklist { list-style: none; margin: 0; padding: var(--space-xxs) 0; }
+.onboarding-checklist-item { padding: calc(var(--space-s) * .75) var(--space-m); }
+.onboarding-dot { display: inline-flex; align-items: center; justify-content: center; width: var(--space-m); height: var(--space-m); border-radius: 50%; background: var(--surface-default); color: var(--text-link); }
+.onboarding-dot.is-done { background: var(--action-primary); color: var(--text-invert); }

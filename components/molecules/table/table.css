@@ -1,0 +1,9 @@
+/* Tableau */
+.table-wrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; }
+.table th { text-align: left; font-size: var(--fs-xs); font-weight: var(--fw-bold); letter-spacing: 0.04em; color: var(--text-link); padding: var(--space-s); border-bottom: 1px solid var(--surface-default); white-space: nowrap; }
+.table td { padding: var(--space-s); border-bottom: 1px solid var(--surface-default); vertical-align: middle; }
+.table tr:last-child td { border-bottom: 0; }
+.table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.row-link { color: var(--text-default); text-decoration: none; font-weight: var(--fw-bold); }
+.row-link:hover { color: var(--action-primary); text-decoration: underline; text-underline-offset: 3px; }

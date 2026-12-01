@@ -1,0 +1,29 @@
+name: CodeQL
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1"
+permissions:
+  contents: read
+jobs:
+  analyze:
+    permissions:
+      security-events: write
+      packages: read
+      actions: read
+      contents: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: github/codeql-action/init@v3
+        with:
+          languages: javascript-typescript
+      # The queries still run. Uploading the SARIF needs GitHub code scanning,
+      # which this private repository does not have enabled. Repository settings
+      # stay unchanged. Switch this to "always" once code scanning is available
+      # (it is included for public repositories).
+      - uses: github/codeql-action/analyze@v3
+        with:
+          upload: never

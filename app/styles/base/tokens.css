@@ -1,0 +1,140 @@
+/* Design tokens used by the app. Values match the Cosmos token set the product
+   was designed with (colors, space, type scale, radii, shadows, motion).
+   Fonts are free: Syne (display), Outfit (UI), Newsreader (articles), Space Mono (code). */
+
+:root {
+  --com-300: #e97d97;
+  --design-300: #fed854;
+  --dev-300: #5ed9e1;
+  --dev-500: #3fd2db;
+  --project-300: #bfea9d;
+
+  --neutral-0: #f8f8fb;
+  --neutral-50: #edeaf6;
+  --neutral-100: #c6bde2;
+  --neutral-200: #ab9dd4;
+  --neutral-300: #8470c1;
+  --neutral-500: #482aa2;
+  --neutral-700: #331e73;
+  --neutral-800: #281759;
+  --neutral-900: #1e1244;
+
+  --space-1000: #0d0622;
+  --white: #ffffff;
+
+  --background: var(--neutral-0);
+  --surface-default: var(--neutral-50);
+  --surface-dark: var(--neutral-900);
+
+  --text-default: var(--neutral-900);
+  --text-mid: var(--neutral-600, #422693);
+  --neutral-600: #422693;
+  --text-link: var(--neutral-400, #6d55b5);
+  --neutral-400: #6d55b5;
+  --text-invert: var(--white);
+
+  --status-info: var(--dev-500);
+  --status-info-light: var(--neutral-50);
+  --status-info-dark: var(--neutral-700);
+  --status-warning: #fdc500;
+  --status-warning-light: #fff9e6;
+  --status-warning-dark: #6a5300;
+  --status-error: #de3d64;
+  --status-error-light: #fcecf0;
+  --status-error-dark: #5d1a2a;
+  --status-success: #9fdf6c;
+  --status-success-light: #f5fcf0;
+  --status-success-dark: #4f792d;
+  --status-disabled: var(--neutral-100);
+
+  --action-primary: var(--neutral-600);
+  --action-primary-hover: var(--neutral-500);
+
+  --gradient-rainbow: linear-gradient(90deg, #0fc7d2 0% 24%, #9fdf6c 25% 49%, #fdc500 50% 74%, #de3d64 75% 100%);
+  --gradient-space: linear-gradient(180deg, #170a2b 0%, #1e1244 60%, #281759 100%);
+
+  --font-display: "Syne", system-ui, sans-serif;
+  --font-body: "Outfit", system-ui, sans-serif;
+  --font-read: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-mono: "Space Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --fw-regular: 400;
+  --fw-bold: 700;
+
+  --fs-xs: 0.75rem;
+  --fs-s: 0.875rem;
+  --fs-m: 1rem;
+  --fs-l: 1.25rem;
+  --fs-xl: 1.5rem;
+  --fs-xxl: 2rem;
+  --h1: 2.5rem;
+
+  --space-xxs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2rem;
+  --space-xl: 3.5rem;
+  --space-section-sm: 3.125rem;
+
+  --radius-s: 0.25rem;
+  --radius-m: 0.5rem;
+  --radius-l: 6.25rem;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 1px 2px rgba(30, 18, 68, 0.08);
+  --shadow-md: 0 8px 24px rgba(30, 18, 68, 0.12);
+  --shadow-lg: 0 24px 60px rgba(30, 18, 68, 0.22);
+
+  --speed-fast: 0.3s;
+  --ease-standard: ease-in-out;
+  --ls-wide: 0.08em;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --background: var(--space-1000);
+    --surface-default: var(--neutral-900);
+    --text-default: var(--neutral-0);
+    --text-mid: var(--neutral-100);
+    --text-link: var(--neutral-200);
+    --text-invert: var(--neutral-900);
+    --action-primary: var(--dev-500);
+    --action-primary-hover: var(--dev-300);
+    --status-disabled: var(--neutral-700);
+    --status-success-dark: var(--project-300);
+    --status-success-light: var(--neutral-800);
+    --status-warning-dark: var(--design-300);
+    --status-warning-light: var(--neutral-800);
+    --status-error-dark: var(--com-300);
+    --status-error-light: var(--neutral-800);
+    --status-info-dark: var(--neutral-300);
+    --status-info-light: var(--neutral-800);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --background: var(--space-1000);
+  --surface-default: var(--neutral-900);
+  --text-default: var(--neutral-0);
+  --text-mid: var(--neutral-100);
+  --text-link: var(--neutral-200);
+  --text-invert: var(--neutral-0);
+  --action-primary: var(--neutral-500);
+  --action-primary-hover: var(--neutral-300);
+  --status-disabled: var(--neutral-700);
+  --status-success-dark: var(--project-300);
+  --status-success-light: var(--neutral-800);
+  --status-warning-dark: var(--design-300);
+  --status-warning-light: var(--neutral-800);
+  --status-error-dark: var(--com-300);
+  --status-error-light: var(--neutral-800);
+  --status-info-dark: var(--neutral-300);
+  --status-info-light: var(--neutral-800);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
+}

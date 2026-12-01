@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Ideas
+    url: https://docs.github.com/en/discussions
+    about: Share an early idea in the Ideas category of this repository. Mature ideas become feature proposals that people vote on.
+  - name: Questions and answers
+    url: https://docs.github.com/en/discussions
+    about: Ask about self-hosting, Supabase, or using Tournure in the Q&A category of this repository.
+  - name: Report a vulnerability
+    url: https://docs.github.com/en/code-security/security-advisories/guidance-on-reporting-and-writing-information-about-vulnerabilities/privately-reporting-a-security-vulnerability
+    about: Use Security, then Report a vulnerability, on this repository. Please do not open a public issue.

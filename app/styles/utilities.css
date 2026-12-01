@@ -1,0 +1,79 @@
+/* Utilitaires partagés : mise en page, espacements et motifs récurrents (tokens du design system uniquement).
+   Chargé en dernier pour l'emporter sur les éléments de base. */
+
+/* Espacements entre enfants */
+.gap-0 { gap: 0; }
+.gap-xxs { gap: var(--space-xxs); }
+.gap-xs { gap: var(--space-xs); }
+.gap-s { gap: var(--space-s); }
+.gap-sm { gap: calc(var(--space-s) * .75); }
+.gap-m { gap: var(--space-m); }
+.gap-l { gap: var(--space-l); }
+
+/* Marges et rembourrages */
+.mt-auto { margin-top: auto; }
+.mt-xxs { margin-top: var(--space-xxs); }
+.mt-xs { margin-top: var(--space-xs); }
+.mb-xxs { margin-bottom: var(--space-xxs); }
+.mb-xs { margin-bottom: var(--space-xs); }
+.pt-xs { padding-top: var(--space-xs); }
+.p-m { padding: var(--space-m); }
+.p-l { padding: var(--space-l); }
+
+/* Alignement */
+.justify-between { justify-content: space-between; }
+.justify-end { justify-content: flex-end; }
+.justify-center { justify-content: center; }
+.items-start { align-items: flex-start; }
+.items-end { align-items: flex-end; }
+.items-center { align-items: center; }
+.self-start { align-self: flex-start; }
+.flex-none { flex: none; }
+
+/* Texte */
+.fs-xs { font-size: var(--fs-xs); }
+.fs-s { font-size: var(--fs-s); }
+.fs-m { font-size: var(--fs-m); }
+.fs-l { font-size: var(--fs-l); }
+.fs-xl { font-size: var(--fs-xl); }
+.fs-xxl { font-size: var(--fs-xxl); }
+.fw-bold { font-weight: var(--fw-bold); }
+.nowrap { white-space: nowrap; }
+.text-right { text-align: right; }
+.truncate { overflow: hidden; text-overflow: ellipsis; }
+.text-error { color: var(--status-error-dark); }
+.text-warning { color: var(--status-warning-dark); }
+.text-accent { color: var(--action-primary); }
+.measure-520 { max-width: 520px; }
+.measure-640 { max-width: 640px; }
+.measure-680 { max-width: 680px; }
+
+/* Ombre */
+.no-shadow { box-shadow: none; }
+
+/* Grilles à colonnes adaptatives */
+.grid-min-150 { grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); }
+.grid-min-180 { grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); }
+.grid-min-200 { grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); }
+.grid-min-220 { grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); }
+.grid-min-240 { grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
+.grid-min-320 { grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); }
+.grid-min-420 { grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); }
+
+/* Réinitialisations */
+.fieldset-reset { border: 0; margin: 0; padding: 0; }
+.list-reset { list-style: none; margin: 0; padding: 0; }
+.list-stack { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.bullet-list { margin: 0; padding-left: var(--space-s); display: flex; flex-direction: column; }
+
+/* Lignes séparées par un filet (cartes en liste) */
+.row-divider { padding: var(--space-s); border-bottom: 1px solid var(--surface-default); }
+.row-divider-top { padding: var(--space-s); border-top: 1px solid var(--surface-default); }
+
+/* Champs inline */
+.input-auto { width: auto; min-height: 36px; }
+
+/* États */
+.text-success { color: var(--status-success-dark); }
+.dimmed { opacity: 0.5; }
+.card-active { border-color: var(--action-primary); }

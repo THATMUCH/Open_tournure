@@ -1,0 +1,4 @@
+/* Carte */
+.card { background: var(--background); border: 1px solid var(--surface-default); border-radius: var(--radius-m); box-shadow: var(--shadow-md); }
+.card-pad { padding: var(--space-m); }
+.card-dashed { border: 1.5px dashed var(--status-disabled); border-radius: var(--radius-m); background: transparent; }

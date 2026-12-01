@@ -1,0 +1,4 @@
+/* Onglets */
+.tabs { display: flex; gap: var(--space-m); border-bottom: 1px solid var(--surface-default); overflow-x: auto; }
+.tab { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 46px; padding: 0 var(--space-xxs); border: 0; border-bottom: var(--space-xxs) solid transparent; background: none; color: var(--text-mid); cursor: pointer; white-space: nowrap; }
+.tab[aria-selected="true"] { color: var(--text-default); font-weight: var(--fw-bold); border-bottom-color: var(--action-primary); }

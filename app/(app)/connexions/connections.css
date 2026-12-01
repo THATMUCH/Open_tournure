@@ -1,0 +1,8 @@
+/* connections */
+.connections-check-item { list-style: none; margin-left: -18px; }
+.connections-logo { width: 40px; height: 40px; border-radius: var(--radius-m); background: var(--surface-default); display: inline-flex; }
+.connections-status-box { padding: calc(var(--space-s) * .75); border-radius: var(--radius-m); background: var(--surface-default); }
+.connections-summary { cursor: pointer; }
+.connections-fieldset-spaced { border: 0; padding: 0; margin: calc(var(--space-s) * .75) 0 0; }
+.connections-details { margin-top: calc(var(--space-s) * .75); }
+.connections-help { margin: var(--space-xs) 0; }

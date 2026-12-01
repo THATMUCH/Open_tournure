@@ -1,0 +1,7 @@
+/* dashboard */
+.dashboard-figure { line-height: 1; }
+.dashboard-unit { font-family: var(--font-body); }
+.dashboard-suggestion { padding: var(--space-s) var(--space-m); border-radius: var(--radius-m); background: var(--surface-default); }
+.dashboard-suggestion-text { min-width: 260px; }
+.dashboard-table { min-width: 680px; }
+.dashboard-title-cell { max-width: 420px; }
