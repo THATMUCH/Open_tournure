@@ -1,0 +1,57 @@
+/* Project fonts and the dark theme. */
+:root {
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-display: "Syne", system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  /* Article reading face. */
+  --font-read: "Newsreader", Georgia, "Times New Roman", serif;
+  /* Encarts d'information : fond neutre plutôt que le bleu du design system */
+  --status-info-light: var(--neutral-50);
+  --status-info-dark: var(--neutral-700);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --background: var(--space-1000);
+    --surface-default: var(--neutral-900);
+    --text-default: var(--neutral-0);
+    --text-mid: var(--neutral-100);
+    --text-link: var(--neutral-200);
+    --text-invert: var(--neutral-900);
+    --action-primary: var(--dev-500);
+    --action-primary-hover: var(--dev-300);
+    --status-disabled: var(--neutral-700);
+    --status-success-dark: var(--project-300);
+    --status-success-light: var(--neutral-800);
+    --status-warning-dark: var(--design-300);
+    --status-warning-light: var(--neutral-800);
+    --status-error-dark: var(--com-300);
+    --status-error-light: var(--neutral-800);
+    --status-info-dark: var(--neutral-300);
+    --status-info-light: var(--neutral-800);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --background: var(--space-1000);
+  --surface-default: var(--neutral-900);
+  --text-default: var(--neutral-0);
+  --text-mid: var(--neutral-100);
+  --text-link: var(--neutral-200);
+  --text-invert: var(--neutral-0);
+  --action-primary: var(--neutral-500);
+  --action-primary-hover: var(--neutral-300);
+  --status-disabled: var(--neutral-700);
+  --status-success-dark: var(--project-300);
+  --status-success-light: var(--neutral-800);
+  --status-warning-dark: var(--design-300);
+  --status-warning-light: var(--neutral-800);
+  --status-error-dark: var(--com-300);
+  --status-error-light: var(--neutral-800);
+  --status-info-dark: var(--neutral-300);
+  --status-info-light: var(--neutral-800);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
+}

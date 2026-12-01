@@ -1,0 +1,3 @@
+/* Pastille de site */
+.site-mark-has-icon { background: var(--background); border: 1px solid var(--surface-default); }
+.site-mark-icon { width: 20px; height: 20px; object-fit: contain; }

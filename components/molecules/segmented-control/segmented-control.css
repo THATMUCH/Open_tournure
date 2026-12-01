@@ -1,0 +1,4 @@
+/* Contrôle segmenté */
+.seg { display: inline-flex; flex-wrap: wrap; gap: var(--space-xxs); padding: var(--space-xxs); border-radius: var(--radius-l); background: var(--surface-default); }
+.seg button { min-height: 36px; padding: 0 var(--space-s); border: 0; border-radius: var(--radius-l); background: transparent; font-size: var(--fs-xs); font-weight: var(--fw-bold); color: var(--text-mid); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--background); color: var(--text-default); box-shadow: var(--shadow-sm); }

@@ -1,0 +1,11 @@
+title = "Tournure"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Build output and dependencies are not source."
+paths = [
+  '''(^|/)\.next/''',
+  '''(^|/)node_modules/''',
+]

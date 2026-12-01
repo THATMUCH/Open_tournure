@@ -1,0 +1,4 @@
+/* loading */
+.loading-title { width: min(420px, 70%); height: 40px; }
+.loading-subtitle { width: min(560px, 90%); height: 18px; }
+.loading-card { height: 150px; }

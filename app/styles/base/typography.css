@@ -1,0 +1,7 @@
+/* Typographie */
+.display { font-family: var(--font-display); }
+.read { font-family: var(--font-read); }
+.eyebrow { font-size: var(--fs-s); font-weight: var(--fw-bold); letter-spacing: var(--ls-wide); text-transform: uppercase; color: var(--text-link); }
+.hint { font-size: var(--fs-s); color: var(--text-link); }
+.muted { color: var(--text-mid); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

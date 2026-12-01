@@ -1,0 +1,9 @@
+/* Menu d'actions */
+.action-menu { display: inline-block; }
+.action-menu-list { position: fixed; top: var(--menu-top, auto); bottom: var(--menu-bottom, auto); right: var(--menu-right, 0); z-index: 60; min-width: 220px; padding: var(--space-xs); display: flex; flex-direction: column; gap: var(--space-xxs); box-shadow: var(--shadow-md); text-align: left; }
+.action-menu-item { display: flex; align-items: center; width: 100%; min-height: 40px; padding: var(--space-xxs) calc(var(--space-s) * .75); border: 0; border-radius: var(--radius-m); background: transparent; color: var(--text-default); font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
+.action-menu-item:hover, .action-menu-item:focus-visible { background: var(--surface-default); outline: none; }
+.action-menu-item[aria-disabled="true"] { color: var(--text-mid); cursor: default; }
+.action-menu-item[aria-disabled="true"]:hover { background: transparent; }
+.action-menu-item.is-danger { color: var(--status-error); }
+.action-menu-item.is-separated { margin-top: var(--space-xxs); border-top: 1px solid var(--surface-default); border-radius: 0 0 var(--radius-m) var(--radius-m); }

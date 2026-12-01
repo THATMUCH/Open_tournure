@@ -1,0 +1,5 @@
+/* workspace */
+.workspace-status-select { width: auto; min-height: 40px; }
+.workspace-toolbar { padding: var(--space-xs) var(--space-s); border-bottom: 1px solid var(--surface-default); }
+.workspace-cover { width: 100%; border-radius: var(--radius-m); margin: 0 0 var(--space-m); }
+.workspace-panel-body { padding: var(--space-s); }
