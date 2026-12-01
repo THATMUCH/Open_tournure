@@ -1,0 +1,51 @@
+name: Feature proposal
+description: Propose a change for the community to vote on with reactions
+title: "Proposal: "
+labels:
+  - proposal
+  - status:voting
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Votes on this proposal are reactions. Add a thumbs-up if it should be built, or a thumbs-down if it should not.
+
+        Please do not comment "+1". Comments are for questions and for changes to the proposal. Only thumbs-up and thumbs-down are counted. One vote per GitHub account. The rules are in [CONTRIBUTING.md](https://github.com/THATMUCH/Open_tournure/blob/main/CONTRIBUTING.md).
+
+        Do not include keys, tokens, personal data, or private article content.
+  - type: input
+    id: discussion
+    attributes:
+      label: Related discussion
+      description: Link to the Ideas discussion this proposal came from, if there is one.
+      placeholder: https://github.com/THATMUCH/Open_tournure/discussions/1
+    validations:
+      required: false
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: Who is blocked, and what happens today?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: What should change? Mention what you would leave out.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Writing and prompts
+        - SEO score
+        - Publishing
+        - Billing
+        - Interface
+        - Internationalization
+        - Deployment
+    validations:
+      required: true

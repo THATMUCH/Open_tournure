@@ -1,0 +1,3 @@
+/* Bascule de thème */
+.theme-toggle { position: absolute; top: var(--space-s); right: var(--space-s); z-index: 40; }
+.theme-toggle button { display: inline-flex; align-items: center; justify-content: center; width: 48px; min-height: 48px; padding: 0; }

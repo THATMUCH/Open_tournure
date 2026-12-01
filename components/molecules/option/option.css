@@ -1,0 +1,9 @@
+/* Option sélectionnable */
+.option {
+  display: flex; flex-direction: column; gap: var(--space-xxs); padding: var(--space-s); border: 1.5px solid var(--surface-default); border-radius: var(--radius-m);
+  background: var(--background); cursor: pointer;
+}
+.option:has(input:checked) { border-color: var(--action-primary); background: var(--surface-default); }
+.option:focus-within { outline: 2px solid var(--action-primary); outline-offset: 2px; }
+.option { position: relative; }
+.option input { position: absolute; opacity: 0; width: 1px; height: 1px; }

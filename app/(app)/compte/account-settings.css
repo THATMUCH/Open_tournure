@@ -1,0 +1,8 @@
+/* compte */
+.account-card { max-width: 960px; }
+.account-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-s); }
+.account-avatar {
+  display: inline-flex; width: 3rem; height: 3rem; border-radius: var(--radius-m);
+  background: var(--surface-default); color: var(--action-primary);
+}
+@media (max-width: 640px) { .account-grid { grid-template-columns: 1fr; } }

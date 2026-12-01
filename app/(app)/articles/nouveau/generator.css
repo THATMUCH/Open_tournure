@@ -1,0 +1,18 @@
+/* generator */
+.generator-steps { list-style: none; margin: 0; padding: 0 0 var(--space-s); border-bottom: 1px solid var(--surface-default); }
+.generator-step-line { width: 36px; height: 1px; background: var(--status-disabled); }
+.generator-steps-end { margin-left: auto; }
+.generator-keyword { min-height: 58px; }
+.generator-grip { color: var(--text-link); cursor: grab; display: inline-flex; }
+.generator-advanced-toggle { cursor: pointer; min-height: 40px; display: flex; }
+.generator-plan-footer { padding-top: var(--space-s); border-top: 1px solid var(--surface-default); }
+.generator-mini-btn { min-height: 30px; }
+.generator-suggestion { padding: var(--space-xs) 0; border-bottom: 1px solid var(--surface-default); }
+.generator-suggestion-add { color: var(--action-primary); }
+.generator-preview-bar { padding: calc(var(--space-s) * .75) var(--space-s); border-bottom: 1px solid var(--surface-default); }
+.generator-step { font-weight: var(--fw-regular); color: var(--text-link); }
+.generator-step[aria-current="step"] { font-weight: var(--fw-bold); color: var(--text-default); }
+.generator-step-dot { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border: 1.5px solid var(--status-disabled); border-radius: 50%; background: transparent; color: var(--action-primary); font-size: var(--fs-xs); font-weight: var(--fw-bold); }
+.generator-step-dot.is-on { border: 0; background: var(--action-primary); color: var(--text-invert); }
+.generator-step-dot.is-done { border: 0; background: var(--surface-default); }
+.generator-sub { margin-left: var(--space-l); }

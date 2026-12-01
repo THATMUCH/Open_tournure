@@ -1,0 +1,3 @@
+/* Squelette de chargement */
+.skeleton { background: linear-gradient(90deg, var(--surface-default) 0%, var(--background) 50%, var(--surface-default) 100%); background-size: 200% 100%; border-radius: var(--radius-m); animation: shimmer 1.4s ease-in-out infinite; }
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
