@@ -33,7 +33,7 @@ type GeneratorState = Draft & {
   /** Repart d'un brouillon vierge ; arrête une rédaction en cours. */
   reset: (fields?: Partial<Draft>) => void;
   proposePlan: (ctx: Context) => Promise<void>;
-  write: (ctx: Context & { onCreditsLeft: (left: number) => void; onFinish: () => void }) => Promise<void>;
+  write: (ctx: Context & { onCreditsLeft: (left: number | null) => void; onFinish: () => void }) => Promise<void>;
   abort: () => void;
 };
 
@@ -86,8 +86,11 @@ export const useGeneratorStore = create<GeneratorState>()((set, get) => ({
         throw new Error(data.error);
       }
       set({ articleId: res.headers.get("X-Article-Id") });
-      const left = Number(res.headers.get("X-Credits-Left"));
-      if (Number.isFinite(left)) onCreditsLeft(left);
+      const rawLeft = res.headers.get("X-Credits-Left");
+      if (rawLeft !== null) {
+        const left = rawLeft.trim() === "" ? null : Number(rawLeft);
+        if (left === null || Number.isFinite(left)) onCreditsLeft(left);
+      }
       const reader = res.body.getReader();
       const decoder = new TextDecoder();
       for (;;) {

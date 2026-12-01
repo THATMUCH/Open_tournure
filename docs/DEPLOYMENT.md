@@ -28,8 +28,8 @@ Small in-memory caches (Search Console) are per process. One Node process is the
 
 ## Secrets
 
-Never commit `.env`, `.env.local` or a filled `.mcp.json`. The service role key, Stripe secret, SMTP password and encryption key are server-only.
+Never commit `.env`, `.env.local` or a filled `.mcp.json`. The service role key, SMTP password, AI provider keys and encryption key are server-only.
 
 ## Optional services
 
-Stripe, SMTP, Google OAuth and the image API can be left empty. Behaviour is described in [INTEGRATIONS.md](INTEGRATIONS.md).
+SMTP, Google OAuth, the image API and optional usage quotas (`MONTHLY_*_LIMIT`, `MAX_SITES`) can be left empty. Behaviour is described in [INTEGRATIONS.md](INTEGRATIONS.md).

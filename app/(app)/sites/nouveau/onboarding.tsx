@@ -11,7 +11,6 @@ import { TagInput } from "@/components/molecules/tag-input";
 import { writeActiveSiteCookie } from "@/lib/active-site";
 import { completeness } from "@/lib/completeness";
 import { useSession } from "@/lib/stores/session-store";
-import { MAX_PROFILES } from "@/lib/limits";
 import type { Source, ImageStyle } from "@/lib/types";
 import "./onboarding.css";
 import { ProgressBar } from "@/components/atoms/progress-bar";
@@ -23,7 +22,7 @@ type Draft = {
   tones: string[]; address: "tu" | "vous"; content_language?: ContentLanguage; words_preferred: string[]; sample: string; image_style?: ImageStyle;
 };
 
-export function Onboarding({ locked = false }: { locked?: boolean }) {
+export function Onboarding({ locked = false, maxSites = null }: { locked?: boolean; maxSites?: number | null }) {
   const router = useRouter();
   const locale = useLocale();
   const [step, setStep] = useState<1 | 2 | 3>(1);
@@ -43,7 +42,7 @@ export function Onboarding({ locked = false }: { locked?: boolean }) {
       const res = await fetch("/api/profils/analyse", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url }) });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);
-      if (typeof data.analysesLeft === "number") setAnalysesLeft(data.analysesLeft);
+      if (res.ok && (data.analysesLeft === null || typeof data.analysesLeft === "number")) setAnalysesLeft(data.analysesLeft);
       setDraft({ ...data.suggestion, site_url: data.pages[0]?.url ?? url, offers: data.suggestion.offers ?? [], tones: (data.suggestion.tones ?? []).slice(0, 3), words_preferred: data.suggestion.words_preferred ?? [], image_style: data.image_style });
       setPages(data.pages);
       setStep(2);
@@ -77,11 +76,11 @@ export function Onboarding({ locked = false }: { locked?: boolean }) {
   const set = <K extends keyof Draft>(k: K, v: Draft[K]) => setDraft((d) => (d ? { ...d, [k]: v } : d));
   const pct = draft ? completeness({ ...draft, words_avoided: [], instructions: "", keywords: [], sources: pages.slice(0, 5), examples: [], author: {} }).pct : 0;
 
-  if (locked && step !== 3 && !createdId) {
+  if (locked && step !== 3 && !createdId && maxSites !== null) {
     return (
       <div className="card empty">
-        <h1 className="fs-xl">Vous avez atteint {MAX_PROFILES} sites sur {MAX_PROFILES}.</h1>
-        <p className="muted measure-520">Votre abonnement inclut {MAX_PROFILES} sites. Supprimez-en un depuis « Modifier » pour en créer un autre.</p>
+        <h1 className="fs-xl">Vous avez atteint {maxSites} sites sur {maxSites}.</h1>
+        <p className="muted measure-520">Cette instance limite le nombre de sites à {maxSites}. Supprimez-en un pour en créer un autre.</p>
         <Link className="btn btn-primary" href="/sites">Voir mes sites</Link>
       </div>
     );

@@ -23,7 +23,6 @@
     "team": "Team",
     "sites": "My sites",
     "account": "My account",
-    "billing": "Subscription",
     "settings": "Settings",
     "signOut": "Sign out"
   },
@@ -44,12 +43,10 @@
     "COMPTE_AVEC_PROFILS": "This account already has its own sites. Join the team with another email address.",
     "EQUIPE_COMPLETE": "This team is full (5 members at most).",
     "SITE_DEJA_UTILISE": "This site is already managed by another Tournure account. Ask its owner to invite you: Team, then Invite a member.",
-    "PROFILS_LIMITE": "Your subscription includes {max} sites at most. Delete a site before adding another.",
+    "PROFILS_LIMITE": "This server limits workspaces to {max} sites. Delete a site before adding another.",
     "QUOTA_INCONNU": "That quota does not exist.",
     "PARAMETRES_INVALIDES": "Invalid parameters.",
     "unknownInvite": "The invitation could not be accepted. Try again.",
-    "trial_over": "Your free trial is over. Choose a plan on the Subscription page to continue.",
-    "no_subscription": "No active subscription. Choose a plan on the Subscription page.",
     "quota_credit": "You have reached your article quota for this month.",
     "quota_image": "You have reached your image quota for this month.",
     "quota_analysis": "You have reached your analysis quota for this month."

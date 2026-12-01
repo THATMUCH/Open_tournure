@@ -357,10 +357,12 @@ export function Content({ site, initialTopics, initialArticles, hasGsc, missingT
             ) : <Link className="btn btn-secondary btn-sm self-start" href="/connexions">Connecter un site</Link>}
           </div>
         )}
-        {(accepted.length > 0 || running) && (
-          <p className={`alert ${accepted.length > credits ? "alert-warn" : "alert-info"} content-alert-inset`}>
-            {running ? "La rédaction continue si vous changez de page, mais pas si vous fermez l’onglet (environ une minute par article). " : ""}
-            Chaque article utilise 1 crédit : il vous en reste {credits}.{accepted.length > credits ? " La rédaction s’arrêtera quand il n’y en aura plus." : ""}
+        {(running || (accepted.length > 0 && credits !== null)) && (
+          <p className={`alert ${credits !== null && accepted.length > credits ? "alert-warn" : "alert-info"} content-alert-inset`}>
+            {running ? "La rédaction continue si vous changez de page, mais pas si vous fermez l’onglet (environ une minute par article)." : ""}
+            {credits !== null
+              ? `${running ? " " : ""}Chaque article utilise 1 crédit : il vous en reste ${credits}.${accepted.length > credits ? " La rédaction s’arrêtera quand il n’y en aura plus." : ""}`
+              : ""}
           </p>
         )}
 

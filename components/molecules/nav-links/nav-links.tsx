@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
-import { Account, Articles, Connections, Dashboard, Opportunities, SiteSettings, Sites, Subscription, Team } from "../../atoms/icons";
+import { Account, Articles, Connections, Dashboard, Opportunities, SiteSettings, Sites, Team } from "../../atoms/icons";
 import { useSession } from "@/lib/stores/session-store";
 import "./nav-links.css";
 
@@ -16,7 +16,6 @@ const PRODUIRE = [
 /** Settings opened from the gear, next to the account. */
 export const REGLAGES = [
   { href: "/compte", key: "account", icon: <Account /> },
-  { href: "/abonnement", key: "billing", icon: <Subscription /> },
 ] as const;
 
 export const isActive = (path: string, href: string) => {

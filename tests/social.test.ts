@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import { LINK_PLACEHOLDER, NETWORKS, normalizePosts, socialPrompt } from "../lib/social";
-import { SOCIAL_LOCKED, canUseSocial } from "../lib/plans";
 
 describe("normalizePosts", () => {
   it("garde un texte par réseau demandé et ignore les autres", () => {
@@ -43,13 +42,5 @@ describe("socialPrompt", () => {
     expect(user).toContain("- instagram :");
     expect(user).not.toContain("- linkedin :");
     expect(user).toContain("plus direct");
-  });
-});
-
-describe("forfait", () => {
-  it("réserve les textes pour les réseaux sociaux au forfait Complet", () => {
-    expect(canUseSocial("image")).toBe(true);
-    expect(canUseSocial("essentiel")).toBe(false);
-    expect(SOCIAL_LOCKED).toContain("Complet");
   });
 });

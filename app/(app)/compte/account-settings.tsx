@@ -143,7 +143,7 @@ function AiModelForm({ models, selected, effective, editable }: AiSettings) {
     <form onSubmit={submit} className="card card-pad stack gap-m p-l account-card" aria-labelledby="account-ai-title">
       <div className="stack gap-xxs">
         <h2 id="account-ai-title" className="fs-l">Modèle d’IA</h2>
-        <span className="muted">Le modèle qui rédige vos plans, articles et textes pour les réseaux. Vos crédits ne changent pas.</span>
+        <span className="muted">Le modèle utilisé pour rédiger vos plans, articles et textes pour les réseaux.</span>
       </div>
       {models.length === 0 ? (
         <p className="alert alert-info" role="status">Aucun fournisseur d’IA n’est configuré sur ce serveur. Renseignez au moins une clé API dans la configuration.</p>

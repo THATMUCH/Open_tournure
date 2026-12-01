@@ -1,6 +1,6 @@
 import {
   IconAdjustmentsHorizontal, IconArrowBackUp, IconArrowForwardUp, IconBold, IconBrandLinkedin, IconItalic, IconLink, IconList, IconListNumbers, IconQuote,
-  IconBulb, IconCheck, IconChevronDown, IconChevronUp, IconCreditCard, IconDots, IconFileText, IconGripVertical, IconLayoutDashboard, IconLoader2,
+  IconBulb, IconCheck, IconChevronDown, IconChevronUp, IconDots, IconFileText, IconGripVertical, IconLayoutDashboard, IconLoader2,
   IconLogout, IconMoon, IconPlug, IconPlus, IconSelector, IconSettings, IconSun, IconTarget, IconTrash, IconUserCircle, IconUsers, IconWorld, IconX,
 } from "@tabler/icons-react";
 import { SiFacebook, SiGooglesearchconsole, SiInstagram, SiSanity, SiWordpress, SiX } from "@icons-pack/react-simple-icons";
@@ -37,7 +37,6 @@ export const SiteSettings = ({ size = 18 }: P) => <IconAdjustmentsHorizontal siz
 export const Team = ({ size = 18 }: P) => <IconUsers size={size} />;
 export const Sites = ({ size = 18 }: P) => <IconWorld size={size} />;
 export const Account = ({ size = 18 }: P) => <IconUserCircle size={size} />;
-export const Subscription = ({ size = 18 }: P) => <IconCreditCard size={size} />;
 export const SignOut = ({ size = 18 }: P) => <IconLogout size={size} />;
 
 /** Logos de marque : Simple Icons. Seul LinkedIn vient de Tabler (retiré de Simple Icons à la demande de la marque). */

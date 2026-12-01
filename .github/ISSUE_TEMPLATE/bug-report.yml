@@ -30,6 +30,6 @@ body:
     id: environment
     attributes:
       label: Environment
-      description: Browser, Node version, and whether Stripe, SMTP or image generation is configured.
+      description: Browser, Node version, and whether SMTP, Search Console or image generation is configured.
     validations:
       required: true

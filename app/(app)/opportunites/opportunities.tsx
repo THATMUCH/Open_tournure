@@ -13,7 +13,7 @@ import "./opportunities.css";
 const looksLikeSite = (s: string) => /^(https?:\/\/)?[^\s/]+\.[a-z]{2,}(\/\S*)?$/i.test(s.trim());
 
 export function Opportunities({ initial, missingTable, analysesLeft: initialLeft, analysesTotal, competitorsByProfile }: {
-  initial: KeywordOpportunity[]; missingTable: boolean; analysesLeft: number; analysesTotal: number; competitorsByProfile: Record<string, string[]>;
+  initial: KeywordOpportunity[]; missingTable: boolean; analysesLeft: number | null; analysesTotal: number | null; competitorsByProfile: Record<string, string[]>;
 }) {
   const t = useTranslations("nav");
   const profiles = useSession((s) => s.profiles);
@@ -85,7 +85,12 @@ export function Opportunities({ initial, missingTable, analysesLeft: initialLeft
         </div>
         <div className="row wrap gap-s">
           <button type="button" className="btn btn-primary" onClick={analyse} disabled={busy || left === 0}>{busy ? <Spinner size={16} /> : null}{busy ? "Analyse en cours…" : "Chercher des mots-clés"}</button>
-          <span className="hint">Utilise 1 analyse · il vous en reste {left} sur {analysesTotal} ce mois-ci.{busy ? " Comptez 30 secondes à une minute." : ""}</span>
+          <span className="hint">
+            {analysesTotal !== null && left !== null
+              ? `Utilise 1 analyse · il vous en reste ${left} sur ${analysesTotal} ce mois-ci.`
+              : "Analyse illimitée sur cette instance."}
+            {busy ? " Comptez 30 secondes à une minute." : ""}
+          </span>
         </div>
         {error && <p className="alert alert-error" role="alert">{error}</p>}
         {problems.length > 0 && <div className="alert alert-warn" role="status"><strong>Lecture partielle</strong>{problems.map((p) => <span key={p}>{p}</span>)}</div>}

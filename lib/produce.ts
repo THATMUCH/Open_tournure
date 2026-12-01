@@ -1,7 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { aiFor } from "./ai";
 import { contentLanguage } from "./content-language";
-import { consumeQuota, quotaLeft, quotaMessage } from "./credits";
+import { consumeQuota, hasQuota, quotaLeft, quotaMessage } from "./credits";
 import { typographicApostrophes } from "./format";
 import { PLAN_SCHEMA, normalizePlan, type Plan } from "./plan";
 import { planPrompt, writePrompt } from "./prompts";
@@ -9,7 +9,7 @@ import { analyse, countWords, plainText } from "./seo";
 import type { BrandProfile, StrategyTopic } from "./types";
 
 export type ProduceResult =
-  | { ok: true; articleId: string; creditsLeft: number }
+  | { ok: true; articleId: string; creditsLeft: number | null }
   | { ok: false; reason: "no_credits" | "not_ready" | "failed"; message: string };
 
 /**
@@ -30,7 +30,7 @@ export async function produceTopic(supabase: SupabaseClient, userId: string, top
   // Quota vérifié avant, consommé après le succès : un échec ne coûte rien
   const { state, error: creditError } = await quotaLeft(supabase, "credit");
   if (creditError || !state) { await release("valide"); return { ok: false, reason: "failed", message: "Quota indisponible, réessayez." }; }
-  if (state.left <= 0) { await release("valide"); return { ok: false, reason: "no_credits", message: quotaMessage("credit", state.reason) }; }
+  if (!hasQuota(state)) { await release("valide"); return { ok: false, reason: "no_credits", message: quotaMessage("credit", state.reason) }; }
 
   try {
     const ai = await aiFor(supabase);
@@ -54,7 +54,8 @@ export async function produceTopic(supabase: SupabaseClient, userId: string, top
 
     await supabase.from("strategy_topics").update({ status: "pret", article_id: article.id }).eq("id", topicId);
     const { state: after } = await consumeQuota(supabase, "credit");
-    return { ok: true, articleId: article.id, creditsLeft: Math.max(0, after?.left ?? state.left - 1) };
+    const nextLeft = after ? (after.left === null ? null : Math.max(0, after.left)) : (state.left === null ? null : Math.max(0, state.left - 1));
+    return { ok: true, articleId: article.id, creditsLeft: nextLeft };
   } catch (e) {
     await release("echec");
     return { ok: false, reason: "failed", message: e instanceof Error ? e.message : "Production impossible" };

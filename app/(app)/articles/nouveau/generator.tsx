@@ -8,6 +8,7 @@ import { renderMarkdown } from "@/lib/markdown";
 import { useLocale } from "next-intl";
 import { contentLanguage } from "@/lib/content-language";
 import { intlTag } from "@/i18n/config";
+import { quotaMessage } from "@/lib/credits";
 import { analyse } from "@/lib/seo";
 import { nextRowId, useGeneratorStore } from "@/lib/stores/generator-store";
 import { selectCreditsLeft, useSession } from "@/lib/stores/session-store";
@@ -15,7 +16,9 @@ import { INTENT_LABEL, type Intent } from "@/lib/types";
 import "./generator.css";
 import { ProgressBar } from "@/components/atoms/progress-bar";
 
-export function Generator({ initialKeyword }: { initialKeyword?: string }) {
+export type BlockedReason = "quota";
+
+export function Generator({ initialKeyword, blockedReason = null }: { initialKeyword?: string; blockedReason?: BlockedReason | null }) {
   const profiles = useSession((s) => s.profiles);
   const activeProfileId = useSession((s) => s.activeProfileId);
   const router = useRouter();
@@ -72,6 +75,16 @@ export function Generator({ initialKeyword }: { initialKeyword?: string }) {
   const inPlan = (t: string) => rows.some((r) => r.text.toLowerCase() === t.toLowerCase());
   const pct = profile.completeness;
 
+  if (blockedReason && step === 1 && !streaming && !articleId && !content) {
+    return (
+      <div className="card empty">
+        <h1 className="fs-xl">Quota d’articles atteint.</h1>
+        <p className="muted">{quotaMessage("credit", blockedReason)}</p>
+        <Link className="btn btn-primary" href="/tableau-de-bord">Retour au tableau de bord</Link>
+      </div>
+    );
+  }
+
   return (
     <>
       <ol aria-label="Étapes" className="row wrap gap-xs generator-steps">
@@ -87,7 +100,13 @@ export function Generator({ initialKeyword }: { initialKeyword?: string }) {
             </li>
           );
         })}
-        <li className="generator-steps-end"><span className="badge badge-neutral">{creditsLeft} article{creditsLeft > 1 ? "s" : ""} restant{creditsLeft > 1 ? "s" : ""}</span></li>
+        <li className="generator-steps-end">
+          <span className="badge badge-neutral">
+            {creditsLeft !== null
+              ? `${creditsLeft} article${creditsLeft > 1 ? "s" : ""} restant${creditsLeft > 1 ? "s" : ""}`
+              : "Accès illimité"}
+          </span>
+        </li>
       </ol>
 
       {error && <p className="alert alert-error" role="alert">{error}</p>}
@@ -188,8 +207,8 @@ export function Generator({ initialKeyword }: { initialKeyword?: string }) {
             </details>
             <div className="row wrap justify-between gap-sm generator-plan-footer">
               <button type="button" className="btn btn-ghost btn-lg" onClick={() => patch({ step: 1 })}>Revenir</button>
-              <button type="button" className="btn btn-primary btn-lg" disabled={!rows.length || !title.trim() || creditsLeft < 1} onClick={write}>
-                {creditsLeft < 1 ? "Quota du mois atteint" : "Rédiger l’article"}
+              <button type="button" className="btn btn-primary btn-lg" disabled={!rows.length || !title.trim() || (creditsLeft !== null && creditsLeft < 1)} onClick={write}>
+                {creditsLeft !== null && creditsLeft < 1 ? "Quota du mois atteint" : "Rédiger l’article"}
               </button>
             </div>
           </section>

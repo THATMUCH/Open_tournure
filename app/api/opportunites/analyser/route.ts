@@ -1,6 +1,6 @@
 import { api, dbError, fail } from "@/lib/api";
 import { readCompetitor } from "@/lib/competitor";
-import { consumeQuota, quotaLeft, quotaMessage } from "@/lib/credits";
+import { consumeQuota, hasQuota, quotaLeft, quotaMessage } from "@/lib/credits";
 import { accessTokenFrom, queries } from "@/lib/gsc";
 import { keepAliveJson } from "@/lib/keepalive";
 import { aiFor } from "@/lib/ai";
@@ -21,7 +21,7 @@ export const POST = api({ body: analyseBody, limit: ["opportunites", 20, 3600] }
   // Quota vérifié avant, consommé après les pistes enregistrées : une analyse qui échoue ne coûte rien
   const { state, error: creditError } = await quotaLeft(supabase, "analysis");
   if (creditError || !state) return dbError(creditError ?? { message: "quota illisible" }, "opportunites.quota");
-  if (state.left <= 0) return fail(402, quotaMessage("analysis", state.reason));
+  if (!hasQuota(state)) return fail(402, quotaMessage("analysis", state.reason));
 
   return keepAliveJson(async () => {
     const [gscConn, { data: topics }, { data: articles }, { data: known }] = await Promise.all([
@@ -54,7 +54,8 @@ export const POST = api({ body: analyseBody, limit: ["opportunites", 20, 3600] }
       .insert(found.map((o) => ({ profile_id: profile.id, ...o }))).select("*");
     if (error) dbError(error, "opportunites.insert");
     const { state: after } = await consumeQuota(supabase, "analysis");
-    return { opportunities: saved, analysesLeft: Math.max(0, after?.left ?? state.left - 1), problems, competitorsRead: read.map((r) => ({ domain: r.domain, pages: r.pagesRead, urls: r.urlsFound })) };
+    const analysesLeft = after ? (after.left === null ? null : Math.max(0, after.left)) : (state.left === null ? null : Math.max(0, state.left - 1));
+    return { opportunities: saved, analysesLeft, problems, competitorsRead: read.map((r) => ({ domain: r.domain, pages: r.pagesRead, urls: r.urlsFound })) };
   });
 });
 

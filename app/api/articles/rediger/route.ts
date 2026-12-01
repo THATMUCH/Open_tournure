@@ -1,6 +1,6 @@
 import { aiFor } from "@/lib/ai";
 import { api, dbError, fail } from "@/lib/api";
-import { consumeQuota, quotaLeft, quotaMessage } from "@/lib/credits";
+import { consumeQuota, hasQuota, quotaLeft, quotaMessage } from "@/lib/credits";
 import { writePrompt } from "@/lib/prompts";
 import { typographicApostrophes } from "@/lib/format";
 import { writeBody } from "@/lib/schemas";
@@ -16,8 +16,8 @@ export const POST = api({ body: writeBody, limit: ["rediger", 30, 3600] }, async
   // Un article rédigé = un article du quota. Vérifié avant, consommé après la rédaction réussie : un échec ne coûte rien.
   const { state, error: creditError } = await quotaLeft(supabase, "credit");
   if (creditError || !state) return dbError(creditError ?? { message: "quota illisible" }, "rediger.credit");
-  if (state.left <= 0) return fail(402, quotaMessage("credit", state.reason));
-  const left = state.left - 1;
+  if (!hasQuota(state)) return fail(402, quotaMessage("credit", state.reason));
+  const left = state.left === null ? null : Math.max(0, state.left - 1);
 
   const ai = await aiFor(supabase);
   const { data: article, error } = await supabase
@@ -63,7 +63,7 @@ export const POST = api({ body: writeBody, limit: ["rediger", 30, 3600] }, async
       "Content-Type": "text/plain; charset=utf-8",
       "Cache-Control": "no-store",
       "X-Article-Id": article.id,
-      "X-Credits-Left": String(left),
+      "X-Credits-Left": left === null ? "" : String(left),
     },
   });
 });

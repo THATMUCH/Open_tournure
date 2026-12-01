@@ -3,8 +3,7 @@ import { randomUUID } from "node:crypto";
 import { aiError, api, dbError, fail } from "@/lib/api";
 import { aiFor } from "@/lib/ai";
 import { generateImage, imagePrompt } from "@/lib/images";
-import { consumeQuota, quotaLeft, quotaMessage } from "@/lib/credits";
-import { INLINE_IMAGES_LOCKED, canUseInlineImages } from "@/lib/plans";
+import { consumeQuota, hasQuota, quotaLeft, quotaMessage } from "@/lib/credits";
 import { imageBody } from "@/lib/schemas";
 import type { Article, BrandProfile } from "@/lib/types";
 
@@ -13,10 +12,6 @@ export const maxDuration = 120;
 /** Génère une image à la une (la sélectionne) ou une image pour une section du texte. Chaque génération utilise 1 image du quota. */
 export const POST = api({ body: imageBody, limit: ["image", 60, 3600] }, async ({ supabase, body, params }) => {
   const kind = body.kind === "inline" ? "inline" : "cover";
-  if (kind === "inline") {
-    const { data: acc } = await supabase.from("accounts").select("plan").maybeSingle<{ plan: string }>();
-    if (!canUseInlineImages(acc?.plan)) return fail(403, INLINE_IMAGES_LOCKED);
-  }
   const { data: article } = await supabase.from("articles").select("*").eq("id", params.id).maybeSingle<Article>();
   if (!article) return fail(404, "Article introuvable");
   if (!article.content_md.trim()) return fail(400, "Rédigez d'abord l'article : l'image s'appuie sur son contenu.");
@@ -33,9 +28,12 @@ export const POST = api({ body: imageBody, limit: ["image", 60, 3600] }, async (
   }
 
   // Quota vérifié avant, consommé après l'image enregistrée : un échec de génération ne coûte rien
+  if (!process.env.GOOGLE_AI_API_KEY?.trim()) {
+    return fail(502, "GOOGLE_AI_API_KEY manquante dans .env.local : la génération d’images n’est pas configurée.");
+  }
   const { state, error: creditError } = await quotaLeft(supabase, "image");
   if (creditError || !state) return dbError(creditError ?? { message: "quota illisible" }, "images.quota");
-  if (state.left <= 0) return fail(402, quotaMessage("image", state.reason));
+  if (!hasQuota(state)) return fail(402, quotaMessage("image", state.reason));
 
   try {
     const ai = await aiFor(supabase);
@@ -55,7 +53,7 @@ export const POST = api({ body: imageBody, limit: ["image", 60, 3600] }, async (
     }
     const url = supabase.storage.from("article-images").getPublicUrl(path).data.publicUrl;
     const { state: after } = await consumeQuota(supabase, "image");
-    const left = Math.max(0, after?.left ?? state.left - 1);
+    const left = after ? (after.left === null ? null : Math.max(0, after.left)) : (state.left === null ? null : Math.max(0, state.left - 1));
     return NextResponse.json({ image: { ...row, url }, imagesLeft: left, markdown: `![${alt.replace(/[\[\]]/g, "")}](${url})` });
   } catch (e) {
     return aiError(e, "images.generate", "La création de l’image a échoué, réessayez. Votre quota n’a pas été entamé.");

@@ -11,7 +11,7 @@ type ProductionState = {
   errors: Record<string, string>;
   /** Changements de statut faits par la boucle ; la page les reporte dans sa liste de sujets. */
   patches: Patches;
-  start: (queue: StrategyTopic[], onCreditsLeft: (left: number) => void) => Promise<void>;
+  start: (queue: StrategyTopic[], onCreditsLeft: (left: number | null) => void) => Promise<void>;
   stop: () => void;
   /** Note une erreur sur un sujet (envoi vers le site, par exemple). */
   setTopicError: (id: string, message: string) => void;
@@ -21,7 +21,7 @@ type ProductionState = {
 
 let stopRequested = false;
 
-type ProduceReply = { ok?: boolean; reason?: string; message?: string; articleId?: string; creditsLeft?: number; error?: string };
+type ProduceReply = { ok?: boolean; reason?: string; message?: string; articleId?: string; creditsLeft?: number | null; error?: string };
 
 async function produce(topicId: string): Promise<ProduceReply> {
   const res = await fetch("/api/strategie/produire", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ topic_id: topicId }) });
@@ -56,7 +56,7 @@ export const useProductionStore = create<ProductionState>()((set, get) => ({
       try {
         const data = await produce(t.id);
         if (data.ok) {
-          ok++; patch(t.id, { status: "pret", article_id: data.articleId }); onCreditsLeft(data.creditsLeft ?? 0);
+          ok++; patch(t.id, { status: "pret", article_id: data.articleId }); onCreditsLeft(data.creditsLeft ?? null);
         } else if (data.reason === "no_credits") {
           patch(t.id, { status: "valide" }); message = data.message ?? ""; break;
         } else {
