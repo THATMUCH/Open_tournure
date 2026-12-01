@@ -20,4 +20,10 @@ jobs:
       - uses: github/codeql-action/init@v3
         with:
           languages: javascript-typescript
+      # The queries still run. Uploading the SARIF needs GitHub code scanning,
+      # which this private repository does not have enabled. Repository settings
+      # stay unchanged. Switch this to "always" once code scanning is available
+      # (it is included for public repositories).
       - uses: github/codeql-action/analyze@v3
+        with:
+          upload: never

@@ -20,3 +20,4 @@ For a code of conduct report, use the same private form and say that it is a con
 
 - This project is provided without warranty and has not had an independent security audit.
 - Secret detection is not a substitute for reviewing what you commit. CI runs gitleaks on pull requests.
+- CodeQL runs on pull requests. Publishing those results to the Security tab needs code scanning enabled on the repository. Until then the workflow keeps the analysis and does not upload it.
