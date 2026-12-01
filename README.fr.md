@@ -4,6 +4,8 @@ Des articles SEO qui sonnent comme votre marque. Application Next.js, avec Supab
 
 L'interface est en français et en anglais. La première visite suit la langue du navigateur, et retombe sur le français. Le choix est gardé dans le cookie `NEXT_LOCALE`. La langue des articles se choisit pour chaque site : elle est indépendante de la langue de l'interface.
 
+![Aperçu du tableau de bord Tournure](docs/screenshots/fr/dashboard.webp)
+
 ## Ce que fait l'application
 
 - Connexion par lien magique (Supabase Auth, sans mot de passe).
@@ -12,15 +14,72 @@ L'interface est en français et en anglais. La première visite suit la langue d
 - Réécriture d'un passage dans la voix de la marque.
 - Bibliothèque, export Markdown, HTML, Word et PDF.
 - Publication vers WordPress (mot de passe d'application, chiffré avant stockage) ou Sanity.
-- Invitations d'équipe, abonnements Stripe, et Search Console en option.
+- Invitations d'équipe, images d'illustration par section, posts réseaux sociaux, et Search Console en option.
+
+## Captures d'écran
+
+Chaque écran existe en thème clair et sombre, avec bascule instantanée entre français et anglais.
+
+<table>
+  <tr>
+    <td width="50%">
+      <img src="docs/screenshots/fr/dashboard-dark.webp" alt="Tableau de bord en thème sombre" />
+      <br /><sub><strong>Tableau de bord (thème sombre)</strong> — Vue mensuelle, complétude du site et derniers articles.</sub>
+    </td>
+    <td width="50%">
+      <img src="docs/screenshots/fr/site-onboarding.webp" alt="Création guidée d'un site" />
+      <br /><sub><strong>Création guidée de site</strong> — Extraction du ton et des offres à partir d'une URL.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <img src="docs/screenshots/fr/brand-profile.webp" alt="Profil éditorial de la marque" />
+      <br /><sub><strong>Profil de marque</strong> — Identité, ton, règles SEO, sources de vérité et auteur.</sub>
+    </td>
+    <td width="50%">
+      <img src="docs/screenshots/fr/article-generator.webp" alt="Générateur d'article en trois étapes" />
+      <br /><sub><strong>Générateur d'article</strong> — Choix du mot-clé, plan H2/H3 modifiable et sous-thèmes attendus.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <img src="docs/screenshots/fr/article-editor.webp" alt="Éditeur d'article avec panneau SEO en thème clair" />
+      <br /><sub><strong>Éditeur et score SEO</strong> — Lisibilité Kandel-Moles, densité du mot-clé et illustrations.</sub>
+    </td>
+    <td width="50%">
+      <img src="docs/screenshots/fr/article-editor-dark.webp" alt="Éditeur d'article avec panneau SEO en thème sombre" />
+      <br /><sub><strong>Éditeur (thème sombre)</strong> — Aperçu éditorial complet avec calcul SEO en direct.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <img src="docs/screenshots/fr/content-list.webp" alt="Calendrier éditorial et liste de contenus" />
+      <br /><sub><strong>Calendrier éditorial</strong> — Suivi des idées, sujets validés, brouillons CMS et publications.</sub>
+    </td>
+    <td width="50%">
+      <img src="docs/screenshots/fr/opportunities.webp" alt="Opportunités de mots-clés concurrents et Google" />
+      <br /><sub><strong>Opportunités SEO</strong> — Pistes issues de vos concurrents et des suggestions Google.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <img src="docs/screenshots/fr/account-ai-models.webp" alt="Sélecteur de modèle d'IA dans le compte" />
+      <br /><sub><strong>Sélecteur de modèle d'IA</strong> — Choix par utilisateur parmi les fournisseurs configurés.</sub>
+    </td>
+    <td width="50%">
+      <img src="docs/screenshots/fr/team.webp" alt="Gestion d'équipe et liens d'invitation" />
+      <br /><sub><strong>Équipe</strong> — Sites partagés et liens d'invitation copiables (avec ou sans SMTP).</sub>
+    </td>
+  </tr>
+</table>
 
 ## Prérequis
 
 - Node.js 22 ou plus récent
-- Un projet [Supabase](https://supabase.com)
-- Une clé API d'au moins un fournisseur d'IA : [Anthropic](https://console.anthropic.com), [OpenAI](https://platform.openai.com), Google Gemini, [Mistral](https://console.mistral.ai), ou tout endpoint compatible OpenAI (Ollama, OpenRouter…). Chaque utilisateur choisit son modèle dans son compte.
+- [Supabase](https://supabase.com) (projet hébergé, ou en local avec la [CLI Supabase](https://supabase.com/docs/guides/local-development/cli/getting-started) et Docker)
+- Une clé API d'au moins un fournisseur d'IA : [Anthropic](https://console.anthropic.com), [OpenAI](https://platform.openai.com), Google Gemini, [Mistral](https://console.mistral.ai), ou tout endpoint compatible OpenAI (Ollama, OpenRouter…). Chaque utilisateur choisit son modèle dans son compte. Pour essayer tout le parcours sans clé API, ajoutez `AI_DEMO_MODE=1` dans `.env.local` (réponses simulées).
 
-En option : Stripe, un serveur SMTP, OAuth Google (Search Console), une clé Gemini (images d'articles). Sans ces réglages, le reste de l'application fonctionne. Voir [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md).
+L'instance auto-hébergée est illimitée par défaut. En option : un serveur SMTP, OAuth Google (Search Console), une clé Gemini (images d'articles), ou des plafonds via variables d'environnement (`MONTHLY_ARTICLES_LIMIT`, `MONTHLY_IMAGES_LIMIT`, `MONTHLY_ANALYSES_LIMIT`, `MAX_SITES`). Sans ces réglages, le reste de l'application fonctionne. Voir [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md).
 
 ## Démarrer
 
@@ -31,6 +90,18 @@ npm run dev                  # http://localhost:3000
 ```
 
 ### 1. Supabase
+
+**En local (recommandé pour tester l'application) :**
+
+1. Installez Docker et la CLI Supabase, puis démarrez la pile locale (les fichiers de `supabase/migrations/` sont appliqués automatiquement et `supabase/config.toml` préconfigure les redirections d'authentification) :
+   ```bash
+   supabase start
+   supabase status -o env
+   ```
+2. Copiez `API_URL` et `ANON_KEY` dans `.env.local` sous `NEXT_PUBLIC_SUPABASE_URL` et `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+3. Les e-mails de connexion par lien magique sont interceptés en local dans Mailpit sur `http://127.0.0.1:54324`.
+
+**Avec un projet Supabase hébergé :**
 
 1. Créez un projet. Dans l'éditeur SQL, exécutez chaque fichier de `supabase/migrations/` dans l'ordre.
 2. Authentication > URL configuration : indiquez l'URL du site et ajoutez `<origine>/auth/callback` aux URL de redirection.
@@ -56,7 +127,7 @@ npm run build
 ```
 app/            pages (App Router) et routes API
 components/     interface
-lib/            prompts, score SEO, publication, paiement
+lib/            prompts, score SEO, publication, quotas
 messages/       catalogues français et anglais (next-intl)
 supabase/       schéma et sécurité des lignes
 ```
@@ -78,7 +149,7 @@ Voir [NOTICE](NOTICE).
 
 ## Mise en production
 
-N'importe quel hébergeur Node.js 22. Les étapes, les variables et les délais des longues requêtes sont dans [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). Stripe est décrit dans [docs/STRIPE.md](docs/STRIPE.md).
+N'importe quel hébergeur Node.js 22. Les étapes, les variables et les délais des longues requêtes sont dans [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ## Contribuer
 

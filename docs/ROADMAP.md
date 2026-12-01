@@ -4,8 +4,8 @@ This is a direction, not a commitment. Proposals go through [Discussions](https:
 
 ## Now
 
-- French and English interface, with a per-site article language (French prompts and Kandel–Moles, English prompts and Flesch).
-- WordPress and Sanity publishing, Stripe, teams, Search Console.
+- French and English interface ([English preview](screenshots/en/article-editor.webp), [aperçu français](screenshots/fr/article-editor.webp)), with a per-site article language (French prompts and Kandel–Moles, English prompts and Flesch).
+- WordPress and Sanity publishing, teams, optional self-hosted quotas, Search Console.
 
 ## Next
 
