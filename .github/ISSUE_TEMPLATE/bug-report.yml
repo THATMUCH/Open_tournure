@@ -9,7 +9,7 @@ body:
       value: |
         Do not paste keys, tokens, personal data, or private article content.
 
-        For a security vulnerability, use [private vulnerability reporting](https://github.com/THATMUCH/Open_tournure/security/advisories/new) instead of this form.
+        For a security vulnerability, use Security then Report a vulnerability on this repository instead of this form.
   - type: textarea
     id: what
     attributes:

@@ -10,7 +10,7 @@ body:
       value: |
         Votes on this proposal are reactions. Add a thumbs-up if it should be built, or a thumbs-down if it should not.
 
-        Please do not comment "+1". Comments are for questions and for changes to the proposal. Only thumbs-up and thumbs-down are counted. One vote per GitHub account. The rules are in [CONTRIBUTING.md](https://github.com/THATMUCH/Open_tournure/blob/main/CONTRIBUTING.md).
+        Please do not comment "+1". Comments are for questions and for changes to the proposal. Only thumbs-up and thumbs-down are counted. One vote per GitHub account. The rules are in CONTRIBUTING.md.
 
         Do not include keys, tokens, personal data, or private article content.
   - type: input
@@ -18,7 +18,7 @@ body:
     attributes:
       label: Related discussion
       description: Link to the Ideas discussion this proposal came from, if there is one.
-      placeholder: https://github.com/THATMUCH/Open_tournure/discussions/1
+      placeholder: Link to the Ideas discussion, if there is one
     validations:
       required: false
   - type: textarea
