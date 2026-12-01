@@ -1,17 +1,14 @@
 import { aiError, api, dbError, fail } from "@/lib/api";
 import { aiFor } from "@/lib/ai";
 import { keepAliveJson } from "@/lib/keepalive";
-import { SOCIAL_LOCKED, canUseSocial } from "@/lib/plans";
 import { SOCIAL_SCHEMA, normalizePosts, socialPrompt } from "@/lib/social";
 import { socialBody } from "@/lib/schemas";
 import type { Article, BrandProfile } from "@/lib/types";
 
 export const maxDuration = 120;
 
-/** Écrit les textes pour les réseaux demandés à partir de l'article, et remplace ceux qui existaient. Forfait Complet. */
+/** Écrit les textes pour les réseaux demandés à partir de l'article, et remplace ceux qui existaient. */
 export const POST = api({ body: socialBody, limit: ["reseaux", 40, 3600] }, async ({ supabase, body, params }) => {
-  const { data: acc } = await supabase.from("accounts").select("plan").maybeSingle<{ plan: string }>();
-  if (!canUseSocial(acc?.plan)) return fail(403, SOCIAL_LOCKED);
   const { data: article } = await supabase.from("articles").select("*").eq("id", params.id).maybeSingle<Article>();
   if (!article) return fail(404, "Article introuvable");
   if (!article.content_md.trim()) return fail(400, "Rédigez d'abord l'article : les textes s'appuient sur son contenu.");

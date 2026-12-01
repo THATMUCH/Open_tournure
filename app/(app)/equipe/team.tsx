@@ -66,7 +66,7 @@ export function Team({ email, userId, members: initialMembers, invites: initialI
       <header className="stack gap-xs">
         <p className="eyebrow">Mon équipe</p>
         <h1 className="page-title">Travaillez à plusieurs.</h1>
-        <p className="muted fs-m measure-640">Les membres voient les mêmes sites, articles, stratégies et connexions que vous, et puisent dans les mêmes articles du mois. Seul le propriétaire gère l’équipe.</p>
+        <p className="muted fs-m measure-640">Les membres voient les mêmes sites, articles, stratégies et connexions que vous, et partagent les mêmes compteurs mensuels. Seul le propriétaire gère l’équipe.</p>
       </header>
 
       {missingTables && <div className="alert alert-warn" role="alert">Les tables d’équipe n’existent pas encore. Exécutez la migration <code>0006_equipe.sql</code> dans Supabase.</div>}

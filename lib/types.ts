@@ -72,17 +72,9 @@ export type Account = {
   user_id: string;
   display_name: string | null;
   company: string | null;
-  plan: "essai" | "essentiel" | "image";
-  subscription_status?: "none" | "trialing" | "active" | "past_due" | "canceled";
-  stripe_customer_id?: string | null;
-  current_period_end?: string | null;
-  cancel_at?: string | null;
   ai_model?: string | null;
-  monthly_credits: number;
   credits_used: number;
-  monthly_images: number;
   images_used: number;
-  monthly_analyses: number;
   analyses_used: number;
   period_start: string;
 };

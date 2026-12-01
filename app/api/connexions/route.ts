@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { api, dbError, fail } from "@/lib/api";
-import { encrypt } from "@/lib/crypto";
+import { encrypt, encryptionConfigured } from "@/lib/crypto";
 import { normalizeUrl } from "@/lib/fetch-page";
 import { DEFAULT_SANITY_FIELDS, inspectSanity, kindsFor, manualKinds, pickLanguage, testSanity, type SanityCredentials, type SanityFields } from "@/lib/sanity";
 import { connectionBody, type sanityBody } from "@/lib/schemas";
@@ -63,6 +63,9 @@ async function saveSanity(supabase: SupabaseClient, user: User, b: SanityBody) {
 
 /** Teste puis enregistre une connexion (WordPress ou Sanity) pour un profil. */
 export const POST = api({ body: connectionBody, limit: ["connexions", 20, 3600] }, async ({ supabase, user, body }) => {
+  if (!encryptionConfigured()) {
+    return fail(500, "ENCRYPTION_KEY manquante dans .env.local : exécutez openssl rand -base64 32 avant d’enregistrer une connexion CMS.");
+  }
   if ("kind" in body) return saveSanity(supabase, user, body);
 
   let siteUrl: string;

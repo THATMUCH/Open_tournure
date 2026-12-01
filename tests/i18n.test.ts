@@ -9,7 +9,6 @@ import type { BrandProfile } from "../lib/types";
 const ALLOW_SAME = new Set([
   "Tournure",
   "WordPress",
-  "Stripe",
   "Sanity",
   "HubSpot",
   "Gemini",

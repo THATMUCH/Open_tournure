@@ -3,7 +3,6 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Spinner, Trash } from "@/components/atoms/icons";
 import { sectionsOf } from "@/lib/article-images";
-import { canUseInlineImages } from "@/lib/plans";
 import { useSession } from "@/lib/stores/session-store";
 import type { ArticleImage } from "@/lib/types";
 import "./cover-image.css";
@@ -14,7 +13,6 @@ export function CoverImage({ articleId, content, onInsert, onRemoveFromText, onC
 }) {
   const hasContent = !!content.trim();
   const setImagesLeft = useSession((s) => s.setImagesLeft);
-  const inlineAllowed = useSession((s) => canUseInlineImages(s.account?.plan));
   const [images, setImages] = useState(initial);
   const [left, setLeft] = useState(imagesLeft);
   const [instruction, setInstruction] = useState("");
@@ -46,13 +44,14 @@ export function CoverImage({ articleId, content, onInsert, onRemoveFromText, onC
 
   async function illustrateAll() {
     const todo = sections.filter((s) => !s.imageUrl);
-    if (!todo.length || !window.confirm(`Créer ${todo.length} image${todo.length > 1 ? "s" : ""} (une par section) ? Cela utilise ${todo.length} image${todo.length > 1 ? "s" : ""} de votre quota.`)) return;
+    const suffix = left !== null ? ` Cela utilise ${todo.length} image${todo.length > 1 ? "s" : ""} de votre quota.` : "";
+    if (!todo.length || !window.confirm(`Créer ${todo.length} image${todo.length > 1 ? "s" : ""} (une par section) ?${suffix}`)) return;
     for (const s of todo) if (!(await illustrate(s.heading))) break;
   }
 
   async function removeInline(url: string) {
     const img = images.find((i) => i.url === url);
-    if (!window.confirm("Retirer cette image du texte ? Elle ne sera pas remboursée sur votre quota.")) return;
+    if (!window.confirm("Retirer cette image du texte ?")) return;
     onRemoveFromText(url);
     if (img) { setImages((x) => x.filter((i) => i.id !== img.id)); await fetch(`/api/articles/${articleId}/images/${img.id}`, { method: "DELETE" }); }
   }
@@ -81,7 +80,7 @@ export function CoverImage({ articleId, content, onInsert, onRemoveFromText, onC
   }
 
   async function remove(id: string) {
-    if (!window.confirm("Supprimer cette image ? Elle ne sera pas remboursée sur votre quota.")) return;
+    if (!window.confirm("Supprimer cette image ?")) return;
     setImages((x) => x.filter((i) => i.id !== id));
     await fetch(`/api/articles/${articleId}/images/${id}`, { method: "DELETE" });
   }
@@ -134,40 +133,30 @@ export function CoverImage({ articleId, content, onInsert, onRemoveFromText, onC
             </div>
           )}
           <hr className="cover-divider" />
-          {inlineAllowed ? (
-            <>
-            <div className="row justify-between gap-xs">
-              <h2 className="fs-m">Images dans le texte</h2>
-              {sections.some((s) => !s.imageUrl) && <button type="button" className="btn btn-secondary btn-sm" onClick={illustrateAll} disabled={!!working || left === 0}>Tout illustrer</button>}
-            </div>
-            {sections.length === 0 ? (
-              <p className="muted fs-s">Les sections (titres H2) de l’article apparaîtront ici, avec une image possible pour chacune.</p>
-            ) : (
-              <ul className="gap-xs list-stack">
-                {sections.map((s) => {
-                  const img = s.imageUrl ? images.find((i) => i.url === s.imageUrl) : null;
-                  return (
-                    <li key={s.heading} className="row gap-xs">
-                      {s.imageUrl && /* eslint-disable-next-line @next/next/no-img-element */ <img className="flex-none cover-section-thumb" src={s.imageUrl} alt={img?.alt ?? ""} width={64} height={40} />}
-                      <span className="grow fs-s cover-section-title">{s.heading}</span>
-                      {s.imageUrl
-                        ? <button type="button" className="btn btn-ghost btn-sm" onClick={() => removeInline(s.imageUrl!)}>Retirer</button>
-                        : <button type="button" className="btn btn-secondary btn-sm" onClick={() => illustrate(s.heading)} disabled={!!working || left === 0}>{working === s.heading ? <Spinner size={14} /> : null}{working === s.heading ? "Création…" : "Illustrer"}</button>}
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-            {sectionError && <p className="alert alert-error" role="alert">{sectionError}</p>}
-            <p className="hint">Chaque image utilise 1 image de votre quota et se place après le premier paragraphe de la section.</p>
-            </>
+          <div className="row justify-between gap-xs">
+            <h2 className="fs-m">Images dans le texte</h2>
+            {sections.some((s) => !s.imageUrl) && <button type="button" className="btn btn-secondary btn-sm" onClick={illustrateAll} disabled={!!working || left === 0}>Tout illustrer</button>}
+          </div>
+          {sections.length === 0 ? (
+            <p className="muted fs-s">Les sections (titres H2) de l’article apparaîtront ici, avec une image possible pour chacune.</p>
           ) : (
-            <div className="stack gap-xxs">
-              <h2 className="fs-m">Images dans le texte</h2>
-              <p className="muted fs-s">Une image pour chaque section de l’article : réservé au forfait <strong>Complet</strong> (45 €). Votre forfait inclut l’image à la une.</p>
-              <Link className="btn btn-secondary btn-sm self-start" href="/abonnement">Voir les forfaits</Link>
-            </div>
+            <ul className="gap-xs list-stack">
+              {sections.map((s) => {
+                const img = s.imageUrl ? images.find((i) => i.url === s.imageUrl) : null;
+                return (
+                  <li key={s.heading} className="row gap-xs">
+                    {s.imageUrl && /* eslint-disable-next-line @next/next/no-img-element */ <img className="flex-none cover-section-thumb" src={s.imageUrl} alt={img?.alt ?? ""} width={64} height={40} />}
+                    <span className="grow fs-s cover-section-title">{s.heading}</span>
+                    {s.imageUrl
+                      ? <button type="button" className="btn btn-ghost btn-sm" onClick={() => removeInline(s.imageUrl!)}>Retirer</button>
+                      : <button type="button" className="btn btn-secondary btn-sm" onClick={() => illustrate(s.heading)} disabled={!!working || left === 0}>{working === s.heading ? <Spinner size={14} /> : null}{working === s.heading ? "Création…" : "Illustrer"}</button>}
+                  </li>
+                );
+              })}
+            </ul>
           )}
+          {sectionError && <p className="alert alert-error" role="alert">{sectionError}</p>}
+          <p className="hint">{left !== null ? "Chaque image utilise 1 image de votre quota et se place après le premier paragraphe de la section." : "Chaque image se place après le premier paragraphe de la section."}</p>
         </>
       )}
     </div>

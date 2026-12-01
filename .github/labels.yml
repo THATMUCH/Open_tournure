@@ -44,9 +44,6 @@
 - name: publishing
   color: "1b7c4e"
   description: "WordPress, Sanity and export."
-- name: billing
-  color: "0e8a16"
-  description: "Stripe, quotas and plans."
 - name: seo
   color: "0366d6"
   description: "SEO score, readability and keywords."

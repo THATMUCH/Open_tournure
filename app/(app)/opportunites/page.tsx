@@ -1,7 +1,8 @@
 import Link from "next/link";
+import { quotaLimitOf } from "@/lib/credits";
 import { createClient } from "@/lib/supabase/server";
-import { getActiveProfile } from "@/lib/session";
-import type { Account, KeywordOpportunity } from "@/lib/types";
+import { analysesLeftOf, getActiveProfile, getSession } from "@/lib/session";
+import type { KeywordOpportunity } from "@/lib/types";
 import { Opportunities } from "./opportunities";
 
 export const metadata = { title: "Opportunités" };
@@ -18,15 +19,19 @@ export default async function OpportunitesPage() {
     );
   }
   const supabase = await createClient();
-  const [{ data: opportunities, error }, { data: account }] = await Promise.all([
+  const [{ data: opportunities, error }, { account }] = await Promise.all([
     supabase.from("keyword_opportunities").select("*").eq("profile_id", site.id).neq("status", "ecarte").order("created_at", { ascending: false }).returns<KeywordOpportunity[]>(),
-    supabase.from("accounts").select("*").maybeSingle<Account>(),
+    getSession(),
   ]);
-  const analysesLeft = account ? Math.max(0, (account.monthly_analyses ?? 0) - (account.analyses_used ?? 0)) : 0;
-  const analysesTotal = account?.monthly_analyses ?? 0;
+  const analysesTotal = quotaLimitOf("analysis");
+  const analysesLeft = analysesLeftOf(account);
   return (
     <Opportunities
-      key={site.id} initial={opportunities ?? []} missingTable={!!error} analysesLeft={analysesLeft} analysesTotal={analysesTotal}
+      key={site.id}
+      initial={opportunities ?? []}
+      missingTable={!!error}
+      analysesLeft={analysesLeft}
+      analysesTotal={analysesTotal}
       competitorsByProfile={{ [site.id]: site.competitors ?? [] }}
     />
   );

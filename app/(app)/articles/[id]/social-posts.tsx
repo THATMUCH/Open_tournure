@@ -1,9 +1,6 @@
 "use client";
-import Link from "next/link";
 import { useRef, useState } from "react";
 import { Facebook, Instagram, LinkedIn, Spinner, Trash, XLogo } from "@/components/atoms/icons";
-import { canUseSocial } from "@/lib/plans";
-import { useSession } from "@/lib/stores/session-store";
 import { LINK_PLACEHOLDER, NETWORKS, NETWORK_IDS, type NetworkId } from "@/lib/social";
 import type { SocialPost } from "@/lib/types";
 import "./social-posts.css";
@@ -12,9 +9,8 @@ const NETWORK_ICONS: Record<NetworkId, React.ReactNode> = {
   linkedin: <LinkedIn size={16} />, instagram: <Instagram size={16} />, facebook: <Facebook size={16} />, x: <XLogo size={16} />,
 };
 
-/** Textes pour les réseaux sociaux, écrits à partir de l'article et affichés sous lui. Forfait Complet. */
+/** Textes pour les réseaux sociaux, écrits à partir de l'article et affichés sous lui. */
 export function SocialPosts({ articleId, hasContent, initial, ready }: { articleId: string; hasContent: boolean; initial: SocialPost[]; ready: boolean }) {
-  const allowed = useSession((s) => canUseSocial(s.account?.plan));
   const [posts, setPosts] = useState(initial);
   const [selected, setSelected] = useState<NetworkId[]>([...NETWORK_IDS]);
   const [instruction, setInstruction] = useState("");
@@ -56,16 +52,6 @@ export function SocialPosts({ articleId, hasContent, initial, ready }: { article
 
   async function copy(post: SocialPost) {
     try { await navigator.clipboard.writeText(post.content); setCopied(post.id); setTimeout(() => setCopied(null), 2000); } catch { /* presse-papiers indisponible */ }
-  }
-
-  if (!allowed) {
-    return (
-      <section className="card card-pad stack gap-xs" aria-label="Réseaux sociaux">
-        <h2 className="fs-m">Réseaux sociaux</h2>
-        <p className="muted">Des textes prêts à publier sur LinkedIn, Instagram, Facebook et X, écrits à partir de cet article dans le ton de votre marque : réservé au forfait <strong>Complet</strong> (45 €).</p>
-        <Link className="btn btn-secondary btn-sm self-start" href="/abonnement">Voir les forfaits</Link>
-      </section>
-    );
   }
 
   const ordered = NETWORK_IDS.flatMap((n) => posts.filter((p) => p.network === n));

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { quotaLimitOf } from "@/lib/credits";
 import { createClient } from "@/lib/supabase/server";
 import { creditsLeftOf, getActiveProfile, getSession, ownDisplayName } from "@/lib/session";
 import { completeness, missingHref } from "@/lib/completeness";
@@ -34,6 +35,7 @@ export default async function Dashboard() {
   const thisMonth = list.filter((a) => new Date(a.created_at) >= monthStart).length;
   const cmsDrafts = list.filter((a) => a.status === "brouillon_cms");
   const published = list.filter((a) => a.status === "publie").length;
+  const articlesLimit = quotaLimitOf("credit");
   const left = creditsLeftOf(account);
   const c = completeness(site);
 
@@ -44,7 +46,10 @@ export default async function Dashboard() {
           <p className="eyebrow">{todayLabel()}</p>
           <h1 className="page-title">{firstName ? `Bonjour ${firstName}.` : "Bonjour."}</h1>
           <p className="muted fs-m">
-            {cmsDrafts.length ? `${cmsDrafts.length} brouillon${cmsDrafts.length > 1 ? "s" : ""} en attente dans le CMS, ` : ""}{left} article{left > 1 ? "s" : ""} restant{left > 1 ? "s" : ""} ce mois-ci.
+            {cmsDrafts.length ? `${cmsDrafts.length} brouillon${cmsDrafts.length > 1 ? "s" : ""} en attente dans le CMS · ` : ""}
+            {left !== null
+              ? `${left} article${left > 1 ? "s" : ""} restant${left > 1 ? "s" : ""} ce mois-ci.`
+              : `${thisMonth} article${thisMonth > 1 ? "s" : ""} rédigé${thisMonth > 1 ? "s" : ""} ce mois-ci.`}
           </p>
         </div>
         <Link className="btn btn-primary btn-lg" href="/articles/nouveau"><Plus />Nouvel article</Link>
@@ -54,11 +59,15 @@ export default async function Dashboard() {
         <Stat label="Articles ce mois" value={thisMonth} />
         <Stat label="Brouillons CMS" value={cmsDrafts.length} />
         <Stat label="Publiés" value={published} />
-        <div className="card card-pad stack gap-xs">
-          <span className="hint">Articles restants</span>
-          <span className="display fs-xxl dashboard-figure">{left}<span className="hint dashboard-unit"> sur {account?.monthly_credits ?? 0}</span></span>
-          <ProgressBar value={account?.monthly_credits ? (left / account.monthly_credits) * 100 : 0} />
-        </div>
+        {articlesLimit !== null && left !== null ? (
+          <div className="card card-pad stack gap-xs">
+            <span className="hint">Articles restants</span>
+            <span className="display fs-xxl dashboard-figure">{left}<span className="hint dashboard-unit"> sur {articlesLimit}</span></span>
+            <ProgressBar value={articlesLimit ? (left / articlesLimit) * 100 : 0} />
+          </div>
+        ) : (
+          <Stat label="Total d’articles" value={list.length} />
+        )}
       </section>
 
       {c.pct < 80 && c.missing[0] && (

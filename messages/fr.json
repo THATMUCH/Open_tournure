@@ -23,7 +23,6 @@
     "team": "Équipe",
     "sites": "Mes sites",
     "account": "Mon compte",
-    "billing": "Abonnement",
     "settings": "Réglages",
     "signOut": "Se déconnecter"
   },
@@ -44,12 +43,10 @@
     "COMPTE_AVEC_PROFILS": "Ce compte a déjà ses propres sites. Rejoignez l'équipe avec une autre adresse e-mail.",
     "EQUIPE_COMPLETE": "Cette équipe est complète (5 membres au maximum).",
     "SITE_DEJA_UTILISE": "Ce site est déjà géré par un autre compte Tournure. Demandez à son propriétaire de vous inviter dans son équipe : Équipe, puis Inviter un membre.",
-    "PROFILS_LIMITE": "Votre abonnement inclut {max} sites au maximum. Supprimez un site pour en ajouter un autre.",
+    "PROFILS_LIMITE": "Cette instance limite le nombre de sites à {max}. Supprimez un site pour en ajouter un autre.",
     "QUOTA_INCONNU": "Ce quota n'existe pas.",
     "PARAMETRES_INVALIDES": "Paramètres invalides.",
     "unknownInvite": "L'invitation n'a pas pu être acceptée, réessayez.",
-    "trial_over": "Votre essai gratuit est terminé. Choisissez un forfait sur la page Abonnement pour continuer.",
-    "no_subscription": "Aucun abonnement actif. Choisissez un forfait sur la page Abonnement.",
     "quota_credit": "Vous avez atteint votre quota d'articles ce mois-ci.",
     "quota_image": "Vous avez atteint votre quota d'images ce mois-ci.",
     "quota_analysis": "Vous avez atteint votre quota d'analyses ce mois-ci."

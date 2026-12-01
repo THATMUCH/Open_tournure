@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { aiClient, availableModels, defaultModel, resolveModel, type AiModel } from "../lib/ai";
 
-const KEYS = ["ANTHROPIC_API_KEY", "OPENAI_API_KEY", "GOOGLE_AI_API_KEY", "MISTRAL_API_KEY", "OPENAI_COMPATIBLE_API_KEY", "OPENAI_COMPATIBLE_BASE_URL", "OPENAI_COMPATIBLE_MODELS", "AI_DEFAULT_MODEL", "ANTHROPIC_MODEL", "OPENAI_MODELS"];
+const KEYS = ["ANTHROPIC_API_KEY", "OPENAI_API_KEY", "GOOGLE_AI_API_KEY", "MISTRAL_API_KEY", "OPENAI_COMPATIBLE_API_KEY", "OPENAI_COMPATIBLE_BASE_URL", "OPENAI_COMPATIBLE_MODELS", "AI_DEFAULT_MODEL", "ANTHROPIC_MODEL", "OPENAI_MODELS", "AI_DEMO_MODE"];
 
 function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
@@ -116,5 +116,35 @@ describe("appels OpenAI compatibles", () => {
     const out = await aiClient(model).stream("S", "U", 50, (d) => seen.push(d));
     expect(seen).toEqual(["Bon", "jour"]);
     expect(out).toEqual({ text: "Bonjour", truncated: true });
+  });
+});
+
+describe("mode démo sans clé (AI_DEMO_MODE)", () => {
+  it("est désactivé par défaut", () => {
+    expect(availableModels()).toEqual([]);
+    expect(() => aiClient({ id: "demo-local", providerId: "demo", providerLabel: "Mode démo (sans clé)" })).toThrow(/AI_DEMO_MODE/);
+  });
+
+  it("fournit un modèle démo pour plan, flux et profil lorsque AI_DEMO_MODE=1", async () => {
+    vi.stubEnv("AI_DEMO_MODE", "1");
+    expect(defaultModel()).toEqual({ id: "demo-local", providerId: "demo", providerLabel: "Mode démo (sans clé)" });
+
+    const client = aiClient(defaultModel());
+    const profileJson = await client.complete("Tu es brand", 'Propose un profil {"offers":[]}');
+    expect(JSON.parse(profileJson)).toMatchObject({ address: "vous" });
+
+    const plan = await client.completeJson<{ title: string; outline: { level: number; text: string }[] }>(
+      "Tu es rédacteur",
+      'Mot-clé principal : « café filtre »',
+      { type: "object", properties: { title: {}, outline: {}, subtopics: {}, questions: {}, meta_title: {}, meta_description: {} } },
+    );
+    expect(plan.title).toContain("café filtre");
+    expect(plan.outline.length).toBeGreaterThan(2);
+
+    const seen: string[] = [];
+    const streamed = await client.stream("Tu es rédacteur", 'Mot-clé principal : « café filtre »\n## Comprendre\n### Détails', 1000, (d) => seen.push(d));
+    expect(seen.join("")).toBe(streamed.text);
+    expect(streamed.text).toContain("café filtre");
+    expect(streamed.truncated).toBe(false);
   });
 });

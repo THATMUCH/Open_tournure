@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getProfiles } from "@/lib/session";
 import { completeness } from "@/lib/completeness";
 import { Plus } from "@/components/atoms/icons";
-import { MAX_PROFILES } from "@/lib/limits";
+import { maxProfiles } from "@/lib/limits";
 import "./page.css";
 import { ProgressBar } from "@/components/atoms/progress-bar";
 
@@ -10,6 +10,7 @@ export const metadata = { title: "Mes sites" };
 
 export default async function Profils() {
   const profiles = await getProfiles();
+  const max = maxProfiles();
   return (
     <>
       <header className="row wrap justify-between items-end gap-s">
@@ -17,9 +18,9 @@ export default async function Profils() {
           <h1 className="page-title">Mes sites</h1>
           <p className="muted">Un site par marque ou par public. Chacun garde son ton, ses sources et ses règles.</p>
         </div>
-        {profiles.length < MAX_PROFILES
+        {max === null || profiles.length < max
           ? <Link href="/sites/nouveau" className="btn btn-primary"><Plus />Ajouter un site</Link>
-          : <span className="hint">{profiles.length} sites sur {MAX_PROFILES} utilisés</span>}
+          : <span className="hint">{profiles.length} sites sur {max} utilisés</span>}
       </header>
       {profiles.length === 0 ? (
         <div className="card empty">

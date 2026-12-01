@@ -33,6 +33,10 @@ function keys(): Key[] {
 
 const b64 = (b: Buffer) => b.toString("base64");
 
+export function encryptionConfigured() {
+  return Boolean(process.env.ENCRYPTION_KEY?.trim());
+}
+
 export function encrypt(plain: string) {
   const key = keys()[0];
   const iv = randomBytes(12);

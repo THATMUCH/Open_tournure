@@ -29,7 +29,7 @@ Never include keys, tokens, personal data, or customer content.
 
 Status labels (`status:voting` through `status:released`, plus `top-voted`) match the proposal flow above. The full set, including colours, is [`.github/labels.yml`](.github/labels.yml).
 
-Area labels match the proposal form: `generation`, `editor`, `publishing`, `billing`, `seo`, `i18n`, `auth`, `deployment`, `frontend`.
+Area labels match the proposal form: `generation`, `editor`, `publishing`, `seo`, `i18n`, `auth`, `deployment`, `frontend`.
 
 ## Set up
 

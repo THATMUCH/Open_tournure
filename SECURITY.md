@@ -10,10 +10,10 @@ For a code of conduct report, use the same private form and say that it is a con
 
 ## For people who host an instance
 
-- Keep `SUPABASE_SERVICE_ROLE_KEY`, `ENCRYPTION_KEY`, `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `MISTRAL_API_KEY`, `OPENAI_COMPATIBLE_API_KEY`, `GOOGLE_AI_API_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `SMTP_PASSWORD` and `GOOGLE_CLIENT_SECRET` only in the host environment.
+- Keep `SUPABASE_SERVICE_ROLE_KEY`, `ENCRYPTION_KEY`, `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `MISTRAL_API_KEY`, `OPENAI_COMPATIBLE_API_KEY`, `GOOGLE_AI_API_KEY`, `SMTP_PASSWORD` and `GOOGLE_CLIENT_SECRET` only in the host environment.
 - `ENCRYPTION_KEY` protects CMS application passwords. Rotating it is `npm run rotate-key` while `ENCRYPTION_KEY_OLD` still holds the previous key. Remove the old key afterwards.
 - Apply the SQL migrations before deploying. Row-level security is what keeps one account from reading another.
-- The Stripe webhook is the only request path that uses the service role key. Check its signature.
+- `SUPABASE_SERVICE_ROLE_KEY` is only needed locally when running `npm run rotate-key`; the web app itself runs with the `anon` key and per-user row-level security.
 - Do not commit `.env`, `.env.local` or a `.mcp.json` that contains a real project id. Use `.mcp.json.example`.
 
 ## Known limits
