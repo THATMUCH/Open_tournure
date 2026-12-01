@@ -1,5 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { anthropic, completeJson, MODEL } from "./ai";
+import { aiFor } from "./ai";
 import { contentLanguage } from "./content-language";
 import { consumeQuota, quotaLeft, quotaMessage } from "./credits";
 import { typographicApostrophes } from "./format";
@@ -33,20 +33,16 @@ export async function produceTopic(supabase: SupabaseClient, userId: string, top
   if (state.left <= 0) { await release("valide"); return { ok: false, reason: "no_credits", message: quotaMessage("credit", state.reason) }; }
 
   try {
+    const ai = await aiFor(supabase);
     const length = profile.default_length || 1500;
     const { system: planSystem, user: planUser } = planPrompt(profile, topic.keyword, topic.intent, length);
-    const plan = normalizePlan(await completeJson<Plan>(planSystem, planUser, PLAN_SCHEMA));
+    const plan = normalizePlan(await ai.completeJson<Plan>(planSystem, planUser, PLAN_SCHEMA));
     if (!plan.title?.trim() || !plan.outline.length) throw new Error("Plan vide");
 
     const { system, user: prompt } = writePrompt(profile, { keyword: topic.keyword, intent: topic.intent, length, title: plan.title, outline: plan.outline, priority: profile.keywords.slice(0, 6) });
-    const final = await anthropic().messages.stream({
-      model: MODEL,
-      max_tokens: Math.min(32000, Math.round(length * 2.6) + 10000),
-      system,
-      messages: [{ role: "user", content: prompt }],
-    }).finalMessage();
-    const content = typographicApostrophes(final.content.filter((b) => b.type === "text").map((b) => ("text" in b ? b.text : "")).join("").trim());
-    if (!content || final.stop_reason === "max_tokens") throw new Error("Article incomplet");
+    const final = await ai.stream(system, prompt, Math.min(32000, Math.round(length * 2.6) + 10000));
+    const content = typographicApostrophes(final.text.trim());
+    if (!content || final.truncated) throw new Error("Article incomplet");
 
     const report = analyse({ markdown: content, keyword: topic.keyword, targetLength: length, metaTitle: plan.meta_title ?? "", metaDescription: plan.meta_description ?? "", avoided: profile.words_avoided, language: contentLanguage(profile.content_language) });
     const { data: article, error } = await supabase.from("articles").insert({

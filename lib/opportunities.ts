@@ -1,4 +1,4 @@
-import { completeJson } from "./ai";
+import type { AiClient } from "./ai";
 import { googleSuggest, readCompetitor } from "./competitor";
 import { contentLanguage } from "./content-language";
 import { brandContext } from "./prompts";
@@ -46,9 +46,9 @@ const clip = (items: string[], max: number) => { let n = 0; return items.filter(
 
 /** Compare ce que lisent les concurrents et Google avec ce que la marque couvre déjà, et propose des mots-clés. */
 export async function proposeOpportunities(input: {
-  profile: BrandProfile; competitors: CompetitorRead[]; suggestions: string[]; covered: string[]; positioned: string[]; count?: number;
+  ai: AiClient; profile: BrandProfile; competitors: CompetitorRead[]; suggestions: string[]; covered: string[]; positioned: string[]; count?: number;
 }): Promise<Opportunity[]> {
-  const { profile, competitors, suggestions, covered, positioned } = input;
+  const { ai, profile, competitors, suggestions, covered, positioned } = input;
   const count = input.count ?? 20;
   const english = contentLanguage(profile.content_language) === "en";
   const system = english
@@ -86,7 +86,7 @@ Règles :
 - « competitor » : le domaine du concurrent qui traite le sujet, vide pour une suggestion ;
 - « reason » : une phrase qui dit pourquoi ce mot-clé vaut la peine pour cette marque ;
 - n'invente aucun volume de recherche ni aucune statistique.`;
-  const out = await completeJson<{ opportunities: Opportunity[] }>(system, prompt, SCHEMA, 6000);
+  const out = await ai.completeJson<{ opportunities: Opportunity[] }>(system, prompt, SCHEMA, 6000);
   const known = new Set([...covered, ...positioned].map((k) => k.toLowerCase()));
   const seen = new Set<string>();
   return (out.opportunities ?? []).flatMap((o) => {

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { complete } from "@/lib/ai";
+import { aiFor } from "@/lib/ai";
 import { aiError, api, fail } from "@/lib/api";
 import { rewritePrompt } from "@/lib/prompts";
 import { rewriteBody } from "@/lib/schemas";
@@ -13,7 +13,8 @@ export const POST = api({ body: rewriteBody, limit: ["reecrire", 80, 3600] }, as
   if (!profile) return fail(404, "Site introuvable");
   try {
     const { system, user: prompt } = rewritePrompt(profile, body.passage, body.context ?? "");
-    const text = (await complete(system, prompt, 600)).trim().replace(/^«\s*|\s*»$/g, "");
+    const ai = await aiFor(supabase);
+    const text = (await ai.complete(system, prompt, 600)).trim().replace(/^«\s*|\s*»$/g, "");
     return NextResponse.json({ text });
   } catch (e) {
     return aiError(e, "articles.reecrire", "La réécriture a échoué, réessayez.");

@@ -1,6 +1,6 @@
 # Optional integrations
 
-The app starts with Supabase and an Anthropic key. Everything below is optional. Missing configuration returns a clear error for that feature and leaves the rest of the product usable.
+The app starts with Supabase and at least one AI provider key (Anthropic, OpenAI, Google Gemini, Mistral, or an OpenAI-compatible endpoint). Users choose their model in "Mon compte"; the server decides which models are offered. Everything below is optional. Missing configuration returns a clear error for that feature and leaves the rest of the product usable.
 
 | Integration | Required variables | If missing |
 | --- | --- | --- |

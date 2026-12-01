@@ -96,4 +96,5 @@ export const accountProfileBody = z.object({
   last_name: personName("nom"),
   phone: z.string().trim().max(20, "20 caractères au maximum").regex(/^(\+?[0-9][0-9 .()-]{5,19})?$/, "numéro invalide, par exemple +33 6 12 34 56 78"),
 });
+export const aiModelBody = z.object({ ai_model: z.string().trim().max(100).nullable() });
 export const accountEmailBody = z.object({ email: z.string().trim().toLowerCase().email("adresse e-mail invalide").max(200) });

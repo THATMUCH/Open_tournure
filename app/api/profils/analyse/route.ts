@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { complete, parseJson } from "@/lib/ai";
+import { aiFor, parseJson } from "@/lib/ai";
 import { SITE_CONFLICT_MESSAGE, aiError, api, fail } from "@/lib/api";
 import { consumeQuota, quotaLeft, quotaMessage } from "@/lib/credits";
 import { crawlSite } from "@/lib/fetch-page";
@@ -37,10 +37,11 @@ export const POST = api({ body: urlBody, limit: ["analyse", 12, 3600] }, async (
     const text = pages.map((p) => `## ${p.title} (${p.url})\n${p.text}`).join("\n\n");
     const language = contentLanguage(await getLocale());
     const { system, user: prompt } = profileFromSitePrompt(text, pages[0].url, language);
+    const ai = await aiFor(supabase);
     // Image style is optional: the profile is still created if it fails.
     const [raw, image_style] = await Promise.all([
-      complete(system, prompt, 1200),
-      suggestImageStyle(pages[0].url, text, language).catch(() => undefined),
+      ai.complete(system, prompt, 1200),
+      suggestImageStyle(ai, pages[0].url, text, language).catch(() => undefined),
     ]);
     const suggestion = parseJson<Suggestion>(raw);
     const { state: after } = await consumeQuota(supabase, "analysis");

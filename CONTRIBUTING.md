@@ -43,7 +43,7 @@ npm run typecheck
 npm run build
 ```
 
-You need your own Supabase project and an Anthropic key. See [README.md](README.md).
+You need your own Supabase project and an AI provider key (Anthropic, OpenAI, Google Gemini, Mistral, or an OpenAI-compatible endpoint such as Ollama). See [README.md](README.md).
 
 ## Pull requests
 

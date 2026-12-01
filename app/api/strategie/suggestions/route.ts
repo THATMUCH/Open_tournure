@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { completeJson } from "@/lib/ai";
+import { aiFor } from "@/lib/ai";
 import { keepAliveJson } from "@/lib/keepalive";
 import { aiError, ApiError, api, dbError, fail } from "@/lib/api";
 import { accessTokenFrom, opportunities, queries } from "@/lib/gsc";
@@ -90,7 +90,8 @@ Règles :
   // La proposition peut prendre une minute : réponse en flux pour ne pas être coupée par le proxy
   return keepAliveJson(async () => {
     try {
-      const out = await completeJson<{ topics: Suggestion[] }>(system, prompt, SCHEMA, 8000);
+      const ai = await aiFor(supabase);
+      const out = await ai.completeJson<{ topics: Suggestion[] }>(system, prompt, SCHEMA, 8000);
       const clean = (out.topics ?? []).filter((t) => t && typeof t.keyword === "string" && t.keyword.trim()).slice(0, count);
       if (!clean.length) return fail(502, "Aucun sujet proposé, réessayez.");
       const dates = slots(clean.length, perWeek);

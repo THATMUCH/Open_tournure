@@ -6,6 +6,7 @@ Notable changes to Tournure. The format follows [Keep a Changelog](https://keepa
 
 ### Added
 
+- Choice of the AI model per account, among Anthropic, OpenAI, Google Gemini, Mistral and OpenAI-compatible endpoints. Migration `0021_modele_ia.sql`.
 - Public MIT tree, without the private git history.
 - Local design tokens and open-license fonts (Plus Jakarta Sans, Syne, Space Mono, Newsreader).
 - French and English interface via next-intl, plus a per-site article language.

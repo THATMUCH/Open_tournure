@@ -1,4 +1,4 @@
-import { anthropic, MODEL } from "@/lib/ai";
+import { aiFor } from "@/lib/ai";
 import { api, dbError, fail } from "@/lib/api";
 import { consumeQuota, quotaLeft, quotaMessage } from "@/lib/credits";
 import { writePrompt } from "@/lib/prompts";
@@ -19,6 +19,7 @@ export const POST = api({ body: writeBody, limit: ["rediger", 30, 3600] }, async
   if (state.left <= 0) return fail(402, quotaMessage("credit", state.reason));
   const left = state.left - 1;
 
+  const ai = await aiFor(supabase);
   const { data: article, error } = await supabase
     .from("articles")
     .insert({
@@ -37,18 +38,10 @@ export const POST = api({ body: writeBody, limit: ["rediger", 30, 3600] }, async
   const stream = new ReadableStream<Uint8Array>({
     async start(controller) {
       try {
-        const res = anthropic().messages.stream({
-          model: MODEL,
-          max_tokens: Math.min(32000, Math.round(b.length * 2.6) + 10000),
-          system,
-          messages: [{ role: "user", content: prompt }],
+        await ai.stream(system, prompt, Math.min(32000, Math.round(b.length * 2.6) + 10000), (delta) => {
+          full += delta;
+          controller.enqueue(encoder.encode(delta));
         });
-        for await (const event of res) {
-          if (event.type === "content_block_delta" && event.delta.type === "text_delta") {
-            full += event.delta.text;
-            controller.enqueue(encoder.encode(event.delta.text));
-          }
-        }
         await supabase.from("articles").update({
           content_md: typographicApostrophes(full.trim()), word_count: countWords(plainText(full)), status: "brouillon",
         }).eq("id", article.id);

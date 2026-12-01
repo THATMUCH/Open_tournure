@@ -77,6 +77,7 @@ export type Account = {
   stripe_customer_id?: string | null;
   current_period_end?: string | null;
   cancel_at?: string | null;
+  ai_model?: string | null;
   monthly_credits: number;
   credits_used: number;
   monthly_images: number;

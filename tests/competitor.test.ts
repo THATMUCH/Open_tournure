@@ -43,23 +43,22 @@ describe("titres et intertitres", () => {
   });
 });
 
-vi.mock("../lib/ai", () => ({
-  completeJson: vi.fn(async () => ({
-    opportunities: [
-      { keyword: "créer un podcast gratuit", intent: "informer", reason: "R1", source: "suggestion", competitor: "" },
-      { keyword: "Créer un Podcast Gratuit", intent: "informer", reason: "doublon", source: "suggestion", competitor: "" },
-      { keyword: "podcast entreprise", intent: "informer", reason: "déjà couvert", source: "concurrent", competitor: "a.fr" },
-      { keyword: "ab", intent: "informer", reason: "trop court", source: "suggestion", competitor: "" },
-      { keyword: "lever des fonds en 2026", intent: "bizarre", reason: "R2", source: "concurrent", competitor: "example.com" },
-    ],
-  })),
-}));
-
 describe("proposeOpportunities", () => {
   it("retire les doublons, les mots-clés déjà couverts et les valeurs invalides", async () => {
     const { proposeOpportunities } = await import("../lib/opportunities");
     const profile = { name: "P", site_url: null, tones: [], address: "vous", words_preferred: [], words_avoided: [], instructions: null, sector: null, audience: null, offers: [], usp: null, competitors: [], keywords: [], default_length: 1500, seo_rules: { single_h1: true, h2_every_300: true, faq: true, toc: false }, priority_pages: [], sources: [], examples: [], author: {} };
-    const out = await proposeOpportunities({ profile: profile as never, competitors: [], suggestions: [], covered: ["Podcast Entreprise"], positioned: [] });
+    const ai = {
+      completeJson: vi.fn(async () => ({
+        opportunities: [
+          { keyword: "créer un podcast gratuit", intent: "informer", reason: "R1", source: "suggestion", competitor: "" },
+          { keyword: "Créer un Podcast Gratuit", intent: "informer", reason: "doublon", source: "suggestion", competitor: "" },
+          { keyword: "podcast entreprise", intent: "informer", reason: "déjà couvert", source: "concurrent", competitor: "a.fr" },
+          { keyword: "ab", intent: "informer", reason: "trop court", source: "suggestion", competitor: "" },
+          { keyword: "lever des fonds en 2026", intent: "bizarre", reason: "R2", source: "concurrent", competitor: "example.com" },
+        ],
+      })),
+    };
+    const out = await proposeOpportunities({ ai: ai as never, profile: profile as never, competitors: [], suggestions: [], covered: ["Podcast Entreprise"], positioned: [] });
     expect(out.map((o) => o.keyword)).toEqual(["créer un podcast gratuit", "lever des fonds en 2026"]);
     expect(out[1]).toMatchObject({ intent: "informer", source: "concurrent", competitor: "example.com" });
     expect(out[0].competitor).toBe("");

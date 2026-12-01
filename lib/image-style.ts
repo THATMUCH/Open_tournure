@@ -1,4 +1,4 @@
-import { completeJson } from "./ai";
+import type { AiClient } from "./ai";
 import type { ContentLanguage } from "./content-language";
 import { extractBrandColors } from "./brand-colors";
 import { fetchPage } from "./fetch-page";
@@ -21,13 +21,13 @@ const SCHEMA = {
  * Propose un style d'image à partir du site de la marque : les couleurs viennent de ses feuilles de style,
  * le style, l'ambiance et les interdits sont déduits de son contenu par Claude.
  */
-export async function suggestImageStyle(siteUrl: string, siteText?: string, language: ContentLanguage = "fr"): Promise<ImageStyle> {
+export async function suggestImageStyle(ai: AiClient, siteUrl: string, siteText?: string, language: ContentLanguage = "fr"): Promise<ImageStyle> {
   const [colors, text] = await Promise.all([
     extractBrandColors(siteUrl).catch(() => [] as string[]),
     siteText ? Promise.resolve(siteText) : fetchPage(siteUrl, 3500).then((p) => p.text),
   ]);
   const english = language === "en";
-  const out = await completeJson<{ style: string; mood: string; avoid: string[]; notes: string }>(
+  const out = await ai.completeJson<{ style: string; mood: string; avoid: string[]; notes: string }>(
     english
       ? "You are an art director. You infer a brand's visual direction from its website, and you invent nothing that is not there."
       : "Tu es directeur artistique. Tu déduis la direction visuelle d'une marque à partir du contenu de son site, sans rien inventer de ce qui n'y apparaît pas.",

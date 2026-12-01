@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { randomUUID } from "node:crypto";
 import { aiError, api, dbError, fail } from "@/lib/api";
+import { aiFor } from "@/lib/ai";
 import { generateImage, imagePrompt } from "@/lib/images";
 import { consumeQuota, quotaLeft, quotaMessage } from "@/lib/credits";
 import { INLINE_IMAGES_LOCKED, canUseInlineImages } from "@/lib/plans";
@@ -37,7 +38,8 @@ export const POST = api({ body: imageBody, limit: ["image", 60, 3600] }, async (
   if (state.left <= 0) return fail(402, quotaMessage("image", state.reason));
 
   try {
-    const { prompt, alt } = await imagePrompt(profile, article, body.instruction, section);
+    const ai = await aiFor(supabase);
+    const { prompt, alt } = await imagePrompt(ai, profile, article, body.instruction, section);
     const img = await generateImage(prompt, profile.image_style?.aspect ?? "16:9");
     const path = `${article.user_id}/${article.id}/${randomUUID()}.${img.ext}`;
     const up = await supabase.storage.from("article-images").upload(path, img.buffer, { contentType: img.mime, cacheControl: "31536000" });

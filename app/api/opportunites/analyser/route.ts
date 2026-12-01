@@ -3,6 +3,7 @@ import { readCompetitor } from "@/lib/competitor";
 import { consumeQuota, quotaLeft, quotaMessage } from "@/lib/credits";
 import { accessTokenFrom, queries } from "@/lib/gsc";
 import { keepAliveJson } from "@/lib/keepalive";
+import { aiFor } from "@/lib/ai";
 import { collectSuggestions, proposeOpportunities, suggestionSeeds, type CompetitorRead } from "@/lib/opportunities";
 import { analyseBody } from "@/lib/schemas";
 import type { BrandProfile } from "@/lib/types";
@@ -45,7 +46,8 @@ export const POST = api({ body: analyseBody, limit: ["opportunites", 20, 3600] }
     if (!read.some((r) => r.titles.length || r.headings.length) && !suggestions.length) fail(502, `Rien à analyser. ${problems.join(" ")}`.trim());
 
     const covered = [...(topics ?? []).map((t) => t.keyword), ...(articles ?? []).map((a) => a.keyword), ...profile.keywords, ...(known ?? []).map((k) => k.keyword)];
-    const found = await proposeOpportunities({ profile, competitors: read, suggestions, covered, positioned });
+    const ai = await aiFor(supabase);
+    const found = await proposeOpportunities({ ai, profile, competitors: read, suggestions, covered, positioned });
     if (!found.length) fail(502, "Aucune nouvelle opportunité trouvée cette fois.");
 
     const { data: saved, error } = await supabase.from("keyword_opportunities")

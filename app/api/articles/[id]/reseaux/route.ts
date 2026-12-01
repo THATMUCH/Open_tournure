@@ -1,5 +1,5 @@
 import { aiError, api, dbError, fail } from "@/lib/api";
-import { completeJson } from "@/lib/ai";
+import { aiFor } from "@/lib/ai";
 import { keepAliveJson } from "@/lib/keepalive";
 import { SOCIAL_LOCKED, canUseSocial } from "@/lib/plans";
 import { SOCIAL_SCHEMA, normalizePosts, socialPrompt } from "@/lib/social";
@@ -23,7 +23,8 @@ export const POST = api({ body: socialBody, limit: ["reseaux", 40, 3600] }, asyn
   // Quelques réseaux à la suite peuvent prendre 20 à 40 secondes : réponse en flux pour ne pas être coupée par le proxy
   return keepAliveJson(async () => {
     try {
-      const out = await completeJson<{ posts: { network: string; content: string }[] }>(system, user, SOCIAL_SCHEMA, 5000);
+      const ai = await aiFor(supabase);
+      const out = await ai.completeJson<{ posts: { network: string; content: string }[] }>(system, user, SOCIAL_SCHEMA, 5000);
       const posts = normalizePosts(out.posts, networks);
       if (!posts.length) return fail(502, "Aucun texte n'a été proposé, réessayez.");
       const { data, error } = await supabase.from("article_social_posts")

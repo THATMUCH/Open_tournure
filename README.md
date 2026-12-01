@@ -18,7 +18,7 @@ The interface is in French and English. The first visit follows the browser lang
 
 - Node.js 22 or newer
 - A [Supabase](https://supabase.com) project
-- An [Anthropic](https://console.anthropic.com) API key
+- An API key from at least one AI provider: [Anthropic](https://console.anthropic.com), [OpenAI](https://platform.openai.com), Google Gemini, [Mistral](https://console.mistral.ai), or any OpenAI-compatible endpoint (Ollama, OpenRouter…). Each user picks the model in their account.
 
 Optional: Stripe, an SMTP server, Google OAuth (Search Console), a Gemini API key (article images). The app keeps working when an optional integration is not configured. See [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md).
 

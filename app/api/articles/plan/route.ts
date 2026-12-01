@@ -1,4 +1,4 @@
-import { completeJson } from "@/lib/ai";
+import { aiFor } from "@/lib/ai";
 import { aiError, api, fail } from "@/lib/api";
 import { keepAliveJson } from "@/lib/keepalive";
 import { planPrompt } from "@/lib/prompts";
@@ -15,7 +15,8 @@ export const POST = api({ body: planBody, limit: ["plan", 40, 3600] }, async ({ 
   // Le plan peut prendre 20 à 30 secondes : réponse en flux pour ne pas être coupée par le proxy
   return keepAliveJson(async () => {
     try {
-      return normalizePlan(await completeJson<Plan>(system, prompt, PLAN_SCHEMA));
+      const ai = await aiFor(supabase);
+      return normalizePlan(await ai.completeJson<Plan>(system, prompt, PLAN_SCHEMA));
     } catch (e) {
       return aiError(e, "articles.plan", "Le plan n'a pas pu être proposé, réessayez.");
     }

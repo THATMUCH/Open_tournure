@@ -13,8 +13,15 @@ async function send(url: string, method: "PATCH" | "POST", body: unknown): Promi
   return res.ok ? { ok: true } : { ok: false, error: data.error };
 }
 
-export function AccountSettings({ email, pendingEmail, firstName, lastName, phone }: {
-  email: string; pendingEmail: string | null; firstName: string; lastName: string; phone: string;
+export type AiSettings = {
+  models: { id: string; provider: string }[];
+  selected: string;
+  effective: string | null;
+  editable: boolean;
+};
+
+export function AccountSettings({ email, pendingEmail, firstName, lastName, phone, ai }: {
+  email: string; pendingEmail: string | null; firstName: string; lastName: string; phone: string; ai: AiSettings;
 }) {
   const initials = ((firstName[0] ?? "") + (lastName[0] ?? "") || email.slice(0, 2)).toUpperCase();
   return (
@@ -25,6 +32,7 @@ export function AccountSettings({ email, pendingEmail, firstName, lastName, phon
       </header>
       <ProfileForm email={email} initials={initials} firstName={firstName} lastName={lastName} phone={phone} />
       <EmailForm email={email} pendingEmail={pendingEmail} />
+      <AiModelForm {...ai} />
     </>
   );
 }
@@ -109,6 +117,56 @@ function EmailForm({ email, pendingEmail }: { email: string; pendingEmail: strin
       <div className="row justify-end">
         <button className="btn btn-primary" disabled={busy || value.trim().toLowerCase() === email.toLowerCase()}>{busy && <Spinner size={14} />}Changer l’adresse</button>
       </div>
+    </form>
+  );
+}
+
+function AiModelForm({ models, selected, effective, editable }: AiSettings) {
+  const router = useRouter();
+  const { toast } = useToast();
+  const [value, setValue] = useState(selected);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const providers = [...new Set(models.map((m) => m.provider))];
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    setBusy(true); setError("");
+    const r = await send("/api/compte/ia", "PATCH", { ai_model: value || null });
+    setBusy(false);
+    if (!r.ok) { setError(r.error); return; }
+    toast("Modèle d'IA enregistré.");
+    router.refresh();
+  }
+
+  return (
+    <form onSubmit={submit} className="card card-pad stack gap-m p-l account-card" aria-labelledby="account-ai-title">
+      <div className="stack gap-xxs">
+        <h2 id="account-ai-title" className="fs-l">Modèle d’IA</h2>
+        <span className="muted">Le modèle qui rédige vos plans, articles et textes pour les réseaux. Vos crédits ne changent pas.</span>
+      </div>
+      {models.length === 0 ? (
+        <p className="alert alert-info" role="status">Aucun fournisseur d’IA n’est configuré sur ce serveur. Renseignez au moins une clé API dans la configuration.</p>
+      ) : (
+        <div className="field">
+          <label className="label" htmlFor="account-ai">Modèle</label>
+          <select id="account-ai" className="input" value={value} disabled={!editable || busy} onChange={(e) => setValue(e.target.value)}>
+            <option value="">Par défaut du serveur{effective ? ` (${effective})` : ""}</option>
+            {providers.map((provider) => (
+              <optgroup key={provider} label={provider}>
+                {models.filter((m) => m.provider === provider).map((m) => <option key={m.id} value={m.id}>{m.id}</option>)}
+              </optgroup>
+            ))}
+          </select>
+          {!editable && <span className="muted">Seul le titulaire du compte peut changer ce réglage.</span>}
+        </div>
+      )}
+      {error && <p className="alert alert-error" role="alert">{error}</p>}
+      {models.length > 0 && editable && (
+        <div className="row justify-end">
+          <button className="btn btn-primary" disabled={busy || value === selected}>{busy && <Spinner size={14} />}Enregistrer</button>
+        </div>
+      )}
     </form>
   );
 }

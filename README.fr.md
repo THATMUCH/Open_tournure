@@ -18,7 +18,7 @@ L'interface est en français et en anglais. La première visite suit la langue d
 
 - Node.js 22 ou plus récent
 - Un projet [Supabase](https://supabase.com)
-- Une clé API [Anthropic](https://console.anthropic.com)
+- Une clé API d'au moins un fournisseur d'IA : [Anthropic](https://console.anthropic.com), [OpenAI](https://platform.openai.com), Google Gemini, [Mistral](https://console.mistral.ai), ou tout endpoint compatible OpenAI (Ollama, OpenRouter…). Chaque utilisateur choisit son modèle dans son compte.
 
 En option : Stripe, un serveur SMTP, OAuth Google (Search Console), une clé Gemini (images d'articles). Sans ces réglages, le reste de l'application fonctionne. Voir [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md).
 

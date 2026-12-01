@@ -1,4 +1,4 @@
-import { completeJson } from "./ai";
+import type { AiClient } from "./ai";
 import { contentLanguage } from "./content-language";
 import type { Article, BrandProfile, ImageStyle } from "./types";
 
@@ -24,7 +24,7 @@ function styleBrief(s: ImageStyle) {
 }
 
 /** Asks the model for an image prompt in the brand style, and alt text in the article language. */
-export async function imagePrompt(profile: BrandProfile, article: Pick<Article, "title" | "keyword" | "content_md">, instruction?: string, section?: { heading: string; text: string }) {
+export async function imagePrompt(ai: AiClient, profile: BrandProfile, article: Pick<Article, "title" | "keyword" | "content_md">, instruction?: string, section?: { heading: string; text: string }) {
   const style = profile.image_style ?? {};
   const english = contentLanguage(profile.content_language) === "en";
   const system = english
@@ -47,7 +47,7 @@ ${instruction?.trim() ? `\nConsigne du client pour cette image : ${instruction.t
 Écris :
 - "prompt" : un prompt en anglais, 60 à 120 mots, qui décrit une scène ou une métaphore visuelle précise liée au sujet de l'article, avec le style, les couleurs et l'ambiance de la charte. Pas de texte, de lettres, de chiffres, de logos ni de filigrane dans l'image.
 - "alt" : le texte alternatif en français, 125 caractères maximum, qui décrit ce que l'on voit, sans commencer par « image de ».`;
-  const out = await completeJson<{ prompt: string; alt: string }>(system, user, SCHEMA, 1500);
+  const out = await ai.completeJson<{ prompt: string; alt: string }>(system, user, SCHEMA, 1500);
   const prompt = `${out.prompt.trim()}\n\nStrictly no text, no letters, no numbers, no words, no logos and no watermark anywhere in the image.`;
   return { prompt, alt: out.alt.trim().slice(0, 125) };
 }
