@@ -1,10 +1,11 @@
 import Anthropic from "@anthropic-ai/sdk";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { demoClient } from "./ai-demo";
 
 /** Schéma JSON décrivant la réponse attendue (paramètres d'un outil). */
 export type JsonSchema = Record<string, unknown>;
 
-type ProviderId = "anthropic" | "openai" | "gemini" | "mistral" | "compatible";
+type ProviderId = "anthropic" | "openai" | "gemini" | "mistral" | "compatible" | "demo";
 
 type ProviderDef = {
   id: ProviderId;
@@ -52,11 +53,16 @@ function providerReady(p: ProviderDef): boolean {
   return Boolean(process.env[p.keyEnv]?.trim());
 }
 
+const DEMO_MODEL: AiModel = { id: "demo-local", providerId: "demo", providerLabel: "Mode démo (sans clé)" };
+
+const demoEnabled = () => process.env.AI_DEMO_MODE?.trim() === "1";
+
 /** Modèles utilisables sur ce serveur : ceux dont le fournisseur a une clé (ou un endpoint) configuré. */
 export function availableModels(): AiModel[] {
   const all = PROVIDERS.filter(providerReady).flatMap((p) =>
     modelsOf(p).map((id) => ({ id, providerId: p.id, providerLabel: p.label })),
   );
+  if (demoEnabled()) all.push(DEMO_MODEL);
   return all.filter((m, i) => all.findIndex((x) => x.id === m.id) === i);
 }
 
@@ -64,7 +70,7 @@ export function availableModels(): AiModel[] {
 export function defaultModel(): AiModel {
   const models = availableModels();
   if (!models.length) {
-    throw new Error("Aucun modèle IA configuré : renseignez une clé (ANTHROPIC_API_KEY, OPENAI_API_KEY, GOOGLE_AI_API_KEY ou MISTRAL_API_KEY) ou OPENAI_COMPATIBLE_BASE_URL.");
+    throw new Error("Aucun modèle IA configuré : renseignez une clé (ANTHROPIC_API_KEY, OPENAI_API_KEY, GOOGLE_AI_API_KEY ou MISTRAL_API_KEY), OPENAI_COMPATIBLE_BASE_URL ou AI_DEMO_MODE=1.");
   }
   const preferred = process.env.AI_DEFAULT_MODEL?.trim() || process.env.ANTHROPIC_MODEL?.trim();
   return models.find((m) => m.id === preferred) ?? models[0];
@@ -96,6 +102,10 @@ export async function aiFor(supabase: SupabaseClient): Promise<AiClient> {
 }
 
 export function aiClient(model: AiModel): AiClient {
+  if (model.providerId === "demo") {
+    if (!demoEnabled()) throw new Error("AI_DEMO_MODE désactivé sur ce serveur.");
+    return demoClient(model);
+  }
   const provider = PROVIDERS.find((p) => p.id === model.providerId);
   if (!provider) throw new Error(`Fournisseur IA inconnu : ${model.providerId}`);
   return provider.protocol === "anthropic" ? anthropicClient(model) : openAiClient(provider, model);

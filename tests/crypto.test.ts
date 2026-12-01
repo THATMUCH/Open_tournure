@@ -1,6 +1,6 @@
 import { createCipheriv, randomBytes } from "node:crypto";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { DecryptError, decrypt, encrypt, needsRotation, rotate } from "@/lib/crypto";
+import { DecryptError, decrypt, encrypt, encryptionConfigured, needsRotation, rotate } from "@/lib/crypto";
 import { planRotation } from "@/lib/rotate-secrets";
 
 const keyA = randomBytes(32).toString("base64");
@@ -91,6 +91,12 @@ describe("rotation de clé", () => {
   it("refuse une clé de mauvaise taille", () => {
     use(Buffer.from("trop court").toString("base64"));
     expect(() => encrypt("x")).toThrow(/32 octets/);
+  });
+
+  it("indique si ENCRYPTION_KEY est renseignée", () => {
+    expect(encryptionConfigured()).toBe(true);
+    delete process.env.ENCRYPTION_KEY;
+    expect(encryptionConfigured()).toBe(false);
   });
 });
 
