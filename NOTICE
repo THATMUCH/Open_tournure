@@ -1,0 +1,12 @@
+Tournure is released under the MIT license. See LICENSE.
+
+Copyright (c) 2026 THATMUCH / Thomas Millet.
+
+This project ships no vendored font files. The following faces are installed from Fontsource (npm) and are used under the SIL Open Font License 1.1. The full license text is in each package after install (`node_modules/@fontsource/<name>/LICENSE`).
+
+- Plus Jakarta Sans — Tokotype. Interface text. Chosen as an open geometric sans in place of a face whose licence does not allow public redistribution.
+- Syne — Bonjour Monde. Headings. Chosen as an open display face.
+- Space Mono — Colophon Foundry. Monospace. The face is under the SIL Open Font License; it is loaded from Fontsource rather than from a private host.
+- Newsreader — Production Type. Article text.
+
+Do not copy those font files out of `node_modules` without keeping their license and copyright notices with them.

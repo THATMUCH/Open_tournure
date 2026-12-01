@@ -1,0 +1,6 @@
+/* Pastille de filtre */
+.chip {
+  display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 36px; padding: 0 var(--space-s); border-radius: var(--radius-l);
+  border: 1.5px solid var(--status-disabled); background: var(--background); color: var(--text-mid); font-size: var(--fs-s); font-weight: var(--fw-bold); cursor: pointer;
+}
+.chip[aria-pressed="true"] { background: var(--surface-default); border-color: var(--action-primary); color: var(--action-primary); }

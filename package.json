@@ -1,0 +1,62 @@
+{
+  "name": "tournure",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Tournure: SEO articles that sound like your brand.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "postinstall": "node scripts/ensure-next-env.mjs",
+    "rotate-key": "node --env-file-if-exists=.env --env-file-if-exists=.env.local --import tsx scripts/rotate-encryption-key.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.134.0",
+    "@fontsource/newsreader": "^5.3.0",
+    "@fontsource/plus-jakarta-sans": "^5.2.8",
+    "@fontsource/space-mono": "^5.2.8",
+    "@fontsource/syne": "^5.2.8",
+    "@icons-pack/react-simple-icons": "^13.15.1",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.118.0",
+    "@tabler/icons-react": "^3.49.0",
+    "@tiptap/extension-image": "^3.32.0",
+    "@tiptap/extension-placeholder": "^3.32.0",
+    "@tiptap/markdown": "^3.32.0",
+    "@tiptap/pm": "^3.32.0",
+    "@tiptap/react": "^3.32.0",
+    "@tiptap/starter-kit": "^3.32.0",
+    "docx": "^9.5.0",
+    "htmlparser2": "^12.0.0",
+    "marked": "^16.0.0",
+    "next": "15.5.28",
+    "next-intl": "^4.5.8",
+    "nodemailer": "^10.1.7",
+    "pdf-lib": "^1.17.1",
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "stripe": "^23.0.0",
+    "zod": "^4.6.7",
+    "zustand": "^5.0.15"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.7",
+    "@types/node": "^22.0.0",
+    "@types/nodemailer": "^8.0.2",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^15.5.28",
+    "jsdom": "^30.1.3",
+    "tsx": "^4.23.15",
+    "typescript": "~5.9.0",
+    "vitest": "^3.2.7"
+  }
+}

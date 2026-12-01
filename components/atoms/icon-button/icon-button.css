@@ -1,0 +1,6 @@
+/* Bouton icône */
+.icon-btn {
+  display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px;
+  border: 0; border-radius: var(--radius-l); background: transparent; color: var(--text-link); cursor: pointer;
+}
+.icon-btn:hover { background: var(--surface-default); color: var(--text-default); }

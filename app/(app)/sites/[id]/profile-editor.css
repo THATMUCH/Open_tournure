@@ -1,0 +1,11 @@
+/* profile-editor */
+.profile-editor-callout { padding: var(--space-s); border-radius: var(--radius-m); background: var(--surface-default); }
+.profile-editor-row-line { padding: calc(var(--space-s) * .75) 0; border-bottom: 1px solid var(--surface-default); }
+.profile-editor-select-narrow { max-width: 260px; }
+.profile-editor-footer { padding-top: var(--space-s); border-top: 1px solid var(--surface-default); }
+.profile-editor-link-button { border: 0; background: none; padding: 0; text-align: left; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; color: var(--text-default); }
+.profile-editor-btn-flush { padding-left: 0; }
+.profile-editor-source-item { padding: calc(var(--space-s) * .75) var(--space-s); border: 1px solid var(--surface-default); border-radius: var(--radius-m); }
+.profile-editor-dashed { padding: var(--space-s); }
+.profile-editor-url-input { flex: 1 1 260px; width: auto; }
+.profile-editor-italic { font-style: italic; color: var(--text-mid); }

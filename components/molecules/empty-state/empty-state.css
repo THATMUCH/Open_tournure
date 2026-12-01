@@ -1,0 +1,2 @@
+/* État vide */
+.empty { display: flex; flex-direction: column; align-items: center; gap: var(--space-s); padding: var(--space-xl) var(--space-m); text-align: center; }

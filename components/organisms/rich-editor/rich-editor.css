@@ -1,0 +1,19 @@
+/* Éditeur visuel d'article */
+.rich-editor { border: 1.5px solid var(--status-disabled); border-radius: var(--radius-m); background: var(--background); overflow: hidden; }
+.rich-editor:focus-within { border-color: var(--action-primary); }
+.rich-editor-loading { min-height: 560px; }
+.rich-editor-toolbar { padding: var(--space-xxs) var(--space-xs); border-bottom: 1px solid var(--surface-default); background: var(--surface-default); align-items: center; }
+.rich-editor-btn[aria-pressed="true"], .rich-editor-text-btn[aria-pressed="true"] { background: var(--background); color: var(--action-primary); font-weight: var(--fw-bold); }
+.rich-editor-btn:disabled { opacity: 0.4; cursor: default; }
+.rich-editor-text-btn { min-width: 36px; height: 36px; padding: 0 var(--space-xs); border: 0; border-radius: var(--radius-l); background: transparent; color: var(--text-link); font: inherit; font-size: var(--fs-s); cursor: pointer; }
+.rich-editor-text-btn:hover { background: var(--background); color: var(--text-default); }
+.rich-editor-sep { width: 1px; height: 20px; margin: 0 var(--space-xxs); background: var(--status-disabled); }
+.rich-editor-link { padding: var(--space-xs); border-bottom: 1px solid var(--surface-default); }
+.rich-editor-link-input { min-width: 220px; }
+.rich-editor-content { min-height: 560px; padding: var(--space-m); outline: none; font-size: var(--fs-m); overflow-wrap: anywhere; }
+.rich-editor-content > :first-child { margin-top: 0; }
+.rich-editor-content h2 { margin-top: var(--space-m); }
+.rich-editor-content a { color: var(--text-link); text-decoration: underline; text-underline-offset: 3px; }
+.rich-editor-content blockquote { margin: 0 0 var(--space-s); padding-left: var(--space-s); border-left: 3px solid var(--status-disabled); color: var(--text-mid); }
+.rich-editor-content img.ProseMirror-selectednode { outline: 2px solid var(--action-primary); }
+.rich-editor-content p.is-editor-empty:first-child::before { content: attr(data-placeholder); float: left; height: 0; color: var(--text-mid); pointer-events: none; }

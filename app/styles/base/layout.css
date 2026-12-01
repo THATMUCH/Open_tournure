@@ -1,0 +1,10 @@
+/* Primitives de mise en page */
+.stack { display: flex; flex-direction: column; }
+.row { display: flex; align-items: center; }
+.wrap { flex-wrap: wrap; }
+.grow { flex: 1; min-width: 0; }
+
+.grid-auto { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: var(--space-s); }
+.split { display: flex; flex-wrap: wrap; gap: var(--space-m); align-items: flex-start; }
+.split > .primary { flex: 999 1 560px; min-width: 0; }
+.split > .aside { flex: 1 1 300px; display: flex; flex-direction: column; gap: var(--space-s); }

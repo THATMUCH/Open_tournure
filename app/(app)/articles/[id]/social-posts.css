@@ -1,0 +1,3 @@
+/* social */
+.social-post { padding: var(--space-s); border-radius: var(--radius-m); background: var(--surface-default); }
+.social-post-text { background: var(--background); }

@@ -1,0 +1,10 @@
+/* Ligne du plan d'article */
+.plan-row { display: flex; align-items: center; gap: var(--space-xxs); padding: var(--space-xxs) var(--space-xs); border: 1px solid var(--surface-default); border-radius: var(--radius-m); background: var(--background); }
+.plan-row.over { border-color: var(--action-primary); box-shadow: 0 -3px 0 var(--action-primary); }
+.plan-row.dragging { opacity: 0.45; }
+.plan-row input { flex: 1; min-width: 0; min-height: 40px; border: 0; background: transparent; padding: 0 var(--space-xs); border-radius: var(--radius-s); }
+.plan-row input:focus { outline: 2px solid var(--action-primary); }
+.plan-row textarea { flex: 1; min-width: 0; min-height: 40px; border: 0; background: transparent; padding: 9px var(--space-xs); border-radius: var(--radius-s); resize: none; overflow: hidden; font: inherit; color: inherit; line-height: 1.35; }
+.plan-row textarea:focus { outline: 2px solid var(--action-primary); }
+.level { min-width: 40px; height: 30px; border: 1.5px solid var(--status-disabled); border-radius: var(--radius-s); background: var(--surface-default); font-size: var(--fs-xs); font-weight: var(--fw-bold); color: var(--text-mid); cursor: pointer; }
+.level.h2 { background: var(--text-default); border-color: var(--text-default); color: var(--background); }

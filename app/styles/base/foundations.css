@@ -1,0 +1,191 @@
+/* Design tokens used by the app.
+   Values match the scales the interface already depends on (colour, space, type, elevation).
+   Fonts are open-license stand-ins loaded from Fontsource. See NOTICE. */
+
+:root {
+  --tm-cyan: #0fc7d2;
+  --tm-green: #9fdf6c;
+  --tm-yellow: #fdc500;
+  --tm-magenta: #de3d64;
+
+  --com-50: #fcecf0;
+  --com-100: #f5c3cf;
+  --com-200: #f0a6b8;
+  --com-300: #e97d97;
+  --com-400: #e56483;
+  --com-500: #de3d64;
+  --com-600: #ca385b;
+  --com-700: #9e2b47;
+  --com-800: #7a2237;
+  --com-900: #5d1a2a;
+
+  --design-50: #fff9e6;
+  --design-100: #feedb0;
+  --design-200: #fee48a;
+  --design-300: #fed854;
+  --design-400: #fdd133;
+  --design-500: #fdc500;
+  --design-600: #e6b300;
+  --design-700: #b48c00;
+  --design-800: #8b6c00;
+  --design-900: #6a5300;
+
+  --dev-50: #e7f9fb;
+  --dev-100: #b5eef1;
+  --dev-200: #91e5ea;
+  --dev-300: #5ed9e1;
+  --dev-400: #3fd2db;
+  --dev-500: #3fd2db;
+  --dev-600: #0eb5bf;
+  --dev-700: #0b8d95;
+  --dev-800: #086d74;
+  --dev-900: #065458;
+
+  --project-50: #f5fcf0;
+  --project-100: #e1f5d1;
+  --project-200: #d3f0bb;
+  --project-300: #bfea9d;
+  --project-400: #b2e589;
+  --project-500: #9fdf6c;
+  --project-600: #91cb62;
+  --project-700: #719e4d;
+  --project-800: #577b3b;
+  --project-900: #4f792d;
+
+  --neutral-0: #f8f8fb;
+  --neutral-50: #edeaf6;
+  --neutral-100: #c6bde2;
+  --neutral-200: #ab9dd4;
+  --neutral-300: #8470c1;
+  --neutral-400: #6d55b5;
+  --neutral-500: #482aa2;
+  --neutral-600: #422693;
+  --neutral-700: #331e73;
+  --neutral-800: #281759;
+  --neutral-900: #1e1244;
+
+  --space-900: #170a2b;
+  --space-950: #130a31;
+  --space-1000: #0d0622;
+
+  --white: #ffffff;
+  --black: #1b1717;
+
+  --background: var(--neutral-0);
+  --surface-default: var(--neutral-50);
+  --surface-dark: var(--neutral-900);
+  --surface-com: var(--com-50);
+  --surface-design: var(--design-50);
+  --surface-dev: var(--dev-50);
+  --surface-project: var(--project-50);
+
+  --text-default: var(--neutral-900);
+  --text-light: var(--neutral-0);
+  --text-mid: var(--neutral-600);
+  --text-link: var(--neutral-400);
+  --text-invert: var(--white);
+
+  --status-info: var(--dev-500);
+  --status-info-light: var(--dev-50);
+  --status-info-dark: var(--dev-900);
+  --status-warning: var(--design-500);
+  --status-warning-light: var(--design-50);
+  --status-warning-dark: var(--design-900);
+  --status-error: var(--com-500);
+  --status-error-light: var(--com-50);
+  --status-error-dark: var(--com-900);
+  --status-success: var(--project-500);
+  --status-success-light: var(--project-50);
+  --status-success-dark: var(--project-900);
+  --status-disabled: var(--neutral-100);
+  --status-disabled-light: var(--neutral-500);
+  --status-disabled-dark: var(--neutral-700);
+
+  --action-primary: var(--neutral-600);
+  --action-primary-hover: var(--neutral-500);
+
+  --gradient-rainbow: linear-gradient(
+    90deg,
+    var(--tm-cyan) 0%, var(--tm-cyan) 24%,
+    var(--tm-green) 25%, var(--tm-green) 49%,
+    var(--tm-yellow) 50%, var(--tm-yellow) 74%,
+    var(--tm-magenta) 75%, var(--tm-magenta) 100%
+  );
+  --gradient-space: linear-gradient(180deg, #170a2b 0%, #1e1244 60%, #281759 100%);
+
+  /* Syne (display), Plus Jakarta Sans (UI), Space Mono (code). Newsreader is --font-read. */
+  --font-display: "Syne", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --fw-light: 300;
+  --fw-regular: 400;
+  --fw-bold: 700;
+
+  --fs-xxs: 0.625rem;
+  --fs-xs: 0.75rem;
+  --fs-s: 0.875rem;
+  --fs-m: 1rem;
+  --fs-l: 1.25rem;
+  --fs-xl: 1.5rem;
+  --fs-xxl: 2rem;
+  --fs-xxxl: 3rem;
+  --fs-display: 6.25rem;
+
+  --h1: 2.5rem;
+  --h2: 2rem;
+  --h3: 1.75rem;
+  --h4: 1.5rem;
+  --h5: 1.25rem;
+  --h6: 1rem;
+
+  --display-1: 5rem;
+  --display-2: 5rem;
+  --display-3: 3.5rem;
+
+  --lh-tight: 1.1;
+  --lh-snug: 1.3;
+  --lh-body: 1.8;
+  --lh-heading: 1.15;
+
+  --ls-tag: 0.03125rem;
+  --ls-wide: 0.08em;
+
+  --space-xxs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2rem;
+  --space-xl: 3.5rem;
+  --space-section: 6.25rem;
+  --space-section-sm: 3.125rem;
+  --space-component-sm: 0.5rem;
+  --space-component: 1rem;
+  --space-component-lg: 1.5rem;
+
+  --size-xxs: 0.25rem;
+  --size-xs: 0.5rem;
+  --size-s: 1rem;
+  --size-m: 1.5rem;
+  --size-l: 2rem;
+  --size-xl: 3.5rem;
+
+  --radius-s: 0.25rem;
+  --radius-m: 0.5rem;
+  --radius-l: 6.25rem;
+  --radius-full: 9999px;
+
+  --container-max: 1024px;
+
+  --shadow-sm: 0 1px 2px rgba(30, 18, 68, 0.08);
+  --shadow-md: 0 8px 24px rgba(30, 18, 68, 0.12);
+  --shadow-lg: 0 24px 60px rgba(30, 18, 68, 0.22);
+  --shadow-glow-cyan: 0 0 32px rgba(63, 210, 219, 0.45);
+  --shadow-glow-magenta: 0 0 32px rgba(222, 61, 100, 0.4);
+
+  --speed-fast: 0.3s;
+  --speed-mid: 0.5s;
+  --speed-slow: 1s;
+  --ease-standard: ease-in-out;
+  --ease-in: ease-in;
+}
