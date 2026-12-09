@@ -41,6 +41,8 @@ export type BrandProfile = {
   publish_per_week: number;
   publish_weeks: number;
   auto_publish: boolean;
+  /** When true, autopilot never publishes live. Default. */
+  force_review?: boolean;
   created_at: string;
   updated_at: string;
 };

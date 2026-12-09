@@ -18,6 +18,7 @@ import { useProductionStore } from "@/lib/stores/production-store";
 import { selectCreditsLeft, useSession } from "@/lib/stores/session-store";
 import { useProfileAutosave } from "@/lib/use-profile-autosave";
 import { INTENT_LABEL, preferredCms, type BrandProfile, type Intent, type StrategyTopic } from "@/lib/types";
+import { QueueBoard } from "@/components/organisms/queue-board/queue-board";
 import { SeoRules } from "./seo-rules";
 import "./content.css";
 
@@ -322,6 +323,8 @@ export function Content({ site, initialTopics, initialArticles, hasGsc, missingT
       )}
 
       {tab === "contenus" && (
+      <>
+      <QueueBoard profileId={profileId} forceReview={p.force_review !== false} onForceReview={(value) => update("force_review", value)} />
       <section role="tabpanel" id="panel-contenus" aria-labelledby="tab-contenus" className="card stack gap-0">
         <div className="row wrap justify-between gap-sm row-divider">
           <div className="stack gap-xxs">
@@ -457,6 +460,7 @@ export function Content({ site, initialTopics, initialArticles, hasGsc, missingT
           <button className="btn btn-secondary btn-sm" type="submit"><Plus size={14} />Ajouter</button>
         </form>
       </section>
+      </>
       )}
 
       {tab === "regles" && <SeoRules p={p} update={update} saveState={saveState} />}

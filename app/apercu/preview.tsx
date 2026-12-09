@@ -28,6 +28,7 @@ export function PreviewGallery() {
         added={(text) => added.includes(text.toLowerCase())}
         onAddHeading={(text) => setAdded((list) => list.includes(text.toLowerCase()) ? list : [...list, text.toLowerCase()])}
       />
+      <QueuePreview />
       <LinksPreview />
       <CoveragePanel
         report={report}
@@ -40,6 +41,27 @@ export function PreviewGallery() {
         onDismiss={() => setSuggestions([])}
       />
     </main>
+  );
+}
+
+function QueuePreview() {
+  const t = useTranslations("queue");
+  return (
+    <section className="card card-pad stack gap-s">
+      <div className="row wrap justify-between gap-sm">
+        <div className="stack gap-xxs">
+          <h2 className="fs-m">{t("title")}</h2>
+          <p className="hint">{t("hint")}</p>
+        </div>
+        <button type="button" className="btn btn-secondary btn-sm">{t("run")}</button>
+      </div>
+      <p>{t("forceReview")}</p>
+      <ul className="stack gap-xxs list-reset fs-s">
+        <li className="row justify-between"><span>{t("publish")}</span><span className="badge badge-neutral">{t("queued")}</span></li>
+        <li className="row justify-between"><span>{t("produce")}</span><span className="badge badge-ok">{t("running")}</span></li>
+        <li className="row justify-between"><span>{t("publish")}</span><span className="badge badge-warn">{t("statusFailed")}</span></li>
+      </ul>
+    </section>
   );
 }
 

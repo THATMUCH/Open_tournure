@@ -12,6 +12,23 @@ The app starts with Supabase and at least one AI provider key (Anthropic, OpenAI
 | Site index and internal links | Sitemap of the active site. No extra key. | Re-index from the SEO rules. `AI_DEMO_MODE=1` fills a sample index and never crawls. Unknown same-site links are removed before an article is saved. |
 | Term coverage and one-click optimise | Uses the content brief above. No extra key. | Hidden until a brief exists. Demo mode proposes section diffs locally and does not change the draft until the user accepts. |
 
+## Publishing queue
+
+Accepted topics and scheduled articles can sit in the `jobs` table (`queued`, `running`, `failed`, `done`). Closing the browser does not delete them. Something has to call the worker:
+
+- From the content calendar, **Run due jobs** processes the signed-in workspace.
+- On a self-hosted server, call the worker every minute. Autopilot publishes a CMS draft unless **Require a human review** is turned off and auto-publish is on.
+
+```bash
+curl -X POST "$NEXT_PUBLIC_SITE_URL/api/jobs/run" \
+  -H "cookie: <signed-in session cookie>" \
+  -H "x-cron-secret: $CRON_SECRET"
+```
+
+`CRON_SECRET` is optional. When it is set, a wrong secret is rejected. Supabase `pg_cron` can call the same URL with `pg_net` if the host allows outbound HTTP. A small Node loop (`setInterval` + the same request) is enough on a VPS. Demo mode (`AI_DEMO_MODE=1`) marks jobs done without calling a model or a CMS and writes that into the run log (status, model `demo`, tokens, error, retry).
+
+Failed jobs wait with exponential backoff (30s, 60s, 2min, capped at 1h) and can be retried from the calendar.
+
 ## Optional usage quotas
 
 By default, self-hosted instances are **unlimited**: all features (including inline section images and social posts) are enabled with no billing or subscription gating. Monthly usage counters are still recorded and can optionally be capped via environment variables:

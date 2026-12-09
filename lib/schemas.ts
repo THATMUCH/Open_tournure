@@ -12,6 +12,16 @@ export const planBody = z.object({
   brief: z.string().max(8000).optional(),
 });
 
+export const jobBody = z.object({
+  profile_id: uuid,
+  action: z.enum(["create", "retry", "cancel"]).default("create"),
+  kind: z.enum(["produce", "publish"]).default("publish"),
+  article_id: uuid.optional(),
+  topic_id: uuid.optional(),
+  job_id: uuid.optional(),
+  scheduled_for: z.string().datetime({ offset: true }).optional(),
+});
+
 export const indexBody = z.object({
   profile_id: uuid,
   action: z.enum(["reindex", "suggest"]).default("reindex"),
