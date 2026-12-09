@@ -9,6 +9,14 @@ export const outlineItem = z.object({ level: z.union([z.literal(2), z.literal(3)
 
 export const planBody = z.object({
   profile_id: uuid, keyword: text(120), intent, length: z.number().int().min(300).max(6000),
+  brief: z.string().max(8000).optional(),
+});
+
+export const serpBody = z.object({
+  profile_id: uuid,
+  keyword: text(120),
+  language: z.enum(["fr", "en"]).optional(),
+  country: z.string().trim().min(2).max(8).optional(),
 });
 
 export const writeBody = planBody.extend({

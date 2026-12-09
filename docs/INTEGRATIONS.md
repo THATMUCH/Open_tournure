@@ -8,6 +8,7 @@ The app starts with Supabase and at least one AI provider key (Anthropic, OpenAI
 | Search Console | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | The connect button is hidden or reports that OAuth is not set. |
 | Article images | `GOOGLE_AI_API_KEY` | Image generation responds with HTTP 502. Writing still works. |
 | WordPress / Sanity | Stored per site, encrypted with `ENCRYPTION_KEY` | Publishing stays disabled until a connection is saved. |
+| Search results (content brief) | `SERP_PROVIDER` (`serper`, `serpapi` or `dataforseo`) and `SERP_API_KEY`. Optional `SERP_COUNTRY` (default `fr`) | The generator works as before and the brief panel explains that no provider is set. `AI_DEMO_MODE=1` shows sample results with no key and opens `/apercu` without signing in. Demo mode does not call a paid provider even if a key is set. Results are cached per keyword, language and country for 7 days. |
 
 ## Optional usage quotas
 

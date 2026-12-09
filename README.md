@@ -10,7 +10,7 @@ The interface is in French and English. The first visit follows the browser lang
 
 - Magic-link sign-in (Supabase Auth, no password).
 - Sites (brand profiles): guided setup from a URL, one active site at a time, then an editor for identity, business, SEO rules, sources of truth, author and reference articles.
-- Article generation in three steps: keyword, an editable outline, then streaming draft with a live SEO score.
+- Article generation in three steps: keyword, an editable outline, then streaming draft with a live SEO score. An optional search-results brief (or sample data in demo mode) can feed the outline.
 - Rewrite a passage in the brand voice.
 - Library with Markdown, HTML, Word and PDF export.
 - Publish to WordPress (application password, encrypted before storage) or Sanity.

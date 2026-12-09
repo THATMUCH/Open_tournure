@@ -1,0 +1,4 @@
+.serp-brief-list { counter-reset: none; }
+.serp-brief-item { padding-bottom: var(--space-xs); border-bottom: 1px solid var(--surface-default); }
+.serp-brief-url { word-break: break-all; }
+.serp-brief-h3 { padding-left: var(--space-s); }

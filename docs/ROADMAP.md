@@ -7,6 +7,10 @@ This is a direction, not a commitment. Proposals go through [Discussions](https:
 - French and English interface ([English preview](screenshots/en/article-editor.webp), [aperçu français](screenshots/fr/article-editor.webp)), with a per-site article language (French prompts and Kandel–Moles, English prompts and Flesch).
 - WordPress and Sanity publishing, teams, optional self-hosted quotas, Search Console.
 
+## In review
+
+- SERP content brief before the outline (optional provider, demo fixtures, cache). See `docs/INTEGRATIONS.md`.
+
 ## Next
 
 - Finish moving every interface string into `messages/`. The catalogs and the switcher are in place. Screens that still contain French literals are listed in the open-source pull request until they are extracted.

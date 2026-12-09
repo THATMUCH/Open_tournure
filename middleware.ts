@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { siteOrigin } from "./lib/site-origin";
 import { timed } from "@/lib/timing";
 
-const PUBLIC_PATHS = ["/connexion", "/auth"];
+const PUBLIC_PATHS = ["/connexion", "/auth", "/apercu"];
 
 export async function middleware(request: NextRequest) {
   let response = NextResponse.next({ request });
