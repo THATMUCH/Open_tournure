@@ -27,6 +27,19 @@ export const writeBody = planBody.extend({
 
 export const rewriteBody = z.object({ profile_id: uuid, passage: text(4000), context: optText(8000) });
 
+export const optimiseBody = z.object({
+  profile_id: uuid,
+  markdown: z.string().max(300_000),
+  language: z.enum(["fr", "en"]),
+  terms: z.array(z.object({
+    term: z.string().trim().min(1).max(80),
+    min: z.number().int().min(0).max(50),
+    max: z.number().int().min(1).max(80),
+    count: z.number().int().min(0).max(500),
+    status: z.enum(["missing", "under", "ok", "over"]),
+  })).max(20),
+});
+
 export const articlePatch = z.object({
   title: text(300), content_md: z.string().max(300_000), meta_title: z.string().max(200).nullable(),
   meta_description: z.string().max(400).nullable(),
