@@ -219,5 +219,12 @@
     "fix_figure": "Ajoutez un nombre et liez sa source.",
     "fix_faq": "Terminez par un titre de FAQ.",
     "fix_author": "Nommez l'auteur du profil de marque."
+  },
+  "jsonld": {
+    "title": "Données structurées",
+    "hint": "Balisage Article, FAQ et tutoriel. Modifiez-le avant l'export HTML. WordPress envoie aussi le mot-clé à Yoast, Rank Math ou SEOPress si le plugin est détecté.",
+    "valid": "Document schema.org valide.",
+    "invalid": "Ce JSON-LD n'est pas valide. Réinitialisez-le ou corrigez les types.",
+    "reset": "Réinitialiser"
   }
 }

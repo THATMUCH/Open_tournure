@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
+import { JsonLdPanel } from "@/components/organisms/jsonld-panel/jsonld-panel";
 import { GeoPanel } from "@/components/organisms/geo-panel/geo-panel";
 import { FactsPanel } from "@/components/organisms/facts-panel/facts-panel";
 import { geoReport } from "@/lib/geo";
@@ -22,6 +23,7 @@ export function PreviewGallery() {
   const [suggestions, setSuggestions] = useState(() => suggestRewrites(markdown, report.terms, "fr").slice(0, 1));
   return (
     <main className="stack gap-m" style={{ maxWidth: 880, margin: "2rem auto", padding: "0 1rem" }}>
+      <JsonLdPanel title="Le matcha" description="Guide" markdown={"## Questions fréquentes\n\n### Quelle dose ?\nDeux grammes.\n"} language="fr" keyword="matcha" author={{ name: "Camille" }} />
       <header className="stack gap-xxs">
         <p className="eyebrow">{t("demo")}</p>
         <h1 className="page-title">{t("title")}</h1>

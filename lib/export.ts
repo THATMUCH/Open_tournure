@@ -1,4 +1,5 @@
 import type { ContentLanguage } from "./content-language";
+import { buildJsonLd, jsonLdScript } from "./jsonld";
 import { renderMarkdown } from "./markdown";
 import { Document, HeadingLevel, Packer, Paragraph, TextRun } from "docx";
 import type { Article } from "./types";
@@ -27,6 +28,7 @@ export function toHtmlFile(a: Article, cover?: { url: string; alt: string } | nu
 <meta charset="utf-8">
 <title>${esc(a.title)}</title>
 ${a.meta_description ? `<meta name="description" content="${esc(a.meta_description)}">` : ""}
+${jsonLdScript(buildJsonLd({ title: a.title, description: a.meta_description, language, markdown: a.content_md, keyword: a.keyword, url: a.published_url }))}
 <style>body{font-family:Georgia,serif;line-height:1.7;color:#222;max-width:720px;margin:40px auto;padding:0 20px}h1,h2,h3{font-family:system-ui,sans-serif;line-height:1.25}img{max-width:100%;height:auto;border-radius:8px}blockquote{border-left:3px solid #ccc;margin:0;padding-left:16px;color:#555}</style>
 </head>
 <body>
