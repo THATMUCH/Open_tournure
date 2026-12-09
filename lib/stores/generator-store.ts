@@ -1,4 +1,7 @@
 import { create } from "zustand";
+import type { ContentLanguage } from "../content-language";
+import type { Fact } from "../facts";
+import { sourcesSection } from "../facts";
 import { briefPromptBlock, type SerpBrief } from "../serp";
 import type { Intent, OutlineItem } from "../types";
 
@@ -25,6 +28,8 @@ type Draft = {
   streaming: boolean;
   articleId: string | null;
   serp: SerpBrief | null;
+  facts: Fact[];
+  citation: "inline" | "section";
 };
 
 type Context = { profileId: string };
@@ -35,13 +40,13 @@ type GeneratorState = Draft & {
   /** Repart d'un brouillon vierge ; arrête une rédaction en cours. */
   reset: (fields?: Partial<Draft>) => void;
   proposePlan: (ctx: Context) => Promise<void>;
-  write: (ctx: Context & { onCreditsLeft: (left: number | null) => void; onFinish: () => void }) => Promise<void>;
+  write: (ctx: Context & { language: ContentLanguage; onCreditsLeft: (left: number | null) => void; onFinish: () => void }) => Promise<void>;
   abort: () => void;
 };
 
 const blank = (): Draft => ({
   step: 1, keyword: "", length: 1500, intent: "informer", busy: false, error: "", title: "", rows: [], subtopics: [], questions: [],
-  meta: { title: "", description: "" }, content: "", streaming: false, articleId: null, serp: null,
+  meta: { title: "", description: "" }, content: "", streaming: false, articleId: null, serp: null, facts: [], citation: "section",
 });
 
 let controller: AbortController | null = null;
@@ -73,15 +78,15 @@ export const useGeneratorStore = create<GeneratorState>()((set, get) => ({
     } finally { set({ busy: false }); }
   },
 
-  write: async ({ profileId, onCreditsLeft, onFinish }) => {
-    const { keyword, intent, length, title, rows, meta } = get();
+  write: async ({ profileId, language, onCreditsLeft, onFinish }) => {
+    const { keyword, intent, length, title, rows, meta, facts, citation } = get();
     set({ error: "", content: "", streaming: true, step: 3 });
     controller = new AbortController();
     let acc = "";
     try {
       const res = await fetch("/api/articles/rediger", {
         method: "POST", headers: { "Content-Type": "application/json" }, signal: controller.signal,
-        body: JSON.stringify({ profile_id: profileId, keyword, intent, length, title, outline: rows.map(({ level, text }) => ({ level, text })), meta_title: meta.title, meta_description: meta.description }),
+        body: JSON.stringify({ profile_id: profileId, keyword, intent, length, title, outline: rows.map(({ level, text }) => ({ level, text })), meta_title: meta.title, meta_description: meta.description, facts, citation }),
       });
       if (!res.ok || !res.body) {
         const data = await res.json().catch(() => ({ error: "Rédaction impossible" }));
@@ -99,6 +104,10 @@ export const useGeneratorStore = create<GeneratorState>()((set, get) => ({
         const { done, value } = await reader.read();
         if (done) break;
         acc += decoder.decode(value, { stream: true });
+        set({ content: acc });
+      }
+      if (citation === "section") {
+        acc += sourcesSection(facts, language);
         set({ content: acc });
       }
     } catch (err) {

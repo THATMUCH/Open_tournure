@@ -36,10 +36,21 @@ export const serpBody = z.object({
   country: z.string().trim().min(2).max(8).optional(),
 });
 
+export const factInput = z.object({
+  id: z.string().max(40),
+  text: z.string().max(400),
+  url: z.string().max(500),
+  date: z.string().max(20),
+  origin: z.enum(["brand", "web"]),
+  status: z.enum(["pending", "approved", "rejected"]),
+});
+
 export const writeBody = planBody.extend({
   title: text(200),
   outline: z.array(outlineItem).min(1, "le plan est vide").max(60),
   meta_title: optText(200), meta_description: optText(400),
+  facts: z.array(factInput).max(20).optional(),
+  citation: z.enum(["inline", "section"]).optional(),
 });
 
 export const rewriteBody = z.object({ profile_id: uuid, passage: text(4000), context: optText(8000) });

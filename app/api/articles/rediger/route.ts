@@ -1,7 +1,9 @@
 import { aiFor } from "@/lib/ai";
 import { api, dbError, fail } from "@/lib/api";
 import { consumeQuota, hasQuota, quotaLeft, quotaMessage } from "@/lib/credits";
+import { factPromptBlock, sourcesSection } from "@/lib/facts";
 import { sanitizeInternalLinks } from "@/lib/internal-links";
+import { contentLanguage } from "@/lib/content-language";
 import { writePrompt } from "@/lib/prompts";
 import { linkTargets } from "@/lib/site-index";
 import { typographicApostrophes } from "@/lib/format";
@@ -34,7 +36,11 @@ export const POST = api({ body: writeBody, limit: ["rediger", 30, 3600] }, async
   if (error || !article) return dbError(error ?? { message: "article non créé" }, "rediger.insert");
 
   const targets = await linkTargets(supabase, profile).catch(() => []);
-  const { system, user: prompt } = writePrompt(profile, { keyword: b.keyword, intent: b.intent, length: b.length, title: b.title, outline: b.outline, priority: profile.keywords.slice(0, 6), links: targets.slice(0, 8) });
+  const language = contentLanguage(profile.content_language);
+  const drafted = writePrompt(profile, { keyword: b.keyword, intent: b.intent, length: b.length, title: b.title, outline: b.outline, priority: profile.keywords.slice(0, 6), links: targets.slice(0, 8) });
+  const factBlock = factPromptBlock(b.facts ?? [], language);
+  const system = drafted.system;
+  const prompt = factBlock ? `${drafted.user}\n\n${factBlock}` : drafted.user;
   const encoder = new TextEncoder();
   let full = "";
 
@@ -45,7 +51,8 @@ export const POST = api({ body: writeBody, limit: ["rediger", 30, 3600] }, async
           full += delta;
           controller.enqueue(encoder.encode(delta));
         });
-        const saved = sanitizeInternalLinks(typographicApostrophes(full.trim()), targets.map((page) => page.url), profile.site_url).markdown;
+        let saved = sanitizeInternalLinks(typographicApostrophes(full.trim()), targets.map((page) => page.url), profile.site_url).markdown;
+        if (b.citation !== "inline") saved += sourcesSection((b.facts ?? []).filter((fact) => fact.status === "approved"), language);
         await supabase.from("articles").update({
           content_md: saved, word_count: countWords(plainText(saved)), status: "brouillon",
         }).eq("id", article.id);

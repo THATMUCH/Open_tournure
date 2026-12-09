@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Check, Down, Grip, Plus, Spinner, Trash, Up } from "@/components/atoms/icons";
 import { SeoPanel } from "@/components/organisms/seo-panel";
+import { FactsPanel } from "@/components/organisms/facts-panel/facts-panel";
 import { SerpBriefPanel } from "@/components/organisms/serp-brief/serp-brief";
 import { CoverageAside } from "@/components/organisms/coverage-panel/use-coverage";
 import { renderMarkdown } from "@/lib/markdown";
@@ -12,6 +13,7 @@ import { contentLanguage } from "@/lib/content-language";
 import { intlTag } from "@/i18n/config";
 import { quotaMessage } from "@/lib/credits";
 import { analyse } from "@/lib/seo";
+import type { Fact } from "@/lib/facts";
 import type { SerpBrief } from "@/lib/serp";
 import { nextRowId, useGeneratorStore } from "@/lib/stores/generator-store";
 import { selectCreditsLeft, useSession } from "@/lib/stores/session-store";
@@ -28,7 +30,7 @@ export function Generator({ initialKeyword, blockedReason = null }: { initialKey
   const locale = useLocale();
   const creditsLeft = useSession(selectCreditsLeft);
   const setCreditsLeft = useSession((s) => s.setCreditsLeft);
-  const { step, keyword, length, intent, busy, error, title, rows, subtopics, questions, meta, content, streaming, articleId, serp } = useGeneratorStore();
+  const { step, keyword, length, intent, busy, error, title, rows, subtopics, questions, meta, content, streaming, articleId, serp, facts } = useGeneratorStore();
   const [serpLoading, setSerpLoading] = useState(false);
   const [serpError, setSerpError] = useState("");
   const { patch, updateRows } = useGeneratorStore.getState();
@@ -55,6 +57,21 @@ export function Generator({ initialKeyword, blockedReason = null }: { initialKey
     const g = useGeneratorStore.getState();
     if (!g.streaming) g.reset({ length: profile.default_length });
   }, [profileId, profile.default_length]);
+
+  useEffect(() => {
+    if (step !== 2 || facts.length || !keyword.trim()) return;
+    let cancelled = false;
+    void fetch("/api/articles/faits", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ profile_id: profileId, keyword, language: contentLanguage(profile.content_language) }),
+    }).then(async (res) => {
+      if (!res.ok || cancelled) return;
+      const data = (await res.json()) as { facts?: Fact[] };
+      if (!cancelled && data.facts?.length) patch({ facts: data.facts });
+    }).catch(() => undefined);
+    return () => { cancelled = true; };
+  }, [step, keyword, facts.length, profileId, profile.content_language, patch]);
 
   const report = useMemo(
     () => analyse({ markdown: content, keyword, targetLength: length, metaTitle: meta.title, metaDescription: meta.description, avoided: profile.words_avoided, language: contentLanguage(profile.content_language), locale }),
@@ -86,7 +103,7 @@ export function Generator({ initialKeyword, blockedReason = null }: { initialKey
     if (!useGeneratorStore.getState().serp) await loadSerp();
     void useGeneratorStore.getState().proposePlan({ profileId });
   }
-  const write = () => useGeneratorStore.getState().write({ profileId, onCreditsLeft: setCreditsLeft, onFinish: () => router.refresh() });
+  const write = () => useGeneratorStore.getState().write({ profileId, language: contentLanguage(profile.content_language), onCreditsLeft: setCreditsLeft, onFinish: () => router.refresh() });
 
   // Plan : édition
   const move = (from: number, to: number) => updateRows((r) => {
@@ -243,6 +260,7 @@ export function Generator({ initialKeyword, blockedReason = null }: { initialKey
             </div>
           </section>
           <aside className="aside">
+            <FactsPanel facts={facts} onChange={(next) => patch({ facts: next })} />
             <SerpBriefPanel
               brief={serp}
               loading={serpLoading}
@@ -301,6 +319,7 @@ export function Generator({ initialKeyword, blockedReason = null }: { initialKey
           </section>
           <aside className="aside">
             <SeoPanel report={report} target={length} live={streaming} />
+            <FactsPanel facts={facts} onChange={(next) => patch({ facts: next })} markdown={content} />
             <CoverageAside
               markdown={content}
               keyword={keyword}
