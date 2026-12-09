@@ -6,6 +6,7 @@ import { GeoPanel } from "@/components/organisms/geo-panel/geo-panel";
 import { FactsPanel } from "@/components/organisms/facts-panel/facts-panel";
 import { geoReport } from "@/lib/geo";
 import { CoveragePanel } from "@/components/organisms/coverage-panel/coverage-panel";
+import { contentTypes } from "@/lib/content-types";
 import { demoFacts } from "@/lib/facts";
 import { SerpBriefPanel } from "@/components/organisms/serp-brief/serp-brief";
 import { scoreCoverage, termsFromBrief } from "@/lib/coverage";
@@ -23,6 +24,7 @@ export function PreviewGallery() {
   const [suggestions, setSuggestions] = useState(() => suggestRewrites(markdown, report.terms, "fr").slice(0, 1));
   return (
     <main className="stack gap-m" style={{ maxWidth: 880, margin: "2rem auto", padding: "0 1rem" }}>
+      <ContentTypePreview />
       <JsonLdPanel title="Le matcha" description="Guide" markdown={"## Questions fréquentes\n\n### Quelle dose ?\nDeux grammes.\n"} language="fr" keyword="matcha" author={{ name: "Camille" }} />
       <header className="stack gap-xxs">
         <p className="eyebrow">{t("demo")}</p>
@@ -49,6 +51,20 @@ export function PreviewGallery() {
         onDismiss={() => setSuggestions([])}
       />
     </main>
+  );
+}
+
+function ContentTypePreview() {
+  const t = useTranslations("contentTypes");
+  const [type, setType] = useState("howto");
+  return (
+    <section className="card card-pad stack gap-xs">
+      <label className="label" htmlFor="preview-type">{t("label")}</label>
+      <select id="preview-type" className="input" value={type} onChange={(e) => setType(e.target.value)}>
+        {contentTypes.map((item) => <option key={item} value={item}>{t(item)}</option>)}
+      </select>
+      <p className="hint">{t("suggested")}</p>
+    </section>
   );
 }
 

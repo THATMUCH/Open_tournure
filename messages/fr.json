@@ -226,5 +226,17 @@
     "valid": "Document schema.org valide.",
     "invalid": "Ce JSON-LD n'est pas valide. Réinitialisez-le ou corrigez les types.",
     "reset": "Réinitialiser"
+  },
+  "contentTypes": {
+    "label": "Type de contenu",
+    "suggested": "Utiliser le type suggéré par les résultats",
+    "blog": "Article de blog",
+    "howto": "Tutoriel",
+    "listicle": "Liste",
+    "comparison": "Comparatif",
+    "review": "Test",
+    "service": "Page service",
+    "local": "Page locale",
+    "faq": "Page FAQ"
   }
 }

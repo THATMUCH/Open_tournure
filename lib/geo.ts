@@ -16,7 +16,7 @@ function intro(markdown: string) {
   return markdown.split(/^##\s+/m)[0]?.trim() ?? "";
 }
 
-export function geoReport(markdown: string, language: ContentLanguage, opts?: { keyword?: string; author?: string }): GeoReport {
+export function geoReport(markdown: string, language: ContentLanguage, opts?: { keyword?: string; author?: string; contentType?: string }): GeoReport {
   const head = intro(markdown);
   const words = head.split(/\s+/).filter(Boolean);
   const keyword = (opts?.keyword ?? "").trim().toLowerCase();
@@ -38,7 +38,9 @@ export function geoReport(markdown: string, language: ContentLanguage, opts?: { 
     { id: "faq", pass: faq },
     { id: "author", pass: author },
   ];
-  const score = Math.round((checks.filter((c) => c.pass).length / checks.length) * 100);
+  let score = Math.round((checks.filter((c) => c.pass).length / checks.length) * 100);
+  if (opts?.contentType === "faq" && !faq) score = Math.min(score, 40);
+  if ((opts?.contentType === "howto" || opts?.contentType === "listicle") && !list) score = Math.min(score, 50);
   return { score, checks, proxy: true };
 }
 

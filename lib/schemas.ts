@@ -52,6 +52,7 @@ export const writeBody = planBody.extend({
   facts: z.array(factInput).max(20).optional(),
   citation: z.enum(["inline", "section"]).optional(),
   geo: z.boolean().optional(),
+  content_type: z.enum(["blog", "howto", "listicle", "comparison", "review", "service", "local", "faq"]).optional(),
 });
 
 export const rewriteBody = z.object({ profile_id: uuid, passage: text(4000), context: optText(8000) });

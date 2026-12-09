@@ -9,12 +9,13 @@ import { GeoPanel } from "@/components/organisms/geo-panel/geo-panel";
 import { SerpBriefPanel } from "@/components/organisms/serp-brief/serp-brief";
 import { CoverageAside } from "@/components/organisms/coverage-panel/use-coverage";
 import { renderMarkdown } from "@/lib/markdown";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { contentLanguage } from "@/lib/content-language";
 import { intlTag } from "@/i18n/config";
 import { quotaMessage } from "@/lib/credits";
 import { analyse } from "@/lib/seo";
 import type { Fact } from "@/lib/facts";
+import { contentTypeTemplate, contentTypes, suggestContentType, type ContentType } from "@/lib/content-types";
 import { geoReport } from "@/lib/geo";
 import type { SerpBrief } from "@/lib/serp";
 import { nextRowId, useGeneratorStore } from "@/lib/stores/generator-store";
@@ -30,9 +31,10 @@ export function Generator({ initialKeyword, blockedReason = null }: { initialKey
   const activeProfileId = useSession((s) => s.activeProfileId);
   const router = useRouter();
   const locale = useLocale();
+  const tTypes = useTranslations("contentTypes");
   const creditsLeft = useSession(selectCreditsLeft);
   const setCreditsLeft = useSession((s) => s.setCreditsLeft);
-  const { step, keyword, length, intent, busy, error, title, rows, subtopics, questions, meta, content, streaming, articleId, serp, facts, geo } = useGeneratorStore();
+  const { step, keyword, length, intent, busy, error, title, rows, subtopics, questions, meta, content, streaming, articleId, serp, facts, geo, contentType } = useGeneratorStore();
   const [serpLoading, setSerpLoading] = useState(false);
   const [serpError, setSerpError] = useState("");
   const { patch, updateRows } = useGeneratorStore.getState();
@@ -76,8 +78,8 @@ export function Generator({ initialKeyword, blockedReason = null }: { initialKey
   }, [step, keyword, facts.length, profileId, profile.content_language, patch]);
 
   const geoView = useMemo(
-    () => geoReport(content, contentLanguage(profile.content_language), { keyword }),
-    [content, keyword, profile.content_language],
+    () => geoReport(content, contentLanguage(profile.content_language), { keyword, contentType }),
+    [content, keyword, contentType, profile.content_language],
   );
 
   const report = useMemo(
@@ -178,6 +180,22 @@ export function Generator({ initialKeyword, blockedReason = null }: { initialKey
               <div className="seg" role="group" aria-labelledby="lg">
                 {[800, 1500, 2500].map((v) => <button key={v} type="button" aria-pressed={length === v} onClick={() => patch({ length: v })}>{v === 800 ? "Court" : v === 1500 ? "Standard" : "Long"}, {v.toLocaleString(intlTag(locale))} {locale === "en" ? "words" : "mots"}</button>)}
               </div>
+            </div>
+            <div className="field">
+              <label className="label" htmlFor="ctype">{tTypes("label")}</label>
+              <select id="ctype" className="input" value={contentType} onChange={(e) => {
+                const next = e.target.value as ContentType;
+                const template = contentTypeTemplate(next, contentLanguage(profile.content_language));
+                patch({ contentType: next, length: template.length });
+              }}>
+                {contentTypes.map((type) => <option key={type} value={type}>{tTypes(type)}</option>)}
+              </select>
+              {serp && (
+                <button type="button" className="btn btn-ghost btn-sm self-start" onClick={() => {
+                  const next = suggestContentType(serp.results.map((r) => r.title));
+                  patch({ contentType: next, length: contentTypeTemplate(next, contentLanguage(profile.content_language)).length });
+                }}>{tTypes("suggested")}</button>
+              )}
             </div>
             <fieldset className="stack fieldset-reset">
               <legend className="label mb-xs">Que cherche le lecteur ?</legend>

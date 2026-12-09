@@ -2,6 +2,7 @@ import { aiFor } from "@/lib/ai";
 import { api, dbError, fail } from "@/lib/api";
 import { consumeQuota, hasQuota, quotaLeft, quotaMessage } from "@/lib/credits";
 import { factPromptBlock, sourcesSection } from "@/lib/facts";
+import { contentTypeOf, contentTypePrompt } from "@/lib/content-types";
 import { geoPromptBlock } from "@/lib/geo";
 import { sanitizeInternalLinks } from "@/lib/internal-links";
 import { contentLanguage } from "@/lib/content-language";
@@ -30,7 +31,7 @@ export const POST = api({ body: writeBody, limit: ["rediger", 30, 3600] }, async
     .insert({
       user_id: user.id, profile_id: profile.id, keyword: b.keyword, intent: b.intent, target_length: b.length,
       title: b.title, outline: b.outline, meta_title: b.meta_title ?? null, meta_description: b.meta_description ?? null,
-      status: "brouillon",
+      status: "brouillon", content_type: contentTypeOf(b.content_type),
     })
     .select("id")
     .single();
@@ -39,7 +40,7 @@ export const POST = api({ body: writeBody, limit: ["rediger", 30, 3600] }, async
   const targets = await linkTargets(supabase, profile).catch(() => []);
   const language = contentLanguage(profile.content_language);
   const drafted = writePrompt(profile, { keyword: b.keyword, intent: b.intent, length: b.length, title: b.title, outline: b.outline, priority: profile.keywords.slice(0, 6), links: targets.slice(0, 8) });
-  const factBlock = [factPromptBlock(b.facts ?? [], language), b.geo ? geoPromptBlock(language) : ""].filter(Boolean).join("\n\n");
+  const factBlock = [contentTypePrompt(contentTypeOf(b.content_type), language), factPromptBlock(b.facts ?? [], language), b.geo ? geoPromptBlock(language) : ""].filter(Boolean).join("\n\n");
   const system = drafted.system;
   const prompt = factBlock ? `${drafted.user}\n\n${factBlock}` : drafted.user;
   const encoder = new TextEncoder();

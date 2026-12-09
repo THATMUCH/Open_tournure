@@ -56,6 +56,7 @@ export type Article = {
   keyword: string;
   intent: Intent;
   target_length: number;
+  content_type?: string;
   title: string;
   outline: OutlineItem[];
   content_md: string;
