@@ -145,5 +145,18 @@
     "after": "Section proposée",
     "accept": "Accepter",
     "dismiss": "Ignorer"
+  },
+  "links": {
+    "title": "Index du site",
+    "hint": "Pages lues depuis le sitemap. Un brouillon ne peut lier que ces URL. Les pages prioritaires restent favorisées. Aucune clé d'embeddings n'est nécessaire.",
+    "reindex": "Réindexer",
+    "indexed": "Dernière indexation {date}",
+    "never": "Pas encore indexé",
+    "priority": "Prioritaire",
+    "more": "{count} pages de plus",
+    "suggest": "Proposer des liens internes",
+    "suggestHint": "Les propositions viennent seulement de l'index. Rien n'est inséré sans votre accord.",
+    "insert": "Insérer",
+    "failed": "L'index n'a pas pu être mis à jour."
   }
 }

@@ -1,5 +1,6 @@
 "use client";
 import { TagInput } from "@/components/molecules/tag-input";
+import { SiteIndexCard } from "@/components/organisms/site-index/site-index";
 import type { BrandProfile } from "@/lib/types";
 
 const LENGTHS = [{ v: 800, l: "Court, 800 mots" }, { v: 1500, l: "Standard, 1 500 mots" }, { v: 2500, l: "Long, 2 500 mots" }];
@@ -42,6 +43,7 @@ export function SeoRules({ p, update, saveState }: {
         ))}
       </div>
       <div className="field"><label className="label" htmlFor="pp">Pages à mettre en avant (maillage interne)</label><TagInput id="pp" value={p.priority_pages} onChange={(v) => update("priority_pages", v)} placeholder="/boutique, /contact… puis Entrée" /></div>
+      <SiteIndexCard profileId={p.id} />
     </section>
   );
 }

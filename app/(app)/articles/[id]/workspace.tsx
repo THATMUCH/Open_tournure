@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { RichEditor } from "@/components/organisms/rich-editor";
 import { SeoPanel } from "@/components/organisms/seo-panel";
 import { CoverageAside } from "@/components/organisms/coverage-panel/use-coverage";
+import { SuggestLinks } from "@/components/organisms/site-index/site-index";
 import { Spinner } from "@/components/atoms/icons";
 import { ActionMenu } from "@/components/molecules/action-menu";
 import { Notice } from "@/components/molecules/notice";
@@ -240,6 +241,7 @@ export function ArticleWorkspace({ initial, profile, images, imagesLeft, imagesR
         <aside className="aside">
           <CoverImage onCover={setCoverPreview} articleId={a.id} content={a.content_md} onInsert={(h, md) => editContent((c) => insertImageAfterSection(c, h, md))} onRemoveFromText={(url) => editContent((c) => removeImage(c, url))} initial={images} imagesLeft={imagesLeft} ready={imagesReady} styleSet={!!profile.image_style?.style} profileId={profile.id} />
           <SeoPanel report={report} target={a.target_length} onRewrite={rewrite} rewriting={rewriting} />
+          <SuggestLinks profileId={profile.id} keyword={a.keyword} markdown={a.content_md} onApply={(markdown) => editContent(() => markdown)} />
           <CoverageAside
             markdown={a.content_md}
             keyword={a.keyword}

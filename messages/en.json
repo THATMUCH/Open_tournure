@@ -145,5 +145,18 @@
     "after": "Suggested section",
     "accept": "Accept",
     "dismiss": "Dismiss"
+  },
+  "links": {
+    "title": "Site index",
+    "hint": "Pages found from the sitemap. Drafts may only link to these URLs. Priority pages stay preferred. No embedding key is required.",
+    "reindex": "Re-index",
+    "indexed": "Last indexed {date}",
+    "never": "Not indexed yet",
+    "priority": "Priority",
+    "more": "{count} more pages",
+    "suggest": "Suggest internal links",
+    "suggestHint": "Proposals come only from the index. Nothing is inserted until you accept.",
+    "insert": "Insert",
+    "failed": "The index could not be updated."
   }
 }

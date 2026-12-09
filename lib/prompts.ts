@@ -1,4 +1,5 @@
 import { contentLanguage, type ContentLanguage } from "./content-language";
+import { linkPromptBlock } from "./internal-links";
 import type { BrandProfile, Intent, OutlineItem } from "./types";
 
 const clip = (s: string, n: number) => (s.length > n ? s.slice(0, n) + "…" : s);
@@ -95,8 +96,10 @@ Réponds uniquement avec ce JSON, sans texte autour :
   return { system, user };
 }
 
-export function writePrompt(p: BrandProfile, a: { keyword: string; intent: Intent; length: number; title: string; outline: OutlineItem[]; priority?: string[] }) {
-  return contentLanguage(p.content_language) === "en" ? writePromptEn(p, a) : writePromptFr(p, a);
+export function writePrompt(p: BrandProfile, a: { keyword: string; intent: Intent; length: number; title: string; outline: OutlineItem[]; priority?: string[]; links?: { url: string; title: string }[] }) {
+  const prompt = contentLanguage(p.content_language) === "en" ? writePromptEn(p, a) : writePromptFr(p, a);
+  const block = linkPromptBlock((a.links ?? []).map((link) => ({ ...link, h1: link.title, summary: "", priority: false })), contentLanguage(p.content_language));
+  return block ? { system: prompt.system, user: `${prompt.user}\n\n${block}` } : prompt;
 }
 
 function writePromptFr(p: BrandProfile, a: { keyword: string; intent: Intent; length: number; title: string; outline: OutlineItem[]; priority?: string[] }) {

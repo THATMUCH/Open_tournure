@@ -4,7 +4,9 @@ import { contentLanguage } from "./content-language";
 import { consumeQuota, hasQuota, quotaLeft, quotaMessage } from "./credits";
 import { typographicApostrophes } from "./format";
 import { PLAN_SCHEMA, normalizePlan, type Plan } from "./plan";
+import { sanitizeInternalLinks } from "./internal-links";
 import { planPrompt, writePrompt } from "./prompts";
+import { linkTargets } from "./site-index";
 import { analyse, countWords, plainText } from "./seo";
 import type { BrandProfile, StrategyTopic } from "./types";
 
@@ -39,9 +41,10 @@ export async function produceTopic(supabase: SupabaseClient, userId: string, top
     const plan = normalizePlan(await ai.completeJson<Plan>(planSystem, planUser, PLAN_SCHEMA));
     if (!plan.title?.trim() || !plan.outline.length) throw new Error("Plan vide");
 
-    const { system, user: prompt } = writePrompt(profile, { keyword: topic.keyword, intent: topic.intent, length, title: plan.title, outline: plan.outline, priority: profile.keywords.slice(0, 6) });
+    const targets = await linkTargets(supabase, profile).catch(() => []);
+    const { system, user: prompt } = writePrompt(profile, { keyword: topic.keyword, intent: topic.intent, length, title: plan.title, outline: plan.outline, priority: profile.keywords.slice(0, 6), links: targets.slice(0, 8) });
     const final = await ai.stream(system, prompt, Math.min(32000, Math.round(length * 2.6) + 10000));
-    const content = typographicApostrophes(final.text.trim());
+    const content = sanitizeInternalLinks(typographicApostrophes(final.text.trim()), targets.map((page) => page.url), profile.site_url).markdown;
     if (!content || final.truncated) throw new Error("Article incomplet");
 
     const report = analyse({ markdown: content, keyword: topic.keyword, targetLength: length, metaTitle: plan.meta_title ?? "", metaDescription: plan.meta_description ?? "", avoided: profile.words_avoided, language: contentLanguage(profile.content_language) });
