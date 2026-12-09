@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { RichEditor } from "@/components/organisms/rich-editor";
 import { SeoPanel } from "@/components/organisms/seo-panel";
 import { CoverageAside } from "@/components/organisms/coverage-panel/use-coverage";
+import { GeoPanel } from "@/components/organisms/geo-panel/geo-panel";
+import { geoReport } from "@/lib/geo";
 import { SuggestLinks } from "@/components/organisms/site-index/site-index";
 import { Spinner } from "@/components/atoms/icons";
 import { ActionMenu } from "@/components/molecules/action-menu";
@@ -52,6 +54,11 @@ export function ArticleWorkspace({ initial, profile, images, imagesLeft, imagesR
   const [schedule, setSchedule] = useState(false);
   const pending = useRef<Partial<Article>>({});
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const geoView = useMemo(
+    () => geoReport(a.content_md, contentLanguage(profile.content_language), { keyword: a.keyword, author: profile.author?.name }),
+    [a.content_md, a.keyword, profile.content_language, profile.author?.name],
+  );
 
   const report = useMemo(
     () => analyse({ markdown: a.content_md, keyword: a.keyword, targetLength: a.target_length, metaTitle: a.meta_title ?? "", metaDescription: a.meta_description ?? "", avoided: profile.words_avoided, language: contentLanguage(profile.content_language), locale }),
@@ -241,6 +248,7 @@ export function ArticleWorkspace({ initial, profile, images, imagesLeft, imagesR
         <aside className="aside">
           <CoverImage onCover={setCoverPreview} articleId={a.id} content={a.content_md} onInsert={(h, md) => editContent((c) => insertImageAfterSection(c, h, md))} onRemoveFromText={(url) => editContent((c) => removeImage(c, url))} initial={images} imagesLeft={imagesLeft} ready={imagesReady} styleSet={!!profile.image_style?.style} profileId={profile.id} />
           <SeoPanel report={report} target={a.target_length} onRewrite={rewrite} rewriting={rewriting} />
+          <GeoPanel report={geoView} />
           <SuggestLinks profileId={profile.id} keyword={a.keyword} markdown={a.content_md} onApply={(markdown) => editContent(() => markdown)} />
           <CoverageAside
             markdown={a.content_md}

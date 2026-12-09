@@ -2,6 +2,7 @@ import { aiFor } from "@/lib/ai";
 import { api, dbError, fail } from "@/lib/api";
 import { consumeQuota, hasQuota, quotaLeft, quotaMessage } from "@/lib/credits";
 import { factPromptBlock, sourcesSection } from "@/lib/facts";
+import { geoPromptBlock } from "@/lib/geo";
 import { sanitizeInternalLinks } from "@/lib/internal-links";
 import { contentLanguage } from "@/lib/content-language";
 import { writePrompt } from "@/lib/prompts";
@@ -38,7 +39,7 @@ export const POST = api({ body: writeBody, limit: ["rediger", 30, 3600] }, async
   const targets = await linkTargets(supabase, profile).catch(() => []);
   const language = contentLanguage(profile.content_language);
   const drafted = writePrompt(profile, { keyword: b.keyword, intent: b.intent, length: b.length, title: b.title, outline: b.outline, priority: profile.keywords.slice(0, 6), links: targets.slice(0, 8) });
-  const factBlock = factPromptBlock(b.facts ?? [], language);
+  const factBlock = [factPromptBlock(b.facts ?? [], language), b.geo ? geoPromptBlock(language) : ""].filter(Boolean).join("\n\n");
   const system = drafted.system;
   const prompt = factBlock ? `${drafted.user}\n\n${factBlock}` : drafted.user;
   const encoder = new TextEncoder();

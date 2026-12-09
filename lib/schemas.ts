@@ -51,6 +51,7 @@ export const writeBody = planBody.extend({
   meta_title: optText(200), meta_description: optText(400),
   facts: z.array(factInput).max(20).optional(),
   citation: z.enum(["inline", "section"]).optional(),
+  geo: z.boolean().optional(),
 });
 
 export const rewriteBody = z.object({ profile_id: uuid, passage: text(4000), context: optText(8000) });

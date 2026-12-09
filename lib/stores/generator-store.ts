@@ -30,6 +30,7 @@ type Draft = {
   serp: SerpBrief | null;
   facts: Fact[];
   citation: "inline" | "section";
+  geo: boolean;
 };
 
 type Context = { profileId: string };
@@ -46,7 +47,7 @@ type GeneratorState = Draft & {
 
 const blank = (): Draft => ({
   step: 1, keyword: "", length: 1500, intent: "informer", busy: false, error: "", title: "", rows: [], subtopics: [], questions: [],
-  meta: { title: "", description: "" }, content: "", streaming: false, articleId: null, serp: null, facts: [], citation: "section",
+  meta: { title: "", description: "" }, content: "", streaming: false, articleId: null, serp: null, facts: [], citation: "section", geo: false,
 });
 
 let controller: AbortController | null = null;
@@ -79,14 +80,14 @@ export const useGeneratorStore = create<GeneratorState>()((set, get) => ({
   },
 
   write: async ({ profileId, language, onCreditsLeft, onFinish }) => {
-    const { keyword, intent, length, title, rows, meta, facts, citation } = get();
+    const { keyword, intent, length, title, rows, meta, facts, citation, geo } = get();
     set({ error: "", content: "", streaming: true, step: 3 });
     controller = new AbortController();
     let acc = "";
     try {
       const res = await fetch("/api/articles/rediger", {
         method: "POST", headers: { "Content-Type": "application/json" }, signal: controller.signal,
-        body: JSON.stringify({ profile_id: profileId, keyword, intent, length, title, outline: rows.map(({ level, text }) => ({ level, text })), meta_title: meta.title, meta_description: meta.description, facts, citation }),
+        body: JSON.stringify({ profile_id: profileId, keyword, intent, length, title, outline: rows.map(({ level, text }) => ({ level, text })), meta_title: meta.title, meta_description: meta.description, facts, citation, geo }),
       });
       if (!res.ok || !res.body) {
         const data = await res.json().catch(() => ({ error: "Rédaction impossible" }));
