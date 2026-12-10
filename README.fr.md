@@ -10,7 +10,7 @@ L'interface est en français et en anglais. La première visite suit la langue d
 
 - Connexion par lien magique (Supabase Auth, sans mot de passe).
 - Sites (profils de marque) : création guidée à partir d'une adresse, un seul site actif à la fois, puis un éditeur (identité, activité, règles SEO, sources de vérité, auteur, articles de référence).
-- Génération en trois temps : mot-clé, plan modifiable, rédaction en continu avec un score SEO en direct.
+- Génération en trois temps : mot-clé, plan modifiable, rédaction en continu avec un score SEO en direct. Un brief optionnel (résultats de recherche, ou données d'exemple en mode démo) peut alimenter le plan.
 - Réécriture d'un passage dans la voix de la marque.
 - Bibliothèque, export Markdown, HTML, Word et PDF.
 - Publication vers WordPress (mot de passe d'application, chiffré avant stockage) ou Sanity.

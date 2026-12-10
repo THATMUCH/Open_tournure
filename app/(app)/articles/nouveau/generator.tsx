@@ -4,12 +4,14 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Check, Down, Grip, Plus, Spinner, Trash, Up } from "@/components/atoms/icons";
 import { SeoPanel } from "@/components/organisms/seo-panel";
+import { SerpBriefPanel } from "@/components/organisms/serp-brief/serp-brief";
 import { renderMarkdown } from "@/lib/markdown";
 import { useLocale } from "next-intl";
 import { contentLanguage } from "@/lib/content-language";
 import { intlTag } from "@/i18n/config";
 import { quotaMessage } from "@/lib/credits";
 import { analyse } from "@/lib/seo";
+import type { SerpBrief } from "@/lib/serp";
 import { nextRowId, useGeneratorStore } from "@/lib/stores/generator-store";
 import { selectCreditsLeft, useSession } from "@/lib/stores/session-store";
 import { INTENT_LABEL, type Intent } from "@/lib/types";
@@ -25,7 +27,9 @@ export function Generator({ initialKeyword, blockedReason = null }: { initialKey
   const locale = useLocale();
   const creditsLeft = useSession(selectCreditsLeft);
   const setCreditsLeft = useSession((s) => s.setCreditsLeft);
-  const { step, keyword, length, intent, busy, error, title, rows, subtopics, questions, meta, content, streaming, articleId } = useGeneratorStore();
+  const { step, keyword, length, intent, busy, error, title, rows, subtopics, questions, meta, content, streaming, articleId, serp } = useGeneratorStore();
+  const [serpLoading, setSerpLoading] = useState(false);
+  const [serpError, setSerpError] = useState("");
   const { patch, updateRows } = useGeneratorStore.getState();
   // Le site actif est celui de la barre latérale
   const profileId = profiles.find((p) => p.id === activeProfileId)?.id ?? profiles[0].id;
@@ -56,8 +60,29 @@ export function Generator({ initialKeyword, blockedReason = null }: { initialKey
     [content, keyword, length, meta, profile.words_avoided, profile.content_language, locale],
   );
 
-  function proposePlan(e?: React.FormEvent) {
+  async function loadSerp() {
+    if (!keyword.trim()) return;
+    setSerpLoading(true);
+    setSerpError("");
+    try {
+      const res = await fetch("/api/articles/serp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ profile_id: profileId, keyword, language: contentLanguage(profile.content_language) }),
+      });
+      const data = (await res.json()) as SerpBrief & { error?: string };
+      if (!res.ok || data.error) throw new Error(data.error ?? "SERP");
+      patch({ serp: data });
+    } catch (err) {
+      setSerpError(err instanceof Error ? err.message : "SERP");
+    } finally {
+      setSerpLoading(false);
+    }
+  }
+
+  async function proposePlan(e?: React.FormEvent) {
     e?.preventDefault();
+    if (!useGeneratorStore.getState().serp) await loadSerp();
     void useGeneratorStore.getState().proposePlan({ profileId });
   }
   const write = () => useGeneratorStore.getState().write({ profileId, onCreditsLeft: setCreditsLeft, onFinish: () => router.refresh() });
@@ -120,7 +145,7 @@ export function Generator({ initialKeyword, blockedReason = null }: { initialKey
             </div>
             <div className="field">
               <label className="label" htmlFor="kw">Mot-clé principal</label>
-              <input id="kw" className="input fs-l generator-keyword" required value={keyword} onChange={(e) => patch({ keyword: e.target.value })} placeholder="ex. : thé matcha bienfaits" />
+              <input id="kw" className="input fs-l generator-keyword" required value={keyword} onChange={(e) => patch({ keyword: e.target.value, serp: null })} placeholder="ex. : thé matcha bienfaits" />
               <span className="hint">Formulez-le comme vos clients le tapent dans Google.</span>
             </div>
             <div className="row wrap justify-between gap-sm">
@@ -161,6 +186,10 @@ export function Generator({ initialKeyword, blockedReason = null }: { initialKey
             </div>
           </aside>
         </div>
+      )}
+
+      {step === 1 && (
+        <SerpBriefPanel brief={serp} loading={serpLoading} error={serpError} onLoad={() => void loadSerp()} />
       )}
 
       {step === 2 && (
@@ -213,6 +242,17 @@ export function Generator({ initialKeyword, blockedReason = null }: { initialKey
             </div>
           </section>
           <aside className="aside">
+            <SerpBriefPanel
+              brief={serp}
+              loading={serpLoading}
+              error={serpError}
+              onLoad={() => void loadSerp()}
+              added={inPlan}
+              onAddHeading={(text, level) => {
+                if (level === 3) addRow(3, text);
+                else insertBeforeFaq(text);
+              }}
+            />
             {subtopics.length > 0 && (
               <div className="card card-pad stack gap-sm">
                 <p className="eyebrow">Sous-thèmes attendus</p>

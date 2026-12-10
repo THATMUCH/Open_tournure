@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { briefPromptBlock, type SerpBrief } from "../serp";
 import type { Intent, OutlineItem } from "../types";
 
 export type Row = OutlineItem & { id: number };
@@ -23,6 +24,7 @@ type Draft = {
   content: string;
   streaming: boolean;
   articleId: string | null;
+  serp: SerpBrief | null;
 };
 
 type Context = { profileId: string };
@@ -39,7 +41,7 @@ type GeneratorState = Draft & {
 
 const blank = (): Draft => ({
   step: 1, keyword: "", length: 1500, intent: "informer", busy: false, error: "", title: "", rows: [], subtopics: [], questions: [],
-  meta: { title: "", description: "" }, content: "", streaming: false, articleId: null,
+  meta: { title: "", description: "" }, content: "", streaming: false, articleId: null, serp: null,
 });
 
 let controller: AbortController | null = null;
@@ -59,7 +61,7 @@ export const useGeneratorStore = create<GeneratorState>()((set, get) => ({
     const { keyword, intent, length } = get();
     set({ busy: true, error: "" });
     try {
-      const res = await fetch("/api/articles/plan", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ profile_id: profileId, keyword, intent, length }) });
+      const res = await fetch("/api/articles/plan", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ profile_id: profileId, keyword, intent, length, brief: briefPromptBlock(get().serp) || undefined }) });
       const data = (await res.json().catch(() => ({ error: `Le serveur n'a pas répondu à temps (HTTP ${res.status}), réessayez.` }))) as Plan & { error?: string };
       if (!res.ok || data.error) throw new Error(data.error ?? "Plan impossible");
       set({

@@ -111,5 +111,23 @@
     "genericTitle": "Generic passage",
     "avoidedTitle": "Word to avoid",
     "rewrite": "Rewrite in the brand voice"
+  },
+  "serp": {
+    "eyebrow": "Search results",
+    "title": "Content brief",
+    "hint": "Top results, questions and headings for this keyword. Nothing is copied into the article.",
+    "load": "Load the brief",
+    "refresh": "Refresh the brief",
+    "unconfigured": "No search provider is configured. The outline still uses your keyword and brand profile. Set SERP_PROVIDER to fetch live results.",
+    "demo": "Sample results (demo mode). No search API key is used.",
+    "error": "The search provider did not respond. The outline continues without a brief.",
+    "cached": "Loaded from the cache for this keyword and language.",
+    "length": "Typical length on ranking pages: about {count} words.",
+    "words": "{count} words",
+    "showOutline": "Show headings",
+    "hideOutline": "Hide headings",
+    "paa": "People Also Ask",
+    "add": "Add to outline",
+    "added": "Added"
   }
 }

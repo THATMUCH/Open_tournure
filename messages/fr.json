@@ -111,5 +111,23 @@
     "genericTitle": "Passage trop générique",
     "avoidedTitle": "Mot à éviter",
     "rewrite": "Réécrire avec le ton de la marque"
+  },
+  "serp": {
+    "eyebrow": "Résultats de recherche",
+    "title": "Brief de contenu",
+    "hint": "Les pages classées, les questions et les titres pour ce mot-clé. Rien n'est recopié dans l'article.",
+    "load": "Charger le brief",
+    "refresh": "Actualiser le brief",
+    "unconfigured": "Aucun fournisseur de recherche n'est configuré. Le plan s'appuie toujours sur le mot-clé et le profil de marque. Renseignez SERP_PROVIDER pour des résultats en direct.",
+    "demo": "Résultats d'exemple (mode démo). Aucune clé de recherche n'est utilisée.",
+    "error": "Le fournisseur de recherche n'a pas répondu. Le plan continue sans brief.",
+    "cached": "Repris du cache pour ce mot-clé et cette langue.",
+    "length": "Longueur typique des pages classées : environ {count} mots.",
+    "words": "{count} mots",
+    "showOutline": "Voir les titres",
+    "hideOutline": "Masquer les titres",
+    "paa": "Autres questions posées",
+    "add": "Ajouter au plan",
+    "added": "Ajouté"
   }
 }

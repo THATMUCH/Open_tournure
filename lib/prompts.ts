@@ -69,8 +69,11 @@ export function writingRules(p: { content_language?: string | null }) {
   return contentLanguage(p.content_language) === "en" ? WRITING_RULES_EN : WRITING_RULES;
 }
 
-export function planPrompt(p: BrandProfile, keyword: string, intent: Intent, length: number) {
-  return contentLanguage(p.content_language) === "en" ? planPromptEn(p, keyword, intent, length) : planPromptFr(p, keyword, intent, length);
+export function planPrompt(p: BrandProfile, keyword: string, intent: Intent, length: number, brief?: string) {
+  const prompt = contentLanguage(p.content_language) === "en" ? planPromptEn(p, keyword, intent, length) : planPromptFr(p, keyword, intent, length);
+  const extra = brief?.trim();
+  if (!extra) return prompt;
+  return { system: prompt.system, user: `${prompt.user}\n\n${extra}` };
 }
 
 function planPromptFr(p: BrandProfile, keyword: string, intent: Intent, length: number) {
