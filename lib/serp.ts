@@ -1,4 +1,3 @@
-import { createHash } from "node:crypto";
 import type { ContentLanguage } from "./content-language";
 import { demoBrief } from "./serp-fixtures";
 
@@ -49,9 +48,15 @@ export function serpConfig(env: SerpEnv = process.env): SerpConfig {
   return { provider, demo: env.AI_DEMO_MODE === "1", country };
 }
 
+/** Stable cache key without node:crypto, so the brief helpers can be imported from the browser. */
 export function serpCacheKey(keyword: string, language: string, country: string) {
   const norm = `${language}:${country}:${keyword.trim().toLowerCase()}`;
-  return createHash("sha256").update(norm).digest("hex").slice(0, 32);
+  let hash = 2166136261;
+  for (let i = 0; i < norm.length; i++) {
+    hash ^= norm.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  return (hash >>> 0).toString(16).padStart(8, "0");
 }
 
 const memory = new Map<string, { at: number; brief: SerpBrief }>();
