@@ -1,6 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { demoClient } from "./ai-demo";
+import { guardTextCall } from "./spend";
 
 /** Schéma JSON décrivant la réponse attendue (paramètres d'un outil). */
 export type JsonSchema = Record<string, unknown>;
@@ -95,10 +96,36 @@ const JSON_TOOL = "repondre";
 const JSON_INSTRUCTION = `\n\nRéponds uniquement en appelant l'outil « ${JSON_TOOL} ».`;
 const REQUEST_TIMEOUT_MS = 150_000;
 
-/** Client IA du compte : le modèle choisi (ou le modèle par défaut) et son fournisseur. */
-export async function aiFor(supabase: SupabaseClient): Promise<AiClient> {
+export type AiScope = { profileId?: string; articleId?: string };
+
+/** Client IA du compte : le modèle choisi, avec un plafond de dépense vérifié avant chaque appel. */
+export async function aiFor(supabase: SupabaseClient, scope?: AiScope): Promise<AiClient> {
   const { data, error } = await supabase.from("accounts").select("ai_model").limit(1).maybeSingle<{ ai_model: string | null }>();
-  return aiClient(resolveModel(error ? null : data?.ai_model));
+  return meteredClient(aiClient(resolveModel(error ? null : data?.ai_model)), supabase, scope);
+}
+
+function meteredClient(inner: AiClient, supabase: SupabaseClient, scope?: AiScope): AiClient {
+  return {
+    model: inner.model,
+    async complete(system, user, maxTokens = 2000) {
+      const call = await guardTextCall(supabase, inner.model.id, inner.model.providerId, system.length + user.length, maxTokens, scope);
+      const text = await inner.complete(system, user, maxTokens);
+      await call.finish(text);
+      return text;
+    },
+    async completeJson<T>(system: string, user: string, schema: JsonSchema, maxTokens = 8000) {
+      const call = await guardTextCall(supabase, inner.model.id, inner.model.providerId, system.length + user.length, maxTokens, scope);
+      const value = await inner.completeJson<T>(system, user, schema, maxTokens);
+      await call.finish(JSON.stringify(value));
+      return value;
+    },
+    async stream(system, user, maxTokens, onText) {
+      const call = await guardTextCall(supabase, inner.model.id, inner.model.providerId, system.length + user.length, maxTokens, scope);
+      const result = await inner.stream(system, user, maxTokens, onText);
+      await call.finish(result.text);
+      return result;
+    },
+  };
 }
 
 export function aiClient(model: AiModel): AiClient {

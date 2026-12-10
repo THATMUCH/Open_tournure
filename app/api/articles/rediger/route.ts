@@ -25,7 +25,6 @@ export const POST = api({ body: writeBody, limit: ["rediger", 30, 3600] }, async
   if (!hasQuota(state)) return fail(402, quotaMessage("credit", state.reason));
   const left = state.left === null ? null : Math.max(0, state.left - 1);
 
-  const ai = await aiFor(supabase);
   const { data: article, error } = await supabase
     .from("articles")
     .insert({
@@ -36,6 +35,7 @@ export const POST = api({ body: writeBody, limit: ["rediger", 30, 3600] }, async
     .select("id")
     .single();
   if (error || !article) return dbError(error ?? { message: "article non créé" }, "rediger.insert");
+  const ai = await aiFor(supabase, { profileId: profile.id, articleId: article.id });
 
   const targets = await linkTargets(supabase, profile).catch(() => []);
   const language = contentLanguage(profile.content_language);

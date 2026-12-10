@@ -35,7 +35,8 @@ export async function produceTopic(supabase: SupabaseClient, userId: string, top
   if (!hasQuota(state)) { await release("valide"); return { ok: false, reason: "no_credits", message: quotaMessage("credit", state.reason) }; }
 
   try {
-    const ai = await aiFor(supabase);
+    const started = new Date().toISOString();
+    const ai = await aiFor(supabase, { profileId: profile.id });
     const length = profile.default_length || 1500;
     const { system: planSystem, user: planUser } = planPrompt(profile, topic.keyword, topic.intent, length);
     const plan = normalizePlan(await ai.completeJson<Plan>(planSystem, planUser, PLAN_SCHEMA));
@@ -54,6 +55,7 @@ export async function produceTopic(supabase: SupabaseClient, userId: string, top
       meta_title: plan.meta_title ?? null, meta_description: plan.meta_description ?? null, seo_score: report.score, status: "brouillon",
     }).select("id").single();
     if (error || !article) throw new Error(error?.message ?? "Enregistrement impossible");
+    await supabase.from("ai_usage").update({ article_id: article.id }).eq("profile_id", profile.id).is("article_id", null).gte("created_at", started);
 
     await supabase.from("strategy_topics").update({ status: "pret", article_id: article.id }).eq("id", topicId);
     const { state: after } = await consumeQuota(supabase, "credit");

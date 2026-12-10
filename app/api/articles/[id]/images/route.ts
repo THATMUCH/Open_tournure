@@ -3,6 +3,8 @@ import { randomUUID } from "node:crypto";
 import { aiError, api, dbError, fail } from "@/lib/api";
 import { aiFor } from "@/lib/ai";
 import { generateImage, imagePrompt } from "@/lib/images";
+import { IMAGE_USD } from "@/lib/pricing";
+import { assertSpend, isDemoSpend, recordUsage } from "@/lib/spend";
 import { consumeQuota, hasQuota, quotaLeft, quotaMessage } from "@/lib/credits";
 import { imageBody } from "@/lib/schemas";
 import type { Article, BrandProfile } from "@/lib/types";
@@ -36,7 +38,8 @@ export const POST = api({ body: imageBody, limit: ["image", 60, 3600] }, async (
   if (!hasQuota(state)) return fail(402, quotaMessage("image", state.reason));
 
   try {
-    const ai = await aiFor(supabase);
+    const ai = await aiFor(supabase, { profileId: profile.id, articleId: article.id });
+    await assertSpend(supabase, isDemoSpend() ? 0 : IMAGE_USD, profile.id);
     const { prompt, alt } = await imagePrompt(ai, profile, article, body.instruction, section);
     const img = await generateImage(prompt, profile.image_style?.aspect ?? "16:9");
     const path = `${article.user_id}/${article.id}/${randomUUID()}.${img.ext}`;
@@ -52,6 +55,16 @@ export const POST = api({ body: imageBody, limit: ["image", 60, 3600] }, async (
       throw new Error(error?.message ?? "Enregistrement impossible");
     }
     const url = supabase.storage.from("article-images").getPublicUrl(path).data.publicUrl;
+    await recordUsage(supabase, {
+      profile_id: profile.id,
+      article_id: article.id,
+      provider: "gemini",
+      model: process.env.GOOGLE_IMAGE_MODEL?.trim() || "gemini-image",
+      kind: "image",
+      tokens_in: 0,
+      tokens_out: 0,
+      cost_usd: isDemoSpend() ? 0 : IMAGE_USD,
+    });
     const { state: after } = await consumeQuota(supabase, "image");
     const left = after ? (after.left === null ? null : Math.max(0, after.left)) : (state.left === null ? null : Math.max(0, state.left - 1));
     return NextResponse.json({ image: { ...row, url }, imagesLeft: left, markdown: `![${alt.replace(/[\[\]]/g, "")}](${url})` });
