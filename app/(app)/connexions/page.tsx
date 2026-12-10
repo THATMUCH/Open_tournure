@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import { getActiveProfile } from "@/lib/session";
+import { PublisherForm } from "@/components/organisms/publisher-form/publisher-form";
 import { Connections, type Conn, type GscConn } from "./connections";
 
 export const metadata = { title: "Connexions" };
@@ -13,5 +14,10 @@ export default async function ConnexionsPage({ searchParams }: { searchParams: P
     supabase.from("cms_connections").select("id,profile_id,kind,site_url,username,publish_mode,config").eq("profile_id", site.id).returns<Conn[]>(),
     supabase.from("gsc_connections").select("id,profile_id,property,google_email").eq("profile_id", site.id).returns<GscConn[]>(),
   ]);
-  return <Connections connections={conns ?? []} gscConnections={gscConns ?? []} notice={gsc} />;
+  return (
+    <>
+      <Connections connections={conns ?? []} gscConnections={gscConns ?? []} notice={gsc} />
+      <PublisherForm profileId={site.id} />
+    </>
+  );
 }

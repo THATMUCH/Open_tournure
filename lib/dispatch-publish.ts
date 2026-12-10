@@ -2,10 +2,11 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { decrypt } from "./crypto";
 import { slugify, toHtml } from "./export";
 import { upsertSanityDoc, type SanityConfig } from "./sanity";
+import { publisherFor, type PublisherKind } from "./publishers";
 import { upsertPost } from "./wordpress";
 import type { Article } from "./types";
 
-type Conn = { kind: "wordpress" | "sanity"; site_url: string; username: string; secret_encrypted: string; publish_mode: "draft" | "publish"; config: SanityConfig | Record<string, never> };
+type Conn = { kind: "wordpress" | "sanity" | PublisherKind; site_url: string; username: string; secret_encrypted: string; publish_mode: "draft" | "publish"; config: SanityConfig | Record<string, string> };
 
 /** Pushes an article to the connected WordPress or Sanity site. */
 export async function dispatchPublish(supabase: SupabaseClient, articleId: string, mode: "draft" | "publish", scheduledFor: string | null) {
@@ -13,7 +14,27 @@ export async function dispatchPublish(supabase: SupabaseClient, articleId: strin
   if (!article) throw new Error("Article missing");
   const { data: conns } = await supabase.from("cms_connections").select("kind, site_url, username, secret_encrypted, publish_mode, config").eq("profile_id", article.profile_id).returns<Conn[]>();
   const conn = conns?.find((item) => item.kind === "wordpress") ?? conns?.[0];
-  if (!conn) throw new Error("No WordPress or Sanity connection");
+  if (!conn) throw new Error("No publishing connection");
+  if (conn.kind !== "wordpress" && conn.kind !== "sanity") {
+    const result = await publisherFor(conn.kind).upsert({
+      kind: conn.kind,
+      siteUrl: conn.site_url,
+      secret: decrypt(conn.secret_encrypted),
+      config: conn.config as Record<string, string>,
+    }, {
+      title: article.title,
+      html: toHtml(article.content_md),
+      markdown: article.content_md,
+      excerpt: article.meta_description ?? "",
+      slug: slugify(article.title),
+      status: mode,
+      date: scheduledFor?.slice(0, 10),
+      meta: { title: article.meta_title ?? "", description: article.meta_description ?? "", keyword: article.keyword },
+    });
+    const status = result.status === "publish" ? "publie" : "brouillon_cms";
+    await supabase.from("articles").update({ published_url: result.url, status }).eq("id", article.id);
+    return result.url;
+  }
   const future = scheduledFor ? new Date(scheduledFor).getTime() > Date.now() : false;
   if (conn.kind === "wordpress") {
     const post = await upsertPost(

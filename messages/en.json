@@ -265,5 +265,20 @@
     "dry": "Dry run",
     "run": "Queue the batch",
     "failed": "The batch could not be read."
+  },
+  "publishers": {
+    "title": "More publishing targets",
+    "hint": "Ghost, a signed webhook, Webflow, Shopify and Wix. The secret is encrypted like a WordPress application password. Demo mode tests the connection without calling the site.",
+    "target": "Target",
+    "url": "Site or webhook URL",
+    "secret": "API key or webhook secret",
+    "testAndSave": "Test and save",
+    "saved": "Connection saved. Publishing stays a draft until you turn review off.",
+    "failed": "The connection could not be saved.",
+    "ghost": "Ghost admin API",
+    "webhook": "Signed webhook",
+    "webflow": "Webflow CMS",
+    "shopify": "Shopify blog",
+    "wix": "Wix blog"
   }
 }
