@@ -7,6 +7,7 @@ import { SeoPanel } from "@/components/organisms/seo-panel";
 import { FactsPanel } from "@/components/organisms/facts-panel/facts-panel";
 import { GeoPanel } from "@/components/organisms/geo-panel/geo-panel";
 import { SerpBriefPanel } from "@/components/organisms/serp-brief/serp-brief";
+import { CannibalNotice } from "@/components/organisms/cannibal-notice/cannibal-notice";
 import { CoverageAside } from "@/components/organisms/coverage-panel/use-coverage";
 import { renderMarkdown } from "@/lib/markdown";
 import { useLocale, useTranslations } from "next-intl";
@@ -162,6 +163,7 @@ export function Generator({ initialKeyword, blockedReason = null }: { initialKey
       </ol>
 
       {error && <p className="alert alert-error" role="alert">{error}</p>}
+      <CannibalNotice profileId={profileId} keyword={keyword} markdown={content} />
 
       {step === 1 && (
         <div className="split reveal">
