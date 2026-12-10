@@ -14,6 +14,7 @@
     "produce": "Create",
     "dashboard": "Dashboard",
     "content": "Content",
+    "bulk": "Bulk",
     "opportunities": "Opportunities",
     "competitorPlaceholder": "for example: example.com, then Enter",
     "thisSite": "This site",
@@ -246,5 +247,23 @@
     "refresh": "Refreshing that page is safer than writing a second one.",
     "query": "{count} URLs already rank for \"{query}\".",
     "overlap": "This passage is close to a ranking page."
+  },
+  "bulk": {
+    "title": "Bulk generation",
+    "hint": "Paste one keyword per line, or a CSV with keyword, title, extra, outline, length, publish_date and category. Up to 100 rows. A dry run previews the first two.",
+    "paste": "Keywords or CSV",
+    "parseList": "Read the list",
+    "parseCsv": "Read the CSV",
+    "template": "Title template",
+    "save": "Save these settings",
+    "savePlaceholder": "Template name",
+    "missingKeyword": "Missing keyword",
+    "estimate": "About ${usd} for this batch. Preview of the first rows:",
+    "preview": "Row preview: {title}",
+    "queued": "{count} rows are queued. Run due jobs on the content calendar to write them.",
+    "demo": "Demo mode writes canned drafts when the queue runs. No model is called.",
+    "dry": "Dry run",
+    "run": "Queue the batch",
+    "failed": "The batch could not be read."
   }
 }

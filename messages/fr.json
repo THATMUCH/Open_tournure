@@ -14,6 +14,7 @@
     "produce": "Produire",
     "dashboard": "Tableau de bord",
     "content": "Contenu",
+    "bulk": "Lot",
     "opportunities": "Opportunités",
     "competitorPlaceholder": "par exemple : example.com, puis Entrée",
     "thisSite": "Ce site",
@@ -246,5 +247,23 @@
     "refresh": "Mieux vaut rafraîchir cette page que d'en écrire une seconde.",
     "query": "{count} URL se positionnent déjà sur « {query} ».",
     "overlap": "Ce passage est trop proche d'une page classée."
+  },
+  "bulk": {
+    "title": "Génération en lot",
+    "hint": "Collez un mot-clé par ligne, ou un CSV avec keyword, title, extra, outline, length, publish_date et category. 100 lignes maximum. Un essai montre les deux premières.",
+    "paste": "Mots-clés ou CSV",
+    "parseList": "Lire la liste",
+    "parseCsv": "Lire le CSV",
+    "template": "Modèle de titre",
+    "save": "Enregistrer ces réglages",
+    "savePlaceholder": "Nom du modèle",
+    "missingKeyword": "Mot-clé manquant",
+    "estimate": "Environ {usd} $ pour ce lot. Aperçu des premières lignes :",
+    "preview": "Aperçu : {title}",
+    "queued": "{count} lignes sont en file. Lancez les tâches dues dans le calendrier pour les rédiger.",
+    "demo": "Le mode démo enregistre des brouillons simulés quand la file tourne. Aucun modèle n'est appelé.",
+    "dry": "Essai",
+    "run": "Mettre le lot en file",
+    "failed": "Le lot n'a pas pu être lu."
   }
 }
