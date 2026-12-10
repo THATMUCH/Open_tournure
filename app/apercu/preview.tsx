@@ -1,7 +1,9 @@
 "use client";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
+import { FactsPanel } from "@/components/organisms/facts-panel/facts-panel";
 import { CoveragePanel } from "@/components/organisms/coverage-panel/coverage-panel";
+import { demoFacts } from "@/lib/facts";
 import { SerpBriefPanel } from "@/components/organisms/serp-brief/serp-brief";
 import { scoreCoverage, termsFromBrief } from "@/lib/coverage";
 import { suggestRewrites } from "@/lib/optimise";
@@ -28,6 +30,7 @@ export function PreviewGallery() {
         added={(text) => added.includes(text.toLowerCase())}
         onAddHeading={(text) => setAdded((list) => list.includes(text.toLowerCase()) ? list : [...list, text.toLowerCase()])}
       />
+      <FactsPreview />
       <QueuePreview />
       <LinksPreview />
       <CoveragePanel
@@ -42,6 +45,11 @@ export function PreviewGallery() {
       />
     </main>
   );
+}
+
+function FactsPreview() {
+  const [facts, setFacts] = useState(demoFacts("thé matcha", "fr"));
+  return <FactsPanel facts={facts} onChange={setFacts} markdown={"Environ 40% des équipes sautent la relecture. Une étude de 2014 est encore citée."} />;
 }
 
 function QueuePreview() {

@@ -178,5 +178,23 @@
     "running": "Running",
     "done": "Done",
     "cancelled": "Cancelled"
+  },
+  "facts": {
+    "eyebrow": "Research",
+    "title": "Facts to approve",
+    "hint": "{count} approved. Brand facts always stay. Only approved facts may be cited.",
+    "citation": "How to cite",
+    "section": "Sources section",
+    "inline": "Inline links",
+    "brand": "Brand source",
+    "web": "From the web",
+    "approve": "Approve",
+    "reject": "Reject",
+    "pending": "Pending",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "check": "Fact-check",
+    "unsupported": "No source next to this figure.",
+    "old": "This date is older than the review window."
   }
 }

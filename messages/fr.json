@@ -178,5 +178,23 @@
     "running": "En cours",
     "done": "Terminée",
     "cancelled": "Annulée"
+  },
+  "facts": {
+    "eyebrow": "Recherche",
+    "title": "Faits à valider",
+    "hint": "{count} validés. Les faits de la marque restent. Seuls les faits validés peuvent être cités.",
+    "citation": "Mode de citation",
+    "section": "Section Sources",
+    "inline": "Liens dans le texte",
+    "brand": "Source de la marque",
+    "web": "Web",
+    "approve": "Valider",
+    "reject": "Rejeter",
+    "pending": "En attente",
+    "approved": "Validé",
+    "rejected": "Rejeté",
+    "check": "Vérifier les faits",
+    "unsupported": "Aucune source à côté de ce chiffre.",
+    "old": "Cette date dépasse la fenêtre de relecture."
   }
 }
