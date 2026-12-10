@@ -24,6 +24,7 @@ export function PreviewGallery() {
   const [suggestions, setSuggestions] = useState(() => suggestRewrites(markdown, report.terms, "fr").slice(0, 1));
   return (
     <main className="stack gap-m" style={{ maxWidth: 880, margin: "2rem auto", padding: "0 1rem" }}>
+      <CannibalPreview />
       <ContentTypePreview />
       <JsonLdPanel title="Le matcha" description="Guide" markdown={"## Questions fréquentes\n\n### Quelle dose ?\nDeux grammes.\n"} language="fr" keyword="matcha" author={{ name: "Camille" }} />
       <header className="stack gap-xxs">
@@ -51,6 +52,18 @@ export function PreviewGallery() {
         onDismiss={() => setSuggestions([])}
       />
     </main>
+  );
+}
+
+function CannibalPreview() {
+  const t = useTranslations("cannibal");
+  return (
+    <section className="card card-pad stack gap-xs">
+      <h2 className="fs-m">{t("title")}</h2>
+      <p className="alert alert-warn">{t("close", { title: "Bienfaits du thé matcha" })} {t("open")}. <span className="hint">{t("refresh")}</span></p>
+      <p className="hint">{t("query", { query: "thé matcha", count: 2 })}</p>
+      <p className="alert alert-warn">{t("overlap")}</p>
+    </section>
   );
 }
 

@@ -238,5 +238,13 @@
     "service": "Page service",
     "local": "Page locale",
     "faq": "Page FAQ"
+  },
+  "cannibal": {
+    "title": "Risque de doublon",
+    "close": "Un sujet proche existe déjà : {title}.",
+    "open": "L'ouvrir",
+    "refresh": "Mieux vaut rafraîchir cette page que d'en écrire une seconde.",
+    "query": "{count} URL se positionnent déjà sur « {query} ».",
+    "overlap": "Ce passage est trop proche d'une page classée."
   }
 }

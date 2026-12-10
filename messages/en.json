@@ -238,5 +238,13 @@
     "service": "Service page",
     "local": "Local page",
     "faq": "FAQ page"
+  },
+  "cannibal": {
+    "title": "Possible overlap",
+    "close": "A close topic already exists: {title}.",
+    "open": "Open it",
+    "refresh": "Refreshing that page is safer than writing a second one.",
+    "query": "{count} URLs already rank for \"{query}\".",
+    "overlap": "This passage is close to a ranking page."
   }
 }
