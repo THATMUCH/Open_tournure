@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyTemplate, dryRun, estimateUsd, reviewRows, rowsFromList, rowsFromTable } from "../lib/bulk";
+import { dryRun, estimateUsd, reviewRows, rowsFromList, rowsFromTable } from "../lib/bulk";
 
 describe("bulk rows", () => {
   it("validates a CSV, highlights a missing keyword and caps the batch at 100", () => {

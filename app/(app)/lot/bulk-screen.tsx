@@ -8,7 +8,9 @@ type Result = { ready: boolean; overflow: boolean; invalid: number; preview: Bul
 
 export function BulkScreen() {
   const t = useTranslations("bulk");
-  const profileId = useSession((s) => s.activeProfileId) ?? useSession((s) => s.profiles[0]?.id);
+  const activeId = useSession((s) => s.activeProfileId);
+  const firstId = useSession((s) => s.profiles[0]?.id);
+  const profileId = activeId ?? firstId;
   const [text, setText] = useState("matcha\ntea");
   const [titleTemplate, setTitleTemplate] = useState("{{keyword}}");
   const [name, setName] = useState("");
