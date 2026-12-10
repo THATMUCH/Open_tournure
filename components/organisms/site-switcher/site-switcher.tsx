@@ -11,7 +11,7 @@ import { useDismiss } from "@/lib/use-dismiss";
 import { useSwitchSite } from "@/lib/use-switch-site";
 import "./site-switcher.css";
 
-const CMS_LABEL = { wordpress: "WordPress", sanity: "Sanity" } as const;
+const CMS_LABEL = { wordpress: "WordPress", sanity: "Sanity", ghost: "Ghost", webhook: "Webhook", webflow: "Webflow", shopify: "Shopify", wix: "Wix" } as const;
 
 /** Choix du site sur lequel on travaille : toute l'application suit ce site. */
 export function SiteSwitcher() {

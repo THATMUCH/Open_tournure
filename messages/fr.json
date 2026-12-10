@@ -265,5 +265,20 @@
     "dry": "Essai",
     "run": "Mettre le lot en file",
     "failed": "Le lot n'a pas pu être lu."
+  },
+  "publishers": {
+    "title": "Autres cibles de publication",
+    "hint": "Ghost, un webhook signé, Webflow, Shopify et Wix. Le secret est chiffré comme un mot de passe d'application WordPress. Le mode démo teste la connexion sans appeler le site.",
+    "target": "Cible",
+    "url": "Adresse du site ou du webhook",
+    "secret": "Clé d'API ou secret du webhook",
+    "testAndSave": "Tester et enregistrer",
+    "saved": "Connexion enregistrée. La publication reste un brouillon tant que la relecture est active.",
+    "failed": "La connexion n'a pas pu être enregistrée.",
+    "ghost": "API d'administration Ghost",
+    "webhook": "Webhook signé",
+    "webflow": "CMS Webflow",
+    "shopify": "Blog Shopify",
+    "wix": "Blog Wix"
   }
 }

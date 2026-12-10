@@ -96,7 +96,15 @@ export const sanityBody = z.object({
   kind: z.literal("sanity"), profile_id: uuid, site_url: optText(300), project_id: text(40), dataset: optText(60), token: text(500),
   doc_type: optText(60), url_prefix: optText(100), language: optText(10), extras: z.array(z.string().max(60)).max(12).optional(), i18n_types: z.record(z.string().max(60), z.string().max(100)).optional(), fields: z.record(z.string(), z.string().max(60)).optional(), publish_mode: publishMode,
 });
-export const connectionBody = z.union([sanityBody, wordpressBody]);
+export const genericCmsBody = z.object({
+  kind: z.enum(["ghost", "webhook", "webflow", "shopify", "wix"]),
+  profile_id: uuid,
+  site_url: text(300),
+  secret: text(500),
+  publish_mode: publishMode,
+  config: z.record(z.string().max(40), z.string().max(200)).optional(),
+});
+export const connectionBody = z.union([sanityBody, genericCmsBody, wordpressBody]);
 
 export const urlBody = z.object({ url: text(2000) });
 export const profileBody = z.record(z.string(), z.unknown());

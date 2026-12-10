@@ -118,7 +118,7 @@ export type StrategyTopic = {
   created_at: string;
 };
 
-export type CmsKind = "wordpress" | "sanity";
+export type CmsKind = "wordpress" | "sanity" | "ghost" | "webhook" | "webflow" | "shopify" | "wix";
 export type WpTerms = { categories: { id: number; name: string }[]; tags: { id: number; name: string }[] };
 
 /** Site de publication d'un profil : WordPress prime s'il y en a plusieurs (comme à la publication). */

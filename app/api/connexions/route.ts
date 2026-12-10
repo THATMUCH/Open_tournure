@@ -3,7 +3,8 @@ import { api, dbError, fail } from "@/lib/api";
 import { encrypt, encryptionConfigured } from "@/lib/crypto";
 import { normalizeUrl } from "@/lib/fetch-page";
 import { DEFAULT_SANITY_FIELDS, inspectSanity, kindsFor, manualKinds, pickLanguage, testSanity, type SanityCredentials, type SanityFields } from "@/lib/sanity";
-import { connectionBody, type sanityBody } from "@/lib/schemas";
+import { publisherFor } from "@/lib/publishers";
+import { connectionBody, type genericCmsBody, type sanityBody } from "@/lib/schemas";
 import { testConnection } from "@/lib/wordpress";
 import type { SupabaseClient, User } from "@supabase/supabase-js";
 import type { z } from "zod";
@@ -13,6 +14,32 @@ const NAME = /^[A-Za-z0-9_.-]{1,60}$/;
 const FIELD = /^[A-Za-z_][A-Za-z0-9_]{0,59}$/;
 
 type SanityBody = z.infer<typeof sanityBody>;
+type GenericBody = z.infer<typeof genericCmsBody>;
+
+async function saveGeneric(supabase: SupabaseClient, user: User, b: GenericBody) {
+  let siteUrl = b.site_url.trim();
+  if (b.kind !== "webhook") {
+    try { siteUrl = normalizeUrl(b.site_url).origin; } catch { return fail(400, "Adresse du site invalide"); }
+  }
+  try {
+    const result = await publisherFor(b.kind).test({ kind: b.kind, siteUrl, secret: b.secret.trim(), config: b.config });
+    if (!result.ok) return fail(502, result.message);
+  } catch (error) {
+    return fail(502, error instanceof Error ? error.message : "Connexion impossible");
+  }
+  const { error } = await supabase.from("cms_connections").upsert({
+    user_id: user.id,
+    profile_id: b.profile_id,
+    kind: b.kind,
+    site_url: siteUrl,
+    username: b.kind,
+    secret_encrypted: encrypt(b.secret.trim()),
+    publish_mode: b.publish_mode === "publish" ? "publish" : "draft",
+    config: b.config ?? {},
+  }, { onConflict: "profile_id,kind" });
+  if (error) dbError(error, "connexions.publisher");
+  return NextResponse.json({ ok: true, who: b.kind });
+}
 
 /** Teste puis enregistre une connexion Sanity pour un profil. */
 async function saveSanity(supabase: SupabaseClient, user: User, b: SanityBody) {
@@ -66,7 +93,8 @@ export const POST = api({ body: connectionBody, limit: ["connexions", 20, 3600] 
   if (!encryptionConfigured()) {
     return fail(500, "ENCRYPTION_KEY manquante dans .env.local : exécutez openssl rand -base64 32 avant d’enregistrer une connexion CMS.");
   }
-  if ("kind" in body) return saveSanity(supabase, user, body);
+  if ("project_id" in body) return saveSanity(supabase, user, body);
+  if ("kind" in body) return saveGeneric(supabase, user, body);
 
   let siteUrl: string;
   try { siteUrl = normalizeUrl(body.site_url).origin; } catch { return fail(400, "Adresse du site invalide"); }
