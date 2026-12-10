@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { api, fail } from "@/lib/api";
 import { decrypt } from "@/lib/crypto";
 import { slugify, toHtml } from "@/lib/export";
-import { ensureTag, uploadMedia, upsertPost } from "@/lib/wordpress";
+import { ensureTag, syncSeoPlugin, uploadMedia, upsertPost } from "@/lib/wordpress";
 import { inspectSanity, reconcileConfig, upsertSanityDoc, uploadSanityAsset, type SanityConfig } from "@/lib/sanity";
 import { extOf, fetchBytes, inlineImagesIn, loadImages } from "@/lib/cms-images";
 import { publishBody } from "@/lib/schemas";
@@ -111,6 +111,10 @@ export const POST = api({ body: publishBody, limit: ["publier", 60, 3600] }, asy
     await supabase.from("articles").update({
       wp_post_id: post.id, published_url: post.link, status: post.status === "publish" ? "publie" : post.status === "future" ? "planifie" : "brouillon_cms",
     }).eq("id", a.id);
+    try {
+      const plugin = await syncSeoPlugin(creds, post.id, { keyword: a.keyword, title: a.meta_title ?? a.title, description: a.meta_description ?? "" });
+      if (plugin) warnings.push(`SEO meta sent to ${plugin}`);
+    } catch (e) { warnings.push(e instanceof Error ? e.message : "SEO plugin meta skipped"); }
     return NextResponse.json({ ok: true, link: post.link, status: post.status, warnings });
   } catch (e) {
     return fail(502, e instanceof Error ? e.message : "Publication impossible");

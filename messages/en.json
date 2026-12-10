@@ -219,5 +219,12 @@
     "fix_figure": "Add a number and link its source.",
     "fix_faq": "End with an FAQ heading.",
     "fix_author": "Name the author from the brand profile."
+  },
+  "jsonld": {
+    "title": "Structured data",
+    "hint": "Article, FAQ and how-to markup. Edit it before you export HTML. WordPress also sends the focus keyword to Yoast, Rank Math or SEOPress when that plugin is detected.",
+    "valid": "Valid schema.org document.",
+    "invalid": "This JSON-LD is not valid. Reset it or fix the types.",
+    "reset": "Reset"
   }
 }

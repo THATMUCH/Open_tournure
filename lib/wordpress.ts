@@ -1,5 +1,6 @@
 import { normalizeUrl } from "./fetch-page";
 import { safeFetch } from "./safe-fetch";
+import { detectSeoPlugin, seoPluginMeta } from "./seo-plugins";
 
 export type WpCredentials = { siteUrl: string; username: string; appPassword: string };
 
@@ -93,6 +94,24 @@ export async function uploadMedia(c: WpCredentials, file: { bytes: ArrayBuffer; 
     timeoutMs: 15000,
   }).catch(() => undefined);
   return { id: media.id, url: media.source_url };
+}
+
+/** Fills Yoast, Rank Math or SEOPress fields when the plugin is visible on the REST index. A missing plugin is not an error. */
+export async function syncSeoPlugin(c: WpCredentials, postId: number, input: { keyword?: string; title?: string; description?: string }) {
+  const base = normalizeUrl(c.siteUrl);
+  const index = await safeFetch(`${base.origin}/wp-json/`, { timeoutMs: 8000 });
+  if (!index.ok) return null;
+  const body = (await index.json()) as { namespaces?: string[] };
+  const plugin = detectSeoPlugin(body.namespaces ?? []);
+  if (!plugin) return null;
+  const res = await safeFetch(endpoint(c.siteUrl, `posts/${postId}`), {
+    method: "POST",
+    headers: { Authorization: auth(c), "Content-Type": "application/json" },
+    body: JSON.stringify({ meta: seoPluginMeta(plugin, input) }),
+    timeoutMs: 12000,
+  });
+  if (!res.ok) throw new Error(`The SEO plugin did not save the meta (${res.status}). The post itself was published.`);
+  return plugin;
 }
 
 /** Crée ou met à jour un article WordPress. */
