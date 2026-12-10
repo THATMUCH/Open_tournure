@@ -79,7 +79,7 @@ Every screen supports light and dark themes and a live French/English interface 
 - [Supabase](https://supabase.com) (cloud project, or local via the [Supabase CLI](https://supabase.com/docs/guides/local-development/cli/getting-started) + Docker)
 - An API key from at least one AI provider: [Anthropic](https://console.anthropic.com), [OpenAI](https://platform.openai.com), Google Gemini, [Mistral](https://console.mistral.ai), or any OpenAI-compatible endpoint (Ollama, OpenRouter…). Each user picks the model in their account. Or set `AI_DEMO_MODE=1` in `.env.local` to try the whole flow with canned responses and no API keys.
 
-Self-hosted usage is unlimited by default. Optional: an SMTP server, Google OAuth (Search Console), a Gemini API key (article images), or environment-based usage caps (`MONTHLY_ARTICLES_LIMIT`, `MONTHLY_IMAGES_LIMIT`, `MONTHLY_ANALYSES_LIMIT`, `MAX_SITES`). The app keeps working when an optional integration is not configured. See [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md).
+Self-hosted usage is unlimited by default. Optional: an SMTP server, Google OAuth (Search Console), a Gemini API key (article images), or environment-based usage caps (`MONTHLY_ARTICLES_LIMIT`, `MONTHLY_IMAGES_LIMIT`, `MONTHLY_ANALYSES_LIMIT`, `MAX_SITES`, `MONTHLY_SPEND_LIMIT_USD`). The app keeps working when an optional integration is not configured. See [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md).
 
 ## Start
 

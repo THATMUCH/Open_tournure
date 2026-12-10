@@ -293,5 +293,18 @@
     "imported": "La page a été importée en brouillon.",
     "failed": "La page n'a pas pu être importée.",
     "openContent": "Ouvrir le calendrier"
+  },
+  "spend": {
+    "title": "Dépense IA estimée",
+    "intro": "Les montants sont des estimations issues de la table de prix, vérifiées avant chaque appel payant. Le mode démo enregistre zéro et ne bloque jamais.",
+    "month": "Ce mois-ci",
+    "tokens": "{count} jetons",
+    "capLabel": "Plafond mensuel pour {site}",
+    "capPlaceholder": "Sans plafond",
+    "saveCap": "Enregistrer le plafond",
+    "saved": "Plafond du site enregistré.",
+    "failed": "Le plafond n'a pas pu être enregistré.",
+    "articleEmpty": "Aucun appel IA n'est encore enregistré pour cet article.",
+    "articleLine": "{models} · {tokens} jetons · {cost}"
   }
 }

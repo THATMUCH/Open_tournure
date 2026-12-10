@@ -79,7 +79,7 @@ Chaque écran existe en thème clair et sombre, avec bascule instantanée entre 
 - [Supabase](https://supabase.com) (projet hébergé, ou en local avec la [CLI Supabase](https://supabase.com/docs/guides/local-development/cli/getting-started) et Docker)
 - Une clé API d'au moins un fournisseur d'IA : [Anthropic](https://console.anthropic.com), [OpenAI](https://platform.openai.com), Google Gemini, [Mistral](https://console.mistral.ai), ou tout endpoint compatible OpenAI (Ollama, OpenRouter…). Chaque utilisateur choisit son modèle dans son compte. Pour essayer tout le parcours sans clé API, ajoutez `AI_DEMO_MODE=1` dans `.env.local` (réponses simulées).
 
-L'instance auto-hébergée est illimitée par défaut. En option : un serveur SMTP, OAuth Google (Search Console), une clé Gemini (images d'articles), ou des plafonds via variables d'environnement (`MONTHLY_ARTICLES_LIMIT`, `MONTHLY_IMAGES_LIMIT`, `MONTHLY_ANALYSES_LIMIT`, `MAX_SITES`). Sans ces réglages, le reste de l'application fonctionne. Voir [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md).
+L'instance auto-hébergée est illimitée par défaut. En option : un serveur SMTP, OAuth Google (Search Console), une clé Gemini (images d'articles), ou des plafonds via variables d'environnement (`MONTHLY_ARTICLES_LIMIT`, `MONTHLY_IMAGES_LIMIT`, `MONTHLY_ANALYSES_LIMIT`, `MAX_SITES`, `MONTHLY_SPEND_LIMIT_USD`). Sans ces réglages, le reste de l'application fonctionne. Voir [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md).
 
 ## Démarrer
 

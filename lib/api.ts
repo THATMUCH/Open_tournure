@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import type { SupabaseClient, User } from "@supabase/supabase-js";
 import { z } from "zod";
 import { translate } from "./i18n/catalog";
+import { SpendCapError } from "./spend";
 import { createClient } from "./supabase/server";
 
 export async function getUserOr401() {
@@ -30,6 +31,7 @@ export function dbError(error: { message: string }, where: string, locale?: stri
 
 /** Erreur d'un service d'IA : message générique côté client, détail dans les journaux. */
 export function aiError(e: unknown, where: string, fallback: string): never {
+  if (e instanceof SpendCapError) return fail(402, e.message);
   console.error(`[${where}]`, e);
   return fail(502, fallback);
 }
@@ -120,6 +122,7 @@ export function api<S extends z.ZodType | undefined = undefined>(
 
       return await handler({ req, supabase, user, body: body as Ctx<S>["body"], params: (await ctx.params) ?? {} });
     } catch (e) {
+      if (e instanceof SpendCapError) return jsonError(e.message, 402);
       if (e instanceof ApiError) return jsonError(e.message, e.status);
       console.error("[api]", e);
       return jsonError(t("api.generic"), 500);

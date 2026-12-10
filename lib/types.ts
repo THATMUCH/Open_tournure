@@ -43,6 +43,8 @@ export type BrandProfile = {
   auto_publish: boolean;
   /** When true, autopilot never publishes live. Default. */
   force_review?: boolean;
+  /** Optional monthly USD cap for this site. Null means no site cap. */
+  spend_limit_usd?: number | null;
   created_at: string;
   updated_at: string;
 };

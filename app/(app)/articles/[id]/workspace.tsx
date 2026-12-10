@@ -8,6 +8,7 @@ import { CoverageAside } from "@/components/organisms/coverage-panel/use-coverag
 import { GeoPanel } from "@/components/organisms/geo-panel/geo-panel";
 import { JsonLdPanel } from "@/components/organisms/jsonld-panel/jsonld-panel";
 import { RefreshList } from "@/components/organisms/refresh-list/refresh-list";
+import { ArticleSpend } from "@/components/organisms/spend-panel/spend-panel";
 import { geoReport } from "@/lib/geo";
 import { SuggestLinks } from "@/components/organisms/site-index/site-index";
 import { Spinner } from "@/components/atoms/icons";
@@ -177,6 +178,7 @@ export function ArticleWorkspace({ initial, profile, images, imagesLeft, imagesR
     <>
       <div className="stack gap-sm">
         <nav aria-label="Fil d'Ariane" className="hint"><Link href="/contenu">Contenu</Link> / <span title={a.title}>{a.title.length > 60 ? `${a.title.slice(0, 57)}…` : a.title}</span> · {profile.name}</nav>
+        <ArticleSpend articleId={a.id} />
         <div className="row wrap justify-between gap-sm">
           <div className="row wrap gap-sm">
             <label className="sr-only" htmlFor="status">Statut</label>

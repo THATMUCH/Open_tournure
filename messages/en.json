@@ -293,5 +293,18 @@
     "imported": "The page was imported as a draft.",
     "failed": "The page could not be imported.",
     "openContent": "Open the content calendar"
+  },
+  "spend": {
+    "title": "Estimated AI spend",
+    "intro": "Figures are estimates from the price table, checked before each paid call. Demo mode records zero and never blocks.",
+    "month": "This month",
+    "tokens": "{count} tokens",
+    "capLabel": "Monthly cap for {site}",
+    "capPlaceholder": "No cap",
+    "saveCap": "Save cap",
+    "saved": "Site cap saved.",
+    "failed": "The cap could not be saved.",
+    "articleEmpty": "No AI call has been recorded for this article yet.",
+    "articleLine": "{models} · {tokens} tokens · {cost}"
   }
 }
