@@ -12,6 +12,13 @@ export const planBody = z.object({
   brief: z.string().max(8000).optional(),
 });
 
+export const indexBody = z.object({
+  profile_id: uuid,
+  action: z.enum(["reindex", "suggest"]).default("reindex"),
+  markdown: z.string().max(300_000).optional(),
+  keyword: z.string().max(200).optional(),
+});
+
 export const serpBody = z.object({
   profile_id: uuid,
   keyword: text(120),

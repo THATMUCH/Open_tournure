@@ -1,7 +1,9 @@
 import { aiFor } from "@/lib/ai";
 import { api, dbError, fail } from "@/lib/api";
 import { consumeQuota, hasQuota, quotaLeft, quotaMessage } from "@/lib/credits";
+import { sanitizeInternalLinks } from "@/lib/internal-links";
 import { writePrompt } from "@/lib/prompts";
+import { linkTargets } from "@/lib/site-index";
 import { typographicApostrophes } from "@/lib/format";
 import { writeBody } from "@/lib/schemas";
 import { countWords, plainText } from "@/lib/seo";
@@ -31,7 +33,8 @@ export const POST = api({ body: writeBody, limit: ["rediger", 30, 3600] }, async
     .single();
   if (error || !article) return dbError(error ?? { message: "article non créé" }, "rediger.insert");
 
-  const { system, user: prompt } = writePrompt(profile, { keyword: b.keyword, intent: b.intent, length: b.length, title: b.title, outline: b.outline, priority: profile.keywords.slice(0, 6) });
+  const targets = await linkTargets(supabase, profile).catch(() => []);
+  const { system, user: prompt } = writePrompt(profile, { keyword: b.keyword, intent: b.intent, length: b.length, title: b.title, outline: b.outline, priority: profile.keywords.slice(0, 6), links: targets.slice(0, 8) });
   const encoder = new TextEncoder();
   let full = "";
 
@@ -42,8 +45,9 @@ export const POST = api({ body: writeBody, limit: ["rediger", 30, 3600] }, async
           full += delta;
           controller.enqueue(encoder.encode(delta));
         });
+        const saved = sanitizeInternalLinks(typographicApostrophes(full.trim()), targets.map((page) => page.url), profile.site_url).markdown;
         await supabase.from("articles").update({
-          content_md: typographicApostrophes(full.trim()), word_count: countWords(plainText(full)), status: "brouillon",
+          content_md: saved, word_count: countWords(plainText(saved)), status: "brouillon",
         }).eq("id", article.id);
         await consumeQuota(supabase, "credit");
         controller.close();

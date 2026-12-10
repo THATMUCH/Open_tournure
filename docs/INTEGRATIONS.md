@@ -9,6 +9,7 @@ The app starts with Supabase and at least one AI provider key (Anthropic, OpenAI
 | Article images | `GOOGLE_AI_API_KEY` | Image generation responds with HTTP 502. Writing still works. |
 | WordPress / Sanity | Stored per site, encrypted with `ENCRYPTION_KEY` | Publishing stays disabled until a connection is saved. |
 | Search results (content brief) | `SERP_PROVIDER` (`serper`, `serpapi` or `dataforseo`) and `SERP_API_KEY`. Optional `SERP_COUNTRY` (default `fr`). Recommended provider: `serper` (free tier of 2,500 queries; SerpAPI's free plan is 100 searches, DataForSEO is prepaid) | The generator works as before and the brief panel explains that no provider is set. `AI_DEMO_MODE=1` shows sample results with no key and opens `/apercu` without signing in. Demo mode does not call a paid provider even if a key is set. Results are cached per keyword, language and country for 7 days. |
+| Site index and internal links | Sitemap of the active site. No extra key. | Re-index from the SEO rules. `AI_DEMO_MODE=1` fills a sample index and never crawls. Unknown same-site links are removed before an article is saved. |
 | Term coverage and one-click optimise | Uses the content brief above. No extra key. | Hidden until a brief exists. Demo mode proposes section diffs locally and does not change the draft until the user accepts. |
 
 ## Optional usage quotas

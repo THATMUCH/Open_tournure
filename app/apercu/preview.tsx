@@ -5,6 +5,7 @@ import { CoveragePanel } from "@/components/organisms/coverage-panel/coverage-pa
 import { SerpBriefPanel } from "@/components/organisms/serp-brief/serp-brief";
 import { scoreCoverage, termsFromBrief } from "@/lib/coverage";
 import { suggestRewrites } from "@/lib/optimise";
+import { demoPages } from "@/lib/internal-links";
 import { demoBrief } from "@/lib/serp-fixtures";
 
 /** Renders the new panels with canned data so a reviewer can see them without signing in. */
@@ -27,6 +28,7 @@ export function PreviewGallery() {
         added={(text) => added.includes(text.toLowerCase())}
         onAddHeading={(text) => setAdded((list) => list.includes(text.toLowerCase()) ? list : [...list, text.toLowerCase()])}
       />
+      <LinksPreview />
       <CoveragePanel
         report={report}
         suggestions={suggestions}
@@ -38,5 +40,30 @@ export function PreviewGallery() {
         onDismiss={() => setSuggestions([])}
       />
     </main>
+  );
+}
+
+function LinksPreview() {
+  const t = useTranslations("links");
+  const pages = demoPages("https://marque.example", "fr");
+  return (
+    <section className="card card-pad stack gap-s">
+      <div className="row wrap justify-between gap-sm">
+        <strong className="fs-m">{t("title")}</strong>
+        <button type="button" className="btn btn-secondary btn-sm">{t("reindex")}</button>
+      </div>
+      <p className="hint">{t("hint")}</p>
+      <p className="hint">{t("indexed", { date: "9 Dec 2026, 12:00" })}</p>
+      <ul className="stack gap-xxs list-reset">
+        {pages.map((page) => (
+          <li key={page.url} className="row wrap justify-between gap-xs fs-s">
+            <span>{page.title}</span>
+            {page.priority && <span className="badge badge-ok">{t("priority")}</span>}
+          </li>
+        ))}
+      </ul>
+      <p className="fw-bold fs-s">{t("suggest")}</p>
+      <p className="hint">{t("suggestHint")}</p>
+    </section>
   );
 }
