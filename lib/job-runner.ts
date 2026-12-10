@@ -46,8 +46,25 @@ export async function runDueJobs(supabase: SupabaseClient, userId: string, limit
     try {
       if (job.kind === "produce" && job.topic_id) {
         if (process.env.AI_DEMO_MODE === "1") {
-          await supabase.from("strategy_topics").update({ status: "pret" }).eq("id", job.topic_id);
-          await finish(supabase, job, "done", "Demo mode: topic marked ready without a model call.");
+          const { data: topic } = await supabase.from("strategy_topics").select("keyword, title, intent").eq("id", job.topic_id).maybeSingle<{ keyword: string; title: string; intent: "informer" | "comparer" | "acheter" }>();
+          let articleId: string | null = null;
+          if (topic) {
+            const { data: article } = await supabase.from("articles").insert({
+              profile_id: job.profile_id,
+              keyword: topic.keyword,
+              title: topic.title || topic.keyword,
+              intent: topic.intent || "informer",
+              target_length: 800,
+              outline: [],
+              content_md: `Demo draft about ${topic.keyword}.`,
+              content_type: "blog",
+              status: "brouillon",
+              word_count: 6,
+            }).select("id").single();
+            articleId = article?.id ?? null;
+          }
+          await supabase.from("strategy_topics").update({ status: "pret", ...(articleId ? { article_id: articleId } : {}) }).eq("id", job.topic_id);
+          await finish(supabase, job, "done", "Demo mode: draft saved without a model call.", articleId ? { article_id: articleId } : {});
           results.push({ id: job.id, status: "done" });
           continue;
         }

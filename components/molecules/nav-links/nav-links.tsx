@@ -10,6 +10,7 @@ import "./nav-links.css";
 const PRODUIRE = [
   { href: "/tableau-de-bord", key: "dashboard", icon: <Dashboard /> },
   { href: "/contenu", key: "content", icon: <Articles /> },
+  { href: "/lot", key: "bulk", icon: <Articles /> },
   { href: "/opportunites", key: "opportunities", icon: <Opportunities /> },
 ] as const;
 
