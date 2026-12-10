@@ -24,6 +24,7 @@ export function PreviewGallery() {
   const [suggestions, setSuggestions] = useState(() => suggestRewrites(markdown, report.terms, "fr").slice(0, 1));
   return (
     <main className="stack gap-m" style={{ maxWidth: 880, margin: "2rem auto", padding: "0 1rem" }}>
+      <RefreshPreview />
       <PublisherPreview />
       <BulkPreview />
       <CannibalPreview />
@@ -54,6 +55,18 @@ export function PreviewGallery() {
         onDismiss={() => setSuggestions([])}
       />
     </main>
+  );
+}
+
+function RefreshPreview() {
+  const t = useTranslations("refresh");
+  return (
+    <section className="card card-pad stack gap-xs">
+      <h2 className="fs-m">{t("title")}</h2>
+      <p className="hint">{t("demo")}</p>
+      <p className="fs-s">Guide du matcha · 40 / 120 · {t("position", { position: 11 })}</p>
+      <span className="badge badge-warn">{t("decay")} · {t("striking")}</span>
+    </section>
   );
 }
 

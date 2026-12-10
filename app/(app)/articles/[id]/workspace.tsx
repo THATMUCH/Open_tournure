@@ -7,6 +7,7 @@ import { SeoPanel } from "@/components/organisms/seo-panel";
 import { CoverageAside } from "@/components/organisms/coverage-panel/use-coverage";
 import { GeoPanel } from "@/components/organisms/geo-panel/geo-panel";
 import { JsonLdPanel } from "@/components/organisms/jsonld-panel/jsonld-panel";
+import { RefreshList } from "@/components/organisms/refresh-list/refresh-list";
 import { geoReport } from "@/lib/geo";
 import { SuggestLinks } from "@/components/organisms/site-index/site-index";
 import { Spinner } from "@/components/atoms/icons";
@@ -251,6 +252,7 @@ export function ArticleWorkspace({ initial, profile, images, imagesLeft, imagesR
           <SeoPanel report={report} target={a.target_length} onRewrite={rewrite} rewriting={rewriting} />
           <GeoPanel report={geoView} />
           <JsonLdPanel title={a.title} description={a.meta_description} markdown={a.content_md} language={contentLanguage(profile.content_language)} keyword={a.keyword} url={a.published_url} author={profile.author} />
+          <RefreshList profileId={profile.id} />
           <SuggestLinks profileId={profile.id} keyword={a.keyword} markdown={a.content_md} onApply={(markdown) => editContent(() => markdown)} />
           <CoverageAside
             markdown={a.content_md}
