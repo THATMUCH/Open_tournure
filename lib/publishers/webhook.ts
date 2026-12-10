@@ -1,5 +1,5 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
-import type { Publisher, PublisherCredentials, PublishInput, PublishResult } from "./types";
+import type { Publisher, PublishInput, PublishResult } from "./types";
 
 export type WebhookPayload = {
   event: "article.upsert";
