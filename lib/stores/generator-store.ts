@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import type { ContentType } from "../content-types";
 import type { ContentLanguage } from "../content-language";
 import type { Fact } from "../facts";
 import { sourcesSection } from "../facts";
@@ -31,6 +32,7 @@ type Draft = {
   facts: Fact[];
   citation: "inline" | "section";
   geo: boolean;
+  contentType: ContentType;
 };
 
 type Context = { profileId: string };
@@ -47,7 +49,7 @@ type GeneratorState = Draft & {
 
 const blank = (): Draft => ({
   step: 1, keyword: "", length: 1500, intent: "informer", busy: false, error: "", title: "", rows: [], subtopics: [], questions: [],
-  meta: { title: "", description: "" }, content: "", streaming: false, articleId: null, serp: null, facts: [], citation: "section", geo: false,
+  meta: { title: "", description: "" }, content: "", streaming: false, articleId: null, serp: null, facts: [], citation: "section", geo: false, contentType: "blog",
 });
 
 let controller: AbortController | null = null;
@@ -80,14 +82,14 @@ export const useGeneratorStore = create<GeneratorState>()((set, get) => ({
   },
 
   write: async ({ profileId, language, onCreditsLeft, onFinish }) => {
-    const { keyword, intent, length, title, rows, meta, facts, citation, geo } = get();
+    const { keyword, intent, length, title, rows, meta, facts, citation, geo, contentType } = get();
     set({ error: "", content: "", streaming: true, step: 3 });
     controller = new AbortController();
     let acc = "";
     try {
       const res = await fetch("/api/articles/rediger", {
         method: "POST", headers: { "Content-Type": "application/json" }, signal: controller.signal,
-        body: JSON.stringify({ profile_id: profileId, keyword, intent, length, title, outline: rows.map(({ level, text }) => ({ level, text })), meta_title: meta.title, meta_description: meta.description, facts, citation, geo }),
+        body: JSON.stringify({ profile_id: profileId, keyword, intent, length, title, outline: rows.map(({ level, text }) => ({ level, text })), meta_title: meta.title, meta_description: meta.description, facts, citation, geo, content_type: contentType }),
       });
       if (!res.ok || !res.body) {
         const data = await res.json().catch(() => ({ error: "Rédaction impossible" }));
