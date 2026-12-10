@@ -196,5 +196,28 @@
     "check": "Vérifier les faits",
     "unsupported": "Aucune source à côté de ce chiffre.",
     "old": "Cette date dépasse la fenêtre de relecture."
+  },
+  "geo": {
+    "eyebrow": "Réponses des IA",
+    "title": "Score de préparation",
+    "proxy": "C'est un indicateur de structure, pas une prédiction de citation ou de classement.",
+    "scoreValue": "Préparation {score} sur 100",
+    "pass": "Réussi",
+    "fail": "Manquant",
+    "optimise": "Optimiser le prochain brouillon pour les réponses des IA",
+    "answer": "Réponse dès l'introduction",
+    "definition": "Une définition claire",
+    "question": "Un titre en question",
+    "list": "Une liste ou un tableau",
+    "figure": "Un chiffre sourcé",
+    "faq": "Une section FAQ",
+    "author": "Un signal d'auteur",
+    "fix_answer": "Ouvrez avec 25 à 140 mots qui répondent à la requête.",
+    "fix_definition": "Dites ce qu'est le sujet dans le premier paragraphe.",
+    "fix_question": "Transformez un titre en question.",
+    "fix_list": "Ajoutez une liste à puces ou un tableau.",
+    "fix_figure": "Ajoutez un nombre et liez sa source.",
+    "fix_faq": "Terminez par un titre de FAQ.",
+    "fix_author": "Nommez l'auteur du profil de marque."
   }
 }

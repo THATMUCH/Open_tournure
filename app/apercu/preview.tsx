@@ -1,7 +1,9 @@
 "use client";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
+import { GeoPanel } from "@/components/organisms/geo-panel/geo-panel";
 import { FactsPanel } from "@/components/organisms/facts-panel/facts-panel";
+import { geoReport } from "@/lib/geo";
 import { CoveragePanel } from "@/components/organisms/coverage-panel/coverage-panel";
 import { demoFacts } from "@/lib/facts";
 import { SerpBriefPanel } from "@/components/organisms/serp-brief/serp-brief";
@@ -30,6 +32,7 @@ export function PreviewGallery() {
         added={(text) => added.includes(text.toLowerCase())}
         onAddHeading={(text) => setAdded((list) => list.includes(text.toLowerCase()) ? list : [...list, text.toLowerCase()])}
       />
+      <GeoPanel report={geoReport("Le matcha est une poudre. Cette phrase reste trop courte pour une réponse.", "fr", { keyword: "matcha", author: "Camille" })} enabled={false} onToggle={() => undefined} />
       <FactsPreview />
       <QueuePreview />
       <LinksPreview />

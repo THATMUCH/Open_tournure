@@ -196,5 +196,28 @@
     "check": "Fact-check",
     "unsupported": "No source next to this figure.",
     "old": "This date is older than the review window."
+  },
+  "geo": {
+    "eyebrow": "AI answers",
+    "title": "Readiness score",
+    "proxy": "This is a structure proxy, not a prediction of citations or rankings.",
+    "scoreValue": "Readiness {score} out of 100",
+    "pass": "Pass",
+    "fail": "Missing",
+    "optimise": "Optimise the next draft for AI answers",
+    "answer": "Answer in the introduction",
+    "definition": "A clear definition",
+    "question": "A question heading",
+    "list": "A list or a table",
+    "figure": "A sourced figure",
+    "faq": "An FAQ section",
+    "author": "An author signal",
+    "fix_answer": "Open with 25 to 140 words that answer the query.",
+    "fix_definition": "Say what the topic is in the first paragraph.",
+    "fix_question": "Turn one heading into a question.",
+    "fix_list": "Add a bullet list or a table.",
+    "fix_figure": "Add a number and link its source.",
+    "fix_faq": "End with an FAQ heading.",
+    "fix_author": "Name the author from the brand profile."
   }
 }

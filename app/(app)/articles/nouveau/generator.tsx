@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Check, Down, Grip, Plus, Spinner, Trash, Up } from "@/components/atoms/icons";
 import { SeoPanel } from "@/components/organisms/seo-panel";
 import { FactsPanel } from "@/components/organisms/facts-panel/facts-panel";
+import { GeoPanel } from "@/components/organisms/geo-panel/geo-panel";
 import { SerpBriefPanel } from "@/components/organisms/serp-brief/serp-brief";
 import { CoverageAside } from "@/components/organisms/coverage-panel/use-coverage";
 import { renderMarkdown } from "@/lib/markdown";
@@ -14,6 +15,7 @@ import { intlTag } from "@/i18n/config";
 import { quotaMessage } from "@/lib/credits";
 import { analyse } from "@/lib/seo";
 import type { Fact } from "@/lib/facts";
+import { geoReport } from "@/lib/geo";
 import type { SerpBrief } from "@/lib/serp";
 import { nextRowId, useGeneratorStore } from "@/lib/stores/generator-store";
 import { selectCreditsLeft, useSession } from "@/lib/stores/session-store";
@@ -30,7 +32,7 @@ export function Generator({ initialKeyword, blockedReason = null }: { initialKey
   const locale = useLocale();
   const creditsLeft = useSession(selectCreditsLeft);
   const setCreditsLeft = useSession((s) => s.setCreditsLeft);
-  const { step, keyword, length, intent, busy, error, title, rows, subtopics, questions, meta, content, streaming, articleId, serp, facts } = useGeneratorStore();
+  const { step, keyword, length, intent, busy, error, title, rows, subtopics, questions, meta, content, streaming, articleId, serp, facts, geo } = useGeneratorStore();
   const [serpLoading, setSerpLoading] = useState(false);
   const [serpError, setSerpError] = useState("");
   const { patch, updateRows } = useGeneratorStore.getState();
@@ -72,6 +74,11 @@ export function Generator({ initialKeyword, blockedReason = null }: { initialKey
     }).catch(() => undefined);
     return () => { cancelled = true; };
   }, [step, keyword, facts.length, profileId, profile.content_language, patch]);
+
+  const geoView = useMemo(
+    () => geoReport(content, contentLanguage(profile.content_language), { keyword }),
+    [content, keyword, profile.content_language],
+  );
 
   const report = useMemo(
     () => analyse({ markdown: content, keyword, targetLength: length, metaTitle: meta.title, metaDescription: meta.description, avoided: profile.words_avoided, language: contentLanguage(profile.content_language), locale }),
@@ -320,6 +327,7 @@ export function Generator({ initialKeyword, blockedReason = null }: { initialKey
           <aside className="aside">
             <SeoPanel report={report} target={length} live={streaming} />
             <FactsPanel facts={facts} onChange={(next) => patch({ facts: next })} markdown={content} />
+            <GeoPanel report={geoView} enabled={geo} onToggle={(value) => patch({ geo: value })} />
             <CoverageAside
               markdown={content}
               keyword={keyword}
