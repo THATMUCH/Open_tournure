@@ -1,6 +1,7 @@
 import { availableModels, resolveModel } from "@/lib/ai";
 import { createClient } from "@/lib/supabase/server";
 import { getSession, ownDisplayName } from "@/lib/session";
+import { ApiTokens } from "@/components/organisms/api-tokens/api-tokens";
 import { SpendPanel } from "@/components/organisms/spend-panel/spend-panel";
 import { AccountSettings } from "./account-settings";
 
@@ -30,6 +31,7 @@ export default async function ComptePage() {
       }}
     />
     <SpendPanel sites={(sites ?? []).map((site) => ({ id: site.id as string, name: site.name as string, spend_limit_usd: site.spend_limit_usd == null ? null : Number(site.spend_limit_usd) }))} />
+    <ApiTokens />
     </>
   );
 }

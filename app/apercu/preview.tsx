@@ -24,6 +24,7 @@ export function PreviewGallery() {
   const [suggestions, setSuggestions] = useState(() => suggestRewrites(markdown, report.terms, "fr").slice(0, 1));
   return (
     <main className="stack gap-m" style={{ maxWidth: 880, margin: "2rem auto", padding: "0 1rem" }}>
+      <TokenPreview />
       <SpendPreview />
       <RefreshPreview />
       <PublisherPreview />
@@ -56,6 +57,17 @@ export function PreviewGallery() {
         onDismiss={() => setSuggestions([])}
       />
     </main>
+  );
+}
+
+function TokenPreview() {
+  const t = useTranslations("tokens");
+  return (
+    <section className="card card-pad stack gap-xs">
+      <h2 className="fs-m">{t("title")}</h2>
+      <p className="hint">{t("intro")}</p>
+      <p className="fs-s">Automation · trn_demo… · {t("active")}</p>
+    </section>
   );
 }
 
