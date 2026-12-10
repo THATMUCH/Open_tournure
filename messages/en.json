@@ -280,5 +280,18 @@
     "webflow": "Webflow CMS",
     "shopify": "Shopify blog",
     "wix": "Wix blog"
+  },
+  "refresh": {
+    "title": "Pages to refresh",
+    "hidden": "Connect Search Console to see decaying pages and striking-distance queries.",
+    "demo": "Sample Search Console data. No Google account is connected.",
+    "decay": "Decaying",
+    "striking": "Striking distance",
+    "position": "average position {position}",
+    "import": "Import from URL",
+    "importPlaceholder": "https://example.com/article",
+    "imported": "The page was imported as a draft.",
+    "failed": "The page could not be imported.",
+    "openContent": "Open the content calendar"
   }
 }

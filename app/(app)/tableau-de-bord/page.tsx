@@ -5,6 +5,7 @@ import { creditsLeftOf, getActiveProfile, getSession, ownDisplayName } from "@/l
 import { completeness, missingHref } from "@/lib/completeness";
 import { formatDate, todayLabel } from "@/lib/format";
 import { STATUS_BADGE, STATUS_LABEL, type Article } from "@/lib/types";
+import { RefreshList } from "@/components/organisms/refresh-list/refresh-list";
 import { Plus } from "@/components/atoms/icons";
 import { ScoreRing, scoreTone } from "@/components/atoms/score-ring";
 import "./page.css";
@@ -55,6 +56,7 @@ export default async function Dashboard() {
         <Link className="btn btn-primary btn-lg" href="/articles/nouveau"><Plus />Nouvel article</Link>
       </header>
 
+      <RefreshList profileId={site.id} />
       <section aria-label="Chiffres du mois" className="grid-auto gap-s grid-min-200">
         <Stat label="Articles ce mois" value={thisMonth} />
         <Stat label="Brouillons CMS" value={cmsDrafts.length} />

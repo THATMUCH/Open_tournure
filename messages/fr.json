@@ -280,5 +280,18 @@
     "webflow": "CMS Webflow",
     "shopify": "Blog Shopify",
     "wix": "Blog Wix"
+  },
+  "refresh": {
+    "title": "Pages à rafraîchir",
+    "hidden": "Connectez Search Console pour voir les pages en déclin et les requêtes à portée.",
+    "demo": "Données Search Console d'exemple. Aucun compte Google n'est connecté.",
+    "decay": "En déclin",
+    "striking": "À portée",
+    "position": "position moyenne {position}",
+    "import": "Importer depuis une URL",
+    "importPlaceholder": "https://exemple.com/article",
+    "imported": "La page a été importée en brouillon.",
+    "failed": "La page n'a pas pu être importée.",
+    "openContent": "Ouvrir le calendrier"
   }
 }
