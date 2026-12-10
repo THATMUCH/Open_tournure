@@ -158,5 +158,25 @@
     "suggestHint": "Les propositions viennent seulement de l'index. Rien n'est inséré sans votre accord.",
     "insert": "Insérer",
     "failed": "L'index n'a pas pu être mis à jour."
+  },
+  "queue": {
+    "title": "File de publication",
+    "hint": "Les tâches continuent après la fermeture de l'onglet dès qu'un cron appelle le worker. En attendant, Lancer les tâches dues traite cet espace.",
+    "run": "Lancer les tâches dues",
+    "forceReview": "Exiger une relecture (l'autopilote reste en brouillon)",
+    "schedule": "Planifier",
+    "articlePlaceholder": "Identifiant de l'article",
+    "when": "Publier le",
+    "empty": "Aucune tâche. Les sujets acceptés et les articles planifiés apparaissent ici : en attente, en cours ou en échec.",
+    "soon": "Dès le prochain passage du worker",
+    "retry": "Relancer",
+    "failed": "La file n'a pas pu démarrer.",
+    "statusFailed": "Échec",
+    "produce": "Rédiger",
+    "publish": "Publier",
+    "queued": "En attente",
+    "running": "En cours",
+    "done": "Terminée",
+    "cancelled": "Annulée"
   }
 }

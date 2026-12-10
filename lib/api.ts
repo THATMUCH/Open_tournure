@@ -131,7 +131,7 @@ export function api<S extends z.ZodType | undefined = undefined>(
 export const PROFILE_FIELDS = [
   "name", "site_url", "tones", "address", "content_language", "words_preferred", "words_avoided", "instructions",
   "sector", "audience", "offers", "usp", "competitors", "keywords", "default_length", "seo_rules",
-  "priority_pages", "sources", "examples", "author", "image_style", "publish_per_week", "publish_weeks", "auto_publish",
+  "priority_pages", "sources", "examples", "author", "image_style", "publish_per_week", "publish_weeks", "auto_publish", "force_review",
 ] as const;
 
 /** Postgres refuse \u0000 et les surrogates isolés dans text/jsonb. */
@@ -151,5 +151,6 @@ export function pickProfile(body: Record<string, unknown>) {
     if (k in out) out[k] = Math.min(max, Math.max(1, Math.round(Number(out[k])) || 1));
   }
   if ("auto_publish" in out) out.auto_publish = out.auto_publish === true;
+  if ("force_review" in out) out.force_review = out.force_review !== false;
   return out;
 }

@@ -158,5 +158,25 @@
     "suggestHint": "Proposals come only from the index. Nothing is inserted until you accept.",
     "insert": "Insert",
     "failed": "The index could not be updated."
+  },
+  "queue": {
+    "title": "Publishing queue",
+    "hint": "Jobs keep running after you close the tab, once a cron calls the worker. Until then, Run due jobs processes this workspace.",
+    "run": "Run due jobs",
+    "forceReview": "Require a human review (autopilot stays a draft)",
+    "schedule": "Schedule",
+    "articlePlaceholder": "Article id",
+    "when": "Publish at",
+    "empty": "No jobs yet. Accepted topics and scheduled articles show up here as queued, running or failed.",
+    "soon": "As soon as the worker runs",
+    "retry": "Retry",
+    "failed": "The queue could not run.",
+    "statusFailed": "Failed",
+    "produce": "Write",
+    "publish": "Publish",
+    "queued": "Queued",
+    "running": "Running",
+    "done": "Done",
+    "cancelled": "Cancelled"
   }
 }
