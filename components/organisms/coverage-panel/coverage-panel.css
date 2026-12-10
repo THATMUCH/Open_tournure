@@ -1,0 +1,2 @@
+.coverage-diff { padding-top: var(--space-xs); border-top: 1px solid var(--surface-default); }
+.coverage-pre { white-space: pre-wrap; margin: 0; font-family: inherit; font-size: var(--fs-xs); }

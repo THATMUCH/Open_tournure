@@ -118,7 +118,7 @@ function readabilityLabel(r: number, locale?: string | null) {
 
 const STOPWORDS = new Set(["le", "la", "les", "un", "une", "des", "du", "de", "d", "l", "et", "ou", "a", "au", "aux", "en", "pour", "sur", "dans", "par", "avec", "ses", "son", "sa", "ces", "ce", "cette", "que", "qui", "votre", "vos", "notre", "nos", "mon", "ma", "mes"]);
 
-function stopwords(language: ContentLanguage) {
+export function stopwords(language: ContentLanguage) {
   return language === "en" ? STOPWORDS_EN : STOPWORDS;
 }
 

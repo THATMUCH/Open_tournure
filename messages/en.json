@@ -129,5 +129,21 @@
     "paa": "People Also Ask",
     "add": "Add to outline",
     "added": "Added"
+  },
+  "coverage": {
+    "eyebrow": "Topical coverage",
+    "title": "Terms from ranking pages",
+    "hint": "A structure check against the brief. It is not a ranking prediction.",
+    "scoreValue": "Coverage score {score} out of 100",
+    "stuffing": "Some terms are repeated too often. Remove a few before adding more.",
+    "missing": "Missing (aim {min} to {max})",
+    "under": "Under-used ({count}, aim {min} to {max})",
+    "ok": "In range ({count})",
+    "over": "Over-used ({count}, max {max})",
+    "optimise": "Optimise",
+    "before": "Current section",
+    "after": "Suggested section",
+    "accept": "Accept",
+    "dismiss": "Dismiss"
   }
 }

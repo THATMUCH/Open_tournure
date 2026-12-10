@@ -129,5 +129,21 @@
     "paa": "Autres questions posées",
     "add": "Ajouter au plan",
     "added": "Ajouté"
+  },
+  "coverage": {
+    "eyebrow": "Couverture sémantique",
+    "title": "Termes des pages classées",
+    "hint": "Un contrôle de structure à partir du brief. Ce n'est pas une prédiction de classement.",
+    "scoreValue": "Score de couverture {score} sur 100",
+    "stuffing": "Certains termes sont trop répétés. Retirez-en avant d'en ajouter.",
+    "missing": "Absent (viser {min} à {max})",
+    "under": "Trop rare ({count}, viser {min} à {max})",
+    "ok": "Dans la fourchette ({count})",
+    "over": "Trop présent ({count}, maximum {max})",
+    "optimise": "Optimiser",
+    "before": "Section actuelle",
+    "after": "Section proposée",
+    "accept": "Accepter",
+    "dismiss": "Ignorer"
   }
 }

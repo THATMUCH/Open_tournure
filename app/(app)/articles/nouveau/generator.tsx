@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Check, Down, Grip, Plus, Spinner, Trash, Up } from "@/components/atoms/icons";
 import { SeoPanel } from "@/components/organisms/seo-panel";
 import { SerpBriefPanel } from "@/components/organisms/serp-brief/serp-brief";
+import { CoverageAside } from "@/components/organisms/coverage-panel/use-coverage";
 import { renderMarkdown } from "@/lib/markdown";
 import { useLocale } from "next-intl";
 import { contentLanguage } from "@/lib/content-language";
@@ -300,6 +301,14 @@ export function Generator({ initialKeyword, blockedReason = null }: { initialKey
           </section>
           <aside className="aside">
             <SeoPanel report={report} target={length} live={streaming} />
+            <CoverageAside
+              markdown={content}
+              keyword={keyword}
+              profileId={profileId}
+              language={contentLanguage(profile.content_language)}
+              brief={serp}
+              onApply={(markdown) => patch({ content: markdown })}
+            />
           </aside>
         </div>
       )}

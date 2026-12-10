@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { RichEditor } from "@/components/organisms/rich-editor";
 import { SeoPanel } from "@/components/organisms/seo-panel";
+import { CoverageAside } from "@/components/organisms/coverage-panel/use-coverage";
 import { Spinner } from "@/components/atoms/icons";
 import { ActionMenu } from "@/components/molecules/action-menu";
 import { Notice } from "@/components/molecules/notice";
@@ -239,6 +240,13 @@ export function ArticleWorkspace({ initial, profile, images, imagesLeft, imagesR
         <aside className="aside">
           <CoverImage onCover={setCoverPreview} articleId={a.id} content={a.content_md} onInsert={(h, md) => editContent((c) => insertImageAfterSection(c, h, md))} onRemoveFromText={(url) => editContent((c) => removeImage(c, url))} initial={images} imagesLeft={imagesLeft} ready={imagesReady} styleSet={!!profile.image_style?.style} profileId={profile.id} />
           <SeoPanel report={report} target={a.target_length} onRewrite={rewrite} rewriting={rewriting} />
+          <CoverageAside
+            markdown={a.content_md}
+            keyword={a.keyword}
+            profileId={profile.id}
+            language={contentLanguage(profile.content_language)}
+            onApply={(markdown) => editContent(() => markdown)}
+          />
           <div className="card card-pad stack gap-s">
             <h2 className="fs-m">Balises meta</h2>
             <div className="field">
