@@ -15,7 +15,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "postinstall": "node scripts/ensure-next-env.mjs",
-    "rotate-key": "node --env-file-if-exists=.env --env-file-if-exists=.env.local --import tsx scripts/rotate-encryption-key.ts"
+    "rotate-key": "node --env-file-if-exists=.env --env-file-if-exists=.env.local --import tsx scripts/rotate-encryption-key.ts",
+    "mcp": "tsx mcp/stdio.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.134.0",

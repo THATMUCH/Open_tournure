@@ -306,5 +306,17 @@
     "failed": "The cap could not be saved.",
     "articleEmpty": "No AI call has been recorded for this article yet.",
     "articleLine": "{models} · {tokens} tokens · {cost}"
+  },
+  "tokens": {
+    "title": "API tokens",
+    "intro": "A token is stored as a hash. It can see only this workspace. Publishing queues a job and never returns a CMS secret.",
+    "namePlaceholder": "Token name",
+    "create": "Create token",
+    "once": "Copy this token now. It will not be shown again.",
+    "revoke": "Revoke",
+    "revoked": "Token revoked.",
+    "revokedState": "Revoked",
+    "active": "Active",
+    "failed": "The token could not be saved."
   }
 }

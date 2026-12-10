@@ -306,5 +306,17 @@
     "failed": "Le plafond n'a pas pu être enregistré.",
     "articleEmpty": "Aucun appel IA n'est encore enregistré pour cet article.",
     "articleLine": "{models} · {tokens} jetons · {cost}"
+  },
+  "tokens": {
+    "title": "Jetons d'API",
+    "intro": "Un jeton est enregistré sous forme de hash. Il ne voit que cet espace. La publication met un travail en file et ne renvoie jamais un secret CMS.",
+    "namePlaceholder": "Nom du jeton",
+    "create": "Créer un jeton",
+    "once": "Copiez ce jeton maintenant. Il ne sera plus affiché.",
+    "revoke": "Révoquer",
+    "revoked": "Jeton révoqué.",
+    "revokedState": "Révoqué",
+    "active": "Actif",
+    "failed": "Le jeton n'a pas pu être enregistré."
   }
 }
